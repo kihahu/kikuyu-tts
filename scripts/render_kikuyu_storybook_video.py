@@ -117,6 +117,8 @@ def make_subtitle_overlay(
         "NARRATOR": ("MŨGANI · NARRATOR", (130, 195, 255, 255)),
         "HARE": ("MBŨKŨ · HARE", (255, 178, 92, 255)),
         "TORTOISE": ("NGŨRŨ · TORTOISE", (110, 231, 150, 255)),
+        "LION": ("MŨRŨTHI · LION", (255, 192, 90, 255)),
+        "MOUSE": ("MBĨA · MOUSE", (118, 235, 172, 255)),
     }
     label, col = spk_map.get(speaker, (speaker, (180, 210, 255, 255)))
 
@@ -156,17 +158,20 @@ def make_title_card(base_img: Image.Image, title: str, subtitle: str, kicker: st
     card = Image.alpha_composite(bg, shade)
     draw = ImageDraw.Draw(card)
 
-    f_kick = ImageFont.truetype(FONT_BOLD, 20)
-    f_title = ImageFont.truetype(FONT_BOLD, 62)
-    f_sub = ImageFont.truetype(FONT_REG, 28)
-
-    for text, font, y_off, color in [
-        (kicker, f_kick, h // 2 - 86, (255, 198, 108, 255)),
-        (title, f_title, h // 2 - 48, (250, 252, 255, 255)),
-        (subtitle, f_sub, h // 2 + 34, (208, 222, 238, 245)),
+    for text, font_path, base_size, y_off, color in [
+        (kicker, FONT_BOLD, 20, h // 2 - 86, (255, 198, 108, 255)),
+        (title, FONT_BOLD, 62, h // 2 - 48, (250, 252, 255, 255)),
+        (subtitle, FONT_REG, 28, h // 2 + 34, (208, 222, 238, 245)),
     ]:
+        size = base_size
+        font = ImageFont.truetype(font_path, size)
         tb = draw.textbbox((0, 0), text, font=font)
         tw = tb[2] - tb[0]
+        while tw > w - 80 and size > 14:
+            size -= 2
+            font = ImageFont.truetype(font_path, size)
+            tb = draw.textbbox((0, 0), text, font=font)
+            tw = tb[2] - tb[0]
         x = (w - tw) // 2
         draw.text((x + 2, y_off + 2), text, font=font, fill=(0, 0, 0, 210))
         draw.text((x, y_off), text, font=font, fill=color)
@@ -184,6 +189,15 @@ def main() -> None:
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--width", type=int, default=1280)
     parser.add_argument("--height", type=int, default=720)
+    parser.add_argument("--title", default="Ngũrũ na Mbũkũ")
+    parser.add_argument("--title-audio", default="", help="Optional spoken Kikuyu title WAV (auto-detects title_intro.wav beside scene clips)")
+    parser.add_argument("--subtitle", default="The Tortoise and the Hare  ·  Kikuyu Audio Storybook")
+    parser.add_argument("--kicker", default="AESOP'S FABLE IN GĨKŨYŨ")
+    parser.add_argument("--outro-title", default="Mũthia wa Rũgano")
+    parser.add_argument(
+        "--outro-subtitle",
+        default="Gũthiĩ kahora na ũkirĩrĩria nĩkuo kũhootanaga  ·  Slow and steady wins the race",
+    )
     args = parser.parse_args()
 
     base_dir = Path(args.base_dir).resolve()
@@ -202,11 +216,34 @@ def main() -> None:
         scene_imgs.append(fit_cover(img, hi_w, hi_h))
         it["img_rel"] = f"{frames_dir.name}/{matches[0].name}"
 
-    # Build synced master audio matching exact intro + scene durations + outro
-    intro_sec = 3.0
-    outro_sec = 3.6
+    # Build synced master audio matching exact intro (with spoken Kikuyu title!) + scene durations + outro
     sr = 24000
-    audio_parts: list[np.ndarray] = [np.zeros(int(sr * intro_sec), dtype=np.float32)]
+    title_wav_path: Path | None = None
+    if args.title_audio:
+        cand = Path(args.title_audio)
+        title_wav_path = cand if cand.is_file() else (base_dir / cand)
+    elif items and "wav_rel" in items[0]:
+        auto_title = (base_dir / items[0]["wav_rel"]).parent / "title_intro.wav"
+        if auto_title.is_file():
+            title_wav_path = auto_title
+
+    if title_wav_path is not None and title_wav_path.is_file():
+        tw, sr = sf.read(title_wav_path)
+        tw = tw.astype(np.float32)
+        lead_in = np.zeros(int(sr * 0.50), dtype=np.float32)
+        trail_out = np.zeros(int(sr * 0.75), dtype=np.float32)
+        intro_audio = np.concatenate([lead_in, tw, trail_out])
+        if len(intro_audio) / float(sr) < 3.0:
+            pad = np.zeros(int(sr * 3.0) - len(intro_audio), dtype=np.float32)
+            intro_audio = np.concatenate([intro_audio, pad])
+        intro_sec = len(intro_audio) / float(sr)
+        audio_parts: list[np.ndarray] = [intro_audio]
+        print(f"Using spoken title audio: {title_wav_path.name} -> intro_sec={intro_sec:.2f}s", flush=True)
+    else:
+        intro_sec = 3.0
+        audio_parts = [np.zeros(int(sr * intro_sec), dtype=np.float32)]
+
+    outro_sec = 3.6
     scene_durs: list[float] = []
     for idx, it in enumerate(items):
         w, s = sf.read(base_dir / it["wav_rel"])
@@ -248,14 +285,14 @@ def main() -> None:
 
     title_img = make_title_card(
         fit_cover(scene_imgs[0], args.width, args.height),
-        "Ngũrũ na Mbũkũ",
-        "The Tortoise and the Hare  ·  Kikuyu Audio Storybook",
-        "AESOP'S FABLE IN GĨKŨYŨ",
+        args.title,
+        args.subtitle,
+        args.kicker,
     )
     outro_img = make_title_card(
         fit_cover(scene_imgs[-1], args.width, args.height),
-        "Mũthia wa Rũgano",
-        "Gũthiĩ kahora na ũkirĩrĩria nĩkuo kũhootanaga  ·  Slow and steady wins the race",
+        args.outro_title,
+        args.outro_subtitle,
         "KIKUYU VOICE AI · QWEN3-TTS-1.7B",
     )
 
@@ -362,7 +399,7 @@ def main() -> None:
 
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ngũrũ na Mbũkũ — Animated Kikuyu Storybook</title>
+<title>{html.escape(args.title)} — Animated Kikuyu Storybook</title>
 <style>
   :root {{ color-scheme: dark; }}
   body {{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#0d1117; color:#e6edf3; }}
@@ -381,8 +418,8 @@ def main() -> None:
   .kik {{ margin:0 0 6px; font-size:14px; line-height:1.45; color:#f0f6fc; }}
   .en {{ margin:0; font-size:12.5px; line-height:1.4; color:#8b949e; }}
 </style></head><body><main>
-  <h1>Ngũrũ na Mbũkũ &mdash; Animated Kikuyu Storybook</h1>
-  <p class="sub">1280&times;720 HD &middot; Solo Storyteller (<strong>waxal_Male_1_clean</strong> &middot; Qwen3-TTS-1.7B) &middot; 14 Scene-Matched Paintings &middot; Bilingual Subtitles &middot; {total_sec/60:.2f} min</p>
+  <h1>{html.escape(args.title)} &mdash; Animated Kikuyu Storybook</h1>
+  <p class="sub">1280&times;720 HD &middot; Solo Storyteller (<strong>waxal_Male_1_clean</strong> &middot; Qwen3-TTS-1.7B) &middot; {len(items)} Scene-Matched Paintings &middot; Bilingual Subtitles &middot; {total_sec/60:.2f} min</p>
   <section class="player">
     <video controls preload="metadata" src="{html.escape(out_mp4.name)}"></video>
     <a class="dl" href="{html.escape(out_mp4.name)}" download>Download MP4 ({out_mp4.stat().st_size / 1e6:.1f} MB)</a>
