@@ -1,143 +1,199 @@
-# kikuyu-tts
+# Kikuyu Voice & Translation AI (`kikuyu-tts`)
 
-English-to-Kikuyu translation and speech synthesis pipeline with an MMS-first TTS workflow.
+[![TTS Model on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-qwen3--tts--1.7b--kikuyu-FFD21E?style=for-the-badge)](https://huggingface.co/kihahu/qwen3-tts-1.7b-kikuyu)
+[![MT Model on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-qwen3--4b--en--kik--mt-FFD21E?style=for-the-badge)](https://huggingface.co/kihahu/qwen3-4b-en-kik-mt)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=for-the-badge)](NOTICE)
 
-## Current TTS Paths
+**Open-source 24 kHz zero-shot voice-cloning Kikuyu (Gĩkũyũ) Text-to-Speech (`4.92 / 5.00` Human MOS) + English → Kikuyu Machine Translation (`4.13×` Meta NLLB BLEU, `100%` diacritics) + End-to-End Animated Kikuyu Storybook Pipeline.**
 
-- Preferred: MMS full-checkpoint continuation on Waxal via `configs/train_mms_tts_kik_waxal.yaml` and `scripts/bootstrap_mms_kikuyu_tts_finetune.py`
-- Baseline: MMS base-model selection and export via `configs/finetune_mms_tts_kik.yaml` and `scripts/prepare_mms_tts_finetune.py`
-- Secondary: scratch Coqui VITS training via `scripts/colab_train_vits_scratch.py`
+- **Author:** Samuel Kihahu ([@kihahu](https://github.com/kihahu))
+- **Pretrained Models (Apache-2.0):**
+  - **Speech Synthesis (TTS):** [`kihahu/qwen3-tts-1.7b-kikuyu`](https://huggingface.co/kihahu/qwen3-tts-1.7b-kikuyu) — fine-tuned from `Qwen/Qwen3-TTS-12Hz-1.7B-Base` on 72.8h (48,780 clips, 322 speakers) of Kikuyu speech.
+  - **Translation (EN → Kikuyu MT):** [`kihahu/qwen3-4b-en-kik-mt`](https://huggingface.co/kihahu/qwen3-4b-en-kik-mt) — BF16 LoRA (`r=64, alpha=128`) on `Qwen/Qwen3-4B` trained on 72,385 leak-free parallel pairs.
+- **Full Hugging Face Model Cards:** [TTS Model Card](docs/model_card_qwen3_tts_1p7b_kikuyu.md) · [MT Model Card](docs/model_card_qwen3_4b_en_kik_mt.md)
 
-## Current ASR Path
+---
 
-- Preferred: MMS ASR fine-tuning via `configs/train_mms_asr_kik.yaml` and `scripts/train_mms_asr_kik.py`
+## Audio Samples (Numbers & Storytelling Showcase)
 
-Run it with:
+> **Interactive inline audio players** are available directly on the [Hugging Face TTS model page](https://huggingface.co/kihahu/qwen3-tts-1.7b-kikuyu#audio-samples-listen-directly), and the exact WAV files are mirrored in [`samples/`](samples/).
 
-```bash
-python scripts/train_mms_asr_kik.py \
-  --config configs/train_mms_asr_kik.yaml
-```
+### 1. Number Pronunciation Comparison (`2026`)
+> **Input text:** *"Mwaka wa 2026 nĩ watũheire mawĩra maingĩ na kĩĩko kĩa kũrutana."*
+> **Normalized (`scripts/kikuyu_numbers.py`):** *"Mwaka wa ngiri igĩrĩ na mĩrongo ĩĩrĩ na ithathatũ nĩ watũheire mawĩra maingĩ na kĩĩko kĩa kũrutana."*
 
-This trains `facebook/mms-1b-all` with the Kikuyu MMS head (`kik`) on the paired `audio` + `text` data from `google/WaxalNLP`, config `kik_tts`. Metrics and hyperparameters are logged to **MLflow** by default (`report_to: mlflow`); see `docs/mms_asr_finetune_kikuyu.md`.
+| Model / Voice | Audio File | Notes |
+| :--- | :--- | :--- |
+| **`facebook/mms-tts-kik`** *(Meta baseline)* | [Listen / Download WAV](https://huggingface.co/kihahu/qwen3-tts-1.7b-kikuyu/resolve/main/samples/p10_meta_mms_base.wav) · [`samples/`](samples/p10_meta_mms_base.wav) | Fails to pronounce `2026` (`1/5` MOS) |
+| **Ours — Flagship Male (`Qwen3-TTS-1.7B` + `kikuyu_numbers.py`)** | [Listen / Download WAV](https://huggingface.co/kihahu/qwen3-tts-1.7b-kikuyu/resolve/main/samples/p10_qwen3_tts_kikuyu_male1_numbers.wav) · [`samples/`](samples/p10_qwen3_tts_kikuyu_male1_numbers.wav) | Natural deep Kikuyu voice, full Kikuyu numeral pronunciation |
+| **Ours — Studio Female (`Qwen3-TTS-1.7B` + `kikuyu_numbers.py`)** | [Listen / Download WAV](https://huggingface.co/kihahu/qwen3-tts-1.7b-kikuyu/resolve/main/samples/p10_qwen3_tts_kikuyu_female1_numbers.wav) · [`samples/`](samples/p10_qwen3_tts_kikuyu_female1_numbers.wav) | Crisp studio clarity (`5/5` MOS) |
 
-## Recommended Workflow
+### 2. Storytelling & Conversational Samples
 
-### English To Kikuyu Audio
+| Sample | Kikuyu Text | Audio File |
+| :--- | :--- | :--- |
+| **Storytelling (*Ngũrũ na Mbũkũ*, Flagship Male)** | *"Tene mũno mũtitũ-inĩ mũhoreri na mũruru, nĩ gwatũũraga mbũkũ ĩmwe yarĩ na ihenya mũno..."* | [Listen / Download WAV](https://huggingface.co/kihahu/qwen3-tts-1.7b-kikuyu/resolve/main/samples/nguru_na_mbuku_opening_male1.wav) · [`samples/`](samples/nguru_na_mbuku_opening_male1.wav) |
+| **Conversational (`p08`, Studio Female)** | *"Maitũ nĩarugire irio cia igũrũ rĩa meza na ciana igĩkena mũno."* | [Listen / Download WAV](https://huggingface.co/kihahu/qwen3-tts-1.7b-kikuyu/resolve/main/samples/p08_qwen3_tts_kikuyu_conversational.wav) · [`samples/`](samples/p08_qwen3_tts_kikuyu_conversational.wav) |
 
-The first end-to-end app surface is a script. It translates English text to Kikuyu with NLLB, then synthesizes Kikuyu audio with the current best Waxal MMS/VITS checkpoint, `G_77100`.
+*(Demo audio clips were synthesized using cleaned studio reference prompts from `google/WaxalNLP` (`CC-BY-SA-4.0`); the released model weights themselves are `Apache-2.0`.)*
 
-Smoke test the Waxal audio path with known Kikuyu text:
+---
 
-```bash
-python scripts/english_to_kikuyu_audio.py \
-  --translation-backend identity \
-  --text "Ni wega gukwona umuthi." \
-  --output-wav artifacts/english_to_kikuyu_audio/smoke_identity.wav
-```
+## Verified Benchmarks
 
-Run English text through translation and TTS:
+### 1. Kikuyu Text-to-Speech vs. Meta `facebook/mms-tts-kik`
+Evaluated on a 12-prompt Kikuyu suite (`data/eval/kikuyu_prompts.txt`) using independent round-trip Kikuyu ASR (`facebook/mms-1b-all`, `target_lang="kik"`) and blind native-speaker MOS listening tests (1–5 scale).
 
-```bash
-python scripts/english_to_kikuyu_audio.py \
-  --input path/to/shakespeare_chapter.txt \
-  --output-wav artifacts/english_to_kikuyu_audio/shakespeare_chapter.wav \
-  --translated-output artifacts/english_to_kikuyu_audio/shakespeare_chapter.kik.txt \
-  --manifest-json artifacts/english_to_kikuyu_audio/shakespeare_chapter.manifest.json \
-  --translation-device cpu \
-  --tts-device cpu
-```
+| Model | Architecture | Sample Rate | License | Human MOS ↑ | `ex-p10` WER ↓ | `ex-p10` CER ↓ | EOS % ↑ | Mean Dur | Pace (Ch/s) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`facebook/mms-tts-kik`** *(Meta baseline)* | VITS (36M) | 16 kHz | `CC-BY-NC-4.0` | `3.08 / 5` | `37.47%` | `6.35%` | `100%` | `4.23s` | `12.1` |
+| **Ours (`checkpoint-step-1000`, raw studio ref)** | **Qwen3-TTS 1.7B** | **24 kHz** | **`Apache-2.0`** | `4.00 / 5` | `30.32%` | **`4.72%`** | **`100%`** | `6.18s` | `8.2` |
+| **Ours (`checkpoint-step-1000`, clean ref + numnorm + click-strip)** | **Qwen3-TTS 1.7B** | **24 kHz** | **`Apache-2.0`** | **`4.92 / 5`** | **`28.38%`** | `6.36%` | **`100%`** | **`3.85s`** | **`13.7`** |
 
-The compatibility wrapper `scripts/pipeline.py` calls the same implementation:
+- **+1.84 Human MOS** (`3.08 → 4.92 / 5.00` — eleven `5`s and one `4` across 12 prompts).
+- **-24.3% relative Word Error Rate** vs. Meta `facebook/mms-tts-kik` (`37.47% → 28.38%`).
+- **Why `ex-p10`?** Prompt `p10` contains `"2026"`. Our deterministic `scripts/kikuyu_numbers.py` speaks full Kikuyu numerals (`5/5` human MOS vs. `1/5` on Meta MMS), while raw ASR compares spoken words against ASCII digits `"2026"`. `ex-p10` isolates pure pronunciation accuracy across the other 11 prompts.
 
-```bash
-python scripts/pipeline.py \
-  --input path/to/shakespeare_chapter.txt \
-  --output-wav artifacts/english_to_kikuyu_audio/shakespeare_chapter.wav
-```
+### 2. English → Kikuyu Machine Translation vs. Meta `facebook/nllb-200-distilled-600M`
+Evaluated on 300 strictly held-out test pairs (zero train/val overlap) using `sacrebleu` BLEU and chrF++ (`word_order=2`).
 
-Default TTS checkpoint:
+| Model | License | BLEU ↑ | chrF++ ↑ | Diacritic Coverage (`ĩ`/`ũ`) ↑ |
+| :--- | :--- | :---: | :---: | :---: |
+| `Qwen/Qwen3-4B` *(zero-shot base)* | `Apache-2.0` | `0.64` | `13.97` | `4.0%` |
+| `facebook/nllb-200-distilled-600M` *(Meta baseline)* | `CC-BY-NC-4.0` | `3.01` | `19.70` | `53.3%` |
+| **Ours: [`kihahu/qwen3-4b-en-kik-mt`](https://huggingface.co/kihahu/qwen3-4b-en-kik-mt) (`checkpoint-epoch-2`)** | **`Apache-2.0`** | **`12.43`** | **`38.74`** | **`100.0%`** |
 
-```text
-kihahu/mms-tts-kik-waxal-v1
-mms_vits_finetune/vits/logs/mms_kik_waxal_single_speaker/G_77100.pth
-```
+- **4.13× Meta NLLB BLEU** (`12.43` vs. `3.01`) and **nearly 2× chrF++** (`38.74` vs. `19.70`), with **100% Kikuyu diacritics (`ĩ`, `ũ`)** and `enable_thinking=False` single-pass decoding.
 
-1. Prepare Waxal manifests with `scripts/prepare_waxal_kik_tts.py`. This writes JSONL, fairseq-style bundles, and VITS filelists for both all-speaker and dominant single-speaker training.
-2. For a real MMS fine-tune, bootstrap the full-checkpoint continuation run:
+---
 
-```bash
-python scripts/bootstrap_mms_kikuyu_tts_finetune.py \
-  --config configs/train_mms_tts_kik_waxal.yaml \
-  --download-checkpoint
-```
+## Key Engineering Breakthroughs
 
-3. Run the generated launcher on a GPU machine, or launch the HF Jobs wrapper from a cloned repo:
+### 4 Upstream `Qwen3-TTS` SFT Fixes (`scripts/train_qwen3_tts_kikuyu.py`)
+Fine-tuning `Qwen3-TTS-12Hz-1.7B-Base` on a new low-resource language required fixing four alignment bugs in the upstream SFT path (tracked in `QwenLM/Qwen3-TTS` issues `#371`, `#406` and PRs `#188`, `#278`, `#399`):
+1. Applied `model.talker.text_projection(...)` to text embeddings before combining with codec embeddings.
+2. Removed double-shifting on Causal LM labels (`ForCausalLMLoss` already shifts internally).
+3. Fixed the off-by-one `past_hidden` alignment (`hidden_states[:, :-1, :][codec_mask[:, 1:]]`) passed into the sub-talker.
+4. Replaced double-shifted loss inside `code_predictor.forward_finetune()` with unshifted cross-entropy over `talker_codec_ids[:, 1:]`.
 
-```bash
-bash scripts/hf_jobs_train_mms_tts_kik_waxal.sh /workspace/kikuyu-tts
-```
+These four fixes dropped Step-0 loss from **`14.31 → 3.72`**, turning unintelligible output (`CER > 200%`, `66.7%` EOS) into **`4.7–6.4%` CER** with **`100%` EOS** and preserved zero-shot voice cloning.
 
-4. Generate baseline samples and score candidates:
+### Production Audio & Storytelling Pipeline
+- **Deterministic Kikuyu Number Normalizer:** [`scripts/kikuyu_numbers.py`](scripts/kikuyu_numbers.py) converts arbitrary integers and years into natural spoken Kikuyu words.
+- **Edge-Click Cleanup & Pacing Guard:** `strip_isolated_edge_clicks()` in [`scripts/eval_qwen3_checkpoint.py`](scripts/eval_qwen3_checkpoint.py) + automatic pace/EOS retry guard & uniform `0.125 RMS` leveling in [`scripts/synthesize_storybook_solo.py`](scripts/synthesize_storybook_solo.py).
+- **End-to-End Animated Kikuyu Storybooks:** [`scripts/render_kikuyu_storybook_video.py`](scripts/render_kikuyu_storybook_video.py) produces 1280×720 HD 30fps MP4s with spoken Kikuyu title card intros, smooth Ken Burns motion, crossfades, and crisp Unicode `ĩ`/`ũ` bilingual subtitles.
 
-```bash
-python scripts/eval_tts.py \
-  --prompts data/eval/kikuyu_prompts.txt \
-  --output-dir artifacts/tts_eval
-```
+| *Ngũrũ na Mbũkũ* (The Tortoise and the Hare) | *Mũrũthi na Mbĩa* (The Lion and the Mouse) |
+| :---: | :---: |
+| ![Ngũrũ na Mbũkũ preview](samples/preview_nguru_na_mbuku.jpg) | ![Mũrũthi na Mbĩa preview](samples/preview_muruthi_na_mbia.jpg) |
 
-5. Synthesize one sentence from any Hugging Face-format MMS/VITS model:
+---
 
-```bash
-python scripts/synthesize_mms_tts_kik.py \
-  --model facebook/mms-tts-kik \
-  --text "Nĩ wega tũkĩe na ũgima na ũmwe." \
-  --output artifacts/tts_eval/single.wav
-```
+## Quickstart
 
-To compare existing open Kikuyu-capable TTS checkpoints before training, run the baseline workflow:
+### 1. Kikuyu TTS Inference (`kihahu/qwen3-tts-1.7b-kikuyu`)
+Requires an NVIDIA CUDA GPU (~6–8 GB VRAM in BF16).
 
 ```bash
-python scripts/prepare_mms_tts_finetune.py \
-  --config configs/finetune_mms_tts_kik.yaml
+pip install qwen-tts soundfile torch
 ```
 
-Then use the exported Hugging Face-format checkpoint with the existing MMS inference path in `src/kikuyu_tts/mlx_fork.py`.
+```python
+import soundfile as sf
+import torch
+from qwen_tts import Qwen3TTSModel
+from scripts.kikuyu_numbers import normalize_kikuyu_numbers
 
-## MMS Fine-Tune Prep
+model = Qwen3TTSModel.from_pretrained(
+    "kihahu/qwen3-tts-1.7b-kikuyu",
+    dtype=torch.bfloat16,
+    attn_implementation="sdpa",
+    device_map="cuda:0",
+)
 
-If you want to fine-tune the actual Kikuyu MMS checkpoint on `Anv-ke/kikuyu`, start with:
+# Pass any clean 3-10s 24kHz mono studio reference voice clip
+voice_prompt = model.create_voice_clone_prompt(
+    ref_audio="path/to/clean_reference_voice.wav",
+    x_vector_only_mode=True,
+)
+
+text = normalize_kikuyu_numbers("Mwaka wa 2026 nĩ watũheire mawĩra maingĩ na kĩĩko kĩa kũrutana.")
+wavs, sr = model.generate_voice_clone(
+    text=text,
+    language="Auto",
+    voice_clone_prompt=voice_prompt,
+    non_streaming_mode=True,
+    max_new_tokens=300,
+    temperature=0.65,
+    top_p=0.85,
+    repetition_penalty=1.08,
+)
+sf.write("kikuyu_sample.wav", wavs[0], sr)
+```
+
+### 2. English → Kikuyu Translation (`kihahu/qwen3-4b-en-kik-mt`)
+Requires an NVIDIA CUDA GPU (~10–12 GB VRAM in BF16, or ~4–6 GB quantized).
 
 ```bash
-python scripts/prepare_anv_kikuyu_mms_tts.py \
-  --dataset-name Anv-ke/kikuyu \
-  --output-dir data/anv_kikuyu_mms_tts \
-  --target-sample-rate 16000 \
-  --min-duration-sec 1.0 \
-  --max-duration-sec 15.0 \
-  --orthography preserve
+pip install transformers peft torch
 ```
 
-That produces fairseq-style manifests and normalized 16 kHz audio for the full MMS checkpoint route. See `docs/anv_kikuyu_mms_finetune_prep.md`.
+```python
+import torch
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
-To bootstrap the real MMS continuation run after prep:
+SYSTEM_PROMPT = "Translate English to Kikuyu (Gĩkũyũ) with accurate diacritics (ĩ, ũ)."
+tok = AutoTokenizer.from_pretrained("kihahu/qwen3-4b-en-kik-mt")
+base = AutoModelForCausalLM.from_pretrained(
+    "Qwen/Qwen3-4B", dtype=torch.bfloat16, attn_implementation="sdpa", device_map="auto"
+)
+model = PeftModel.from_pretrained(base, "kihahu/qwen3-4b-en-kik-mt").eval()
 
-```bash
-python scripts/bootstrap_anv_kikuyu_mms_finetune.py \
-  --prepared-dir data/anv_kikuyu_mms_tts \
-  --output-dir artifacts/anv_kikuyu_mms_finetune \
-  --download-checkpoint
+prompt = tok.apply_chat_template(
+    [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": "Good morning, how are you?"}],
+    tokenize=False, add_generation_prompt=True, enable_thinking=False,
+)
+inputs = tok(prompt, return_tensors="pt").to(model.device)
+with torch.inference_mode():
+    out = model.generate(**inputs, max_new_tokens=256, do_sample=False, temperature=None, top_p=None, top_k=None)
+print(tok.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip())
 ```
 
-## Base Model Ranking
+---
 
-Default shortlist:
+## Repository Guide
 
-1. `facebook/mms-tts-kik`
-2. `facebook/mms-tts-swh`
-3. `facebook/mms-tts-kin`
-4. `facebook/mms-tts-lug`
+| Script | Purpose |
+| :--- | :--- |
+| [`scripts/prepare_qwen3_tts_kikuyu.py`](scripts/prepare_qwen3_tts_kikuyu.py) | Encode Kikuyu speech datasets into 12 Hz discrete codec tokens |
+| [`scripts/train_qwen3_tts_kikuyu.py`](scripts/train_qwen3_tts_kikuyu.py) | BF16 SDPA fine-tuning of `Qwen3-TTS-1.7B` with all 4 upstream SFT fixes |
+| [`scripts/eval_qwen3_checkpoint.py`](scripts/eval_qwen3_checkpoint.py) | Synthesize eval prompts with number normalization & edge-click stripping |
+| [`scripts/score_manifest_asr.py`](scripts/score_manifest_asr.py) | Round-trip MMS-1B Kikuyu ASR evaluation (CER, WER, EOS%, pacing) |
+| [`scripts/kikuyu_numbers.py`](scripts/kikuyu_numbers.py) | Deterministic integer/year → Kikuyu words normalizer |
+| [`scripts/prepare_en_kik_mt.py`](scripts/prepare_en_kik_mt.py) | Build leak-free 72k EN→Kikuyu parallel corpus |
+| [`scripts/train_qwen3_en_kik_mt.py`](scripts/train_qwen3_en_kik_mt.py) | Length-bucketed BF16 LoRA (`r=64`) training for `Qwen3-4B` MT |
+| [`scripts/eval_en_kik_mt.py`](scripts/eval_en_kik_mt.py) | SacreBLEU, chrF++, and diacritic% benchmark (`Qwen3` & `NLLB`) |
+| [`scripts/synthesize_storybook_solo.py`](scripts/synthesize_storybook_solo.py) | Solo storyteller synthesis with spoken Kikuyu title card & EOS retry guard |
+| [`scripts/render_kikuyu_storybook_video.py`](scripts/render_kikuyu_storybook_video.py) | Render 720p 30fps animated Kikuyu storybooks with bilingual subtitles |
+| [`scripts/publish_to_hf.py`](scripts/publish_to_hf.py) | Reproducible Hugging Face Hub release uploader |
 
-## Important Constraint
+*(Legacy MMS-VITS and MMS-ASR experiments remain preserved in `configs/` and `scripts/bootstrap_*` / `scripts/train_mms_asr_kik.py`.)*
 
-The current Hugging Face `transformers` `VitsModel` supports inference and export, but not gradient-based training. Real MMS fine-tuning uses the full MMS/VITS checkpoint route bootstrapped by `scripts/bootstrap_mms_kikuyu_tts_finetune.py`.
+---
+
+## Licensing, Attribution & Citation
+
+- **Model weights & code:** Released under **`Apache-2.0`** (see [`NOTICE`](NOTICE) and [`CITATION.cff`](CITATION.cff)).
+- **Upstream base models:** `Qwen/Qwen3-TTS-12Hz-1.7B-Base` and `Qwen/Qwen3-4B` (`Apache-2.0`).
+- **Datasets:** African Next Voices Kenya Kikuyu (`MCAA1-MSU/anv_data_ke` / `karanjaxyz/kikuyu-tts-filtered`, `CC-BY-4.0`) and `KnoxDevelopers/english_kikuyu_sentence_pair_dataset`. Optional studio evaluation voice prompts derived from `google/WaxalNLP` (`CC-BY-SA-4.0`, kept separate from the model weights).
+
+```bibtex
+@misc{kihahu2026qwen3ttskikuyu,
+  author       = {Kihahu, Samuel},
+  title        = {Kikuyu Voice & Translation AI: Qwen3-TTS-1.7B Kikuyu and Qwen3-4B EN-Kikuyu MT},
+  year         = {2026},
+  publisher    = {GitHub / Hugging Face},
+  howpublished = {\url{https://github.com/kihahu/kikuyu-tts}}
+}
+```

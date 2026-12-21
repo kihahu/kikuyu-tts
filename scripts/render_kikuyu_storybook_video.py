@@ -119,6 +119,10 @@ def make_subtitle_overlay(
         "TORTOISE": ("NGŨRŨ · TORTOISE", (110, 231, 150, 255)),
         "LION": ("MŨRŨTHI · LION", (255, 192, 90, 255)),
         "MOUSE": ("MBĨA · MOUSE", (118, 235, 172, 255)),
+        "CROW": ("IHURU · CROW", (168, 210, 255, 255)),
+        "BOY": ("KĨHĨĨ · BOY", (255, 188, 102, 255)),
+        "VILLAGERS": ("ANDŨ A ITŨŨRA · VILLAGERS", (134, 239, 172, 255)),
+        "FOX": ("MBWE · FOX", (255, 158, 94, 255)),
     }
     label, col = spk_map.get(speaker, (speaker, (180, 210, 255, 255)))
 
@@ -258,7 +262,8 @@ def main() -> None:
         scene_durs.append(len(w) / float(sr) + gap)
     audio_parts.append(np.zeros(int(sr * outro_sec), dtype=np.float32))
 
-    master_wav = base_dir / "_tmp_storybook_master.wav"
+    master_wav = Path(args.output_mp4).resolve().with_suffix(".tmp_master.wav")
+    master_wav.parent.mkdir(parents=True, exist_ok=True)
     sf.write(master_wav, np.concatenate(audio_parts), sr)
     total_sec = intro_sec + sum(scene_durs) + outro_sec
     print(f"Master audio: {total_sec:.2f}s ({total_sec/60:.2f} min) across {len(items)} scenes", flush=True)
