@@ -9,7 +9,7 @@ description = "English-to-Kikuyu translation and speech synthesis pipeline on Ap
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "mlx-audio",
+  "mlx-audio; sys_platform == 'darwin'",
   "transformers>=4.48.0",
   "torch>=2.6.0",
   "accelerate>=0.34.0",

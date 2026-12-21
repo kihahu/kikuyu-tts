@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Kikuyu TTS & English-to-Kikuyu Translation (Qwen3-TTS-1.7B + Qwen3-4B)"
+message: "If you use these models, training fixes, or benchmarks, please cite this work."
+type: software
+authors:
+  - given-names: Samuel
+    family-names: Kihahu
+repository-code: "https://github.com/kihahu/kikuyu-tts"
+license: Apache-2.0
+date-released: "2026-12-21"
+keywords:
+  - kikuyu
+  - gikuyu
+  - text-to-speech
+  - machine-translation
+  - qwen3-tts
+  - qwen3
+  - african-languages
+  - low-resource-nlp

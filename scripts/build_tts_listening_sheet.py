@@ -92,27 +92,28 @@ def render_html(rows: list[dict[str, str]], output_path: Path, title: str) -> st
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <style>
-    body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #1f2328; background: #f6f8fa; }}
+    :root {{ color-scheme: dark; }}
+    body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #e6edf3; background: #0d1117; }}
     main {{ max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }}
-    h1 {{ margin: 0 0 6px; font-size: 28px; }}
-    p {{ margin: 0 0 18px; color: #57606a; }}
+    h1 {{ margin: 0 0 6px; font-size: 28px; color: #f0f6fc; }}
+    p {{ margin: 0 0 18px; color: #8b949e; }}
     .actions {{ display: flex; gap: 8px; margin: 16px 0 24px; }}
-    button {{ border: 1px solid #d0d7de; background: #fff; border-radius: 6px; padding: 7px 11px; cursor: pointer; }}
-    button:hover {{ background: #f3f4f6; }}
-    .prompt {{ border-top: 1px solid #d8dee4; padding: 22px 0; }}
-    h2 {{ margin: 0 0 14px; font-size: 18px; }}
-    h2 span {{ display: block; margin-top: 4px; color: #57606a; font-size: 15px; font-weight: 500; }}
+    button {{ border: 1px solid #30363d; background: #21262d; color: #e6edf3; border-radius: 6px; padding: 7px 11px; cursor: pointer; }}
+    button:hover {{ background: #30363d; }}
+    .prompt {{ border-top: 1px solid #21262d; padding: 22px 0; }}
+    h2 {{ margin: 0 0 14px; font-size: 18px; color: #f0f6fc; }}
+    h2 span {{ display: block; margin-top: 4px; color: #9ea7b3; font-size: 15px; font-weight: 500; }}
     .samples {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }}
-    .sample {{ background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 12px; }}
+    .sample {{ background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 12px; }}
     .sample header {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }}
-    h3 {{ margin: 0; font-size: 14px; overflow-wrap: anywhere; }}
-    header span {{ color: #57606a; font-size: 13px; }}
-    audio {{ width: 100%; height: 34px; }}
-    dl {{ display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; margin: 10px 0; font-size: 12px; color: #57606a; }}
-    dt {{ font-weight: 700; }}
+    h3 {{ margin: 0; font-size: 14px; color: #f0f6fc; overflow-wrap: anywhere; }}
+    header span {{ color: #8b949e; font-size: 13px; }}
+    audio {{ width: 100%; height: 34px; color-scheme: dark; }}
+    dl {{ display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; margin: 10px 0; font-size: 12px; color: #8b949e; }}
+    dt {{ font-weight: 700; color: #c9d1d9; }}
     dd {{ margin: 0; overflow-wrap: anywhere; }}
-    label {{ display: grid; gap: 5px; margin-top: 9px; font-size: 13px; color: #57606a; }}
-    select, textarea {{ width: 100%; box-sizing: border-box; border: 1px solid #d0d7de; border-radius: 6px; padding: 6px; font: inherit; }}
+    label {{ display: grid; gap: 5px; margin-top: 9px; font-size: 13px; color: #8b949e; }}
+    select, textarea {{ width: 100%; box-sizing: border-box; border: 1px solid #30363d; background: #0d1117; color: #e6edf3; border-radius: 6px; padding: 6px; font: inherit; }}
     textarea {{ resize: vertical; }}
   </style>
 </head>

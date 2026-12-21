@@ -68,6 +68,7 @@ def patch_vits_repo(path: Path, vocab_path: Path) -> None:
                 "text/symbols.py",
                 "text/__init__.py",
                 "text/cleaners.py",
+                "utils.py",
                 "monotonic_align/setup.py",
             ],
             cwd=path,
@@ -116,6 +117,14 @@ def patch_vits_repo(path: Path, vocab_path: Path) -> None:
     )
     cleaners_path.write_text(cleaners, encoding="utf-8")
 
+    utils_path = path / "utils.py"
+    utils_text = utils_path.read_text(encoding="utf-8")
+    utils_text = utils_text.replace(
+        "torch.load(checkpoint_path, map_location='cpu')",
+        "torch.load(checkpoint_path, map_location='cpu', weights_only=False)",
+    )
+    utils_path.write_text(utils_text, encoding="utf-8")
+
     nested_align = path / "monotonic_align" / "monotonic_align"
     nested_align.mkdir(parents=True, exist_ok=True)
     (nested_align / "__init__.py").write_text("", encoding="utf-8")
@@ -123,7 +132,7 @@ def patch_vits_repo(path: Path, vocab_path: Path) -> None:
     setup_path.write_text(
         "\n".join(
             [
-                "from distutils.core import setup",
+                "from setuptools import setup",
                 "from Cython.Build import cythonize",
                 "import numpy",
                 "",

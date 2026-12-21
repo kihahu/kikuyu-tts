@@ -1,14 +1,16 @@
 .venv/
+.venv-qwen/
 __pycache__/
 *.pyc
 .DS_Store
+*.egg-info/
 
 # Build/test outputs
 .pytest_cache/
 .mypy_cache/
 
-# Local artifacts and scratch outputs
-artifacts/mock_ckpt/
-artifacts/mock_tok/
-artifacts/local_integration/test_bundle/
+# Local models, datasets, artifacts and scratch outputs
+models/
+data/
+artifacts/
 .gstack/

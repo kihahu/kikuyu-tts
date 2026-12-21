@@ -75,7 +75,7 @@ def read_checkpoint_iteration(path: Path) -> int:
     except ImportError:
         return 0
 
-    checkpoint = torch.load(path, map_location="cpu")
+    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
     if not isinstance(checkpoint, dict):
         return 0
     for key in ("iteration", "epoch", "global_step"):
@@ -244,7 +244,7 @@ def main() -> None:
                 f'BASE_CKPT_DIR="{checkpoint_dir.as_posix()}"',
                 f'RESUME_CKPT_DIR="{resume_checkpoint_dir.as_posix() if resume_step else ""}"',
                 f'RESUME_STEP="{resume_step}"',
-                f'RESET_OPTIMIZER="${{RESET_OPTIMIZER:-{int(reset_optimizer)}}}"',
+                f'export RESET_OPTIMIZER="${{RESET_OPTIMIZER:-{int(reset_optimizer)}}}"',
                 "",
                 'if [ ! -d "$VITS_REPO" ]; then',
                 '  git clone https://github.com/jaywalnut310/vits.git "$VITS_REPO"',
@@ -298,10 +298,14 @@ def main() -> None:
                 "    \"data = np.fromstring(fig.canvas.tostring_rgb(), dtype=np.uint8, sep='')\\n  data = data.reshape(fig.canvas.get_width_height()[::-1] + (3,))\",",
                 "    \"data = np.asarray(fig.canvas.buffer_rgba(), dtype=np.uint8)[..., :3].copy()\",",
                 ")",
+                "utils_text = utils_text.replace(",
+                "    \"torch.load(checkpoint_path, map_location='cpu')\",",
+                "    \"torch.load(checkpoint_path, map_location='cpu', weights_only=False)\",",
+                ")",
                 "utils_path.write_text(utils_text, encoding='utf-8')",
                 "setup_path = Path('monotonic_align/setup.py')",
                 "setup_path.write_text(",
-                "    \"from distutils.core import setup\\n\"",
+                "    \"from setuptools import setup\\n\"",
                 "    \"from Cython.Build import cythonize\\n\"",
                 "    \"import numpy\\n\\n\"",
                 "    \"setup(\\n\"",
@@ -315,7 +319,9 @@ def main() -> None:
                 "nested_align.mkdir(parents=True, exist_ok=True)",
                 "(nested_align / '__init__.py').write_text('', encoding='utf-8')",
                 "PY",
-                "pip install Cython 'librosa>=0.10.1' matplotlib phonemizer scipy tensorboard Unidecode",
+                "if ! python -c \"import Cython, librosa, matplotlib, phonemizer, scipy, setuptools, tensorboard, unidecode\" 2>/dev/null; then",
+                "  python -m pip install Cython 'librosa>=0.10.1' matplotlib phonemizer scipy setuptools tensorboard Unidecode",
+                "fi",
                 "(cd monotonic_align && python setup.py build_ext --inplace)",
                 'mkdir -p "logs/$RUN_NAME"',
                 'if [ -n "$RESUME_CKPT_DIR" ]; then',

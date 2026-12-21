@@ -1,0 +1,15 @@
+Kikuyu TTS & English-to-Kikuyu Translation Models
+Copyright 2026 Samuel Kihahu (https://github.com/kihahu/kikuyu-tts)
+
+This product includes software and model weights developed by Samuel Kihahu.
+
+Upstream Base Models (Apache License 2.0):
+- Qwen/Qwen3-TTS-12Hz-1.7B-Base (Alibaba Cloud Qwen Team)
+- Qwen/Qwen3-4B (Alibaba Cloud Qwen Team)
+
+Dataset Attributions:
+- African Next Voices Kenya Kikuyu corpus (MCAA1-MSU/anv_data_ke, CC-BY-4.0)
+  and filtered preparation (karanjaxyz/kikuyu-tts-filtered)
+- English-Kikuyu sentence pair dataset (KnoxDevelopers/english_kikuyu_sentence_pair_dataset)
+- Optional evaluation/demo voice reference clips derived from Google WaxalNLP
+  (google/WaxalNLP, kik_tts, CC-BY-SA-4.0; distributed separately from model weights)
