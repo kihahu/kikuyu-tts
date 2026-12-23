@@ -259,7 +259,11 @@ def main() -> None:
     parser.add_argument("--mt-base-model", default="models/Qwen3-4B-HF")
     parser.add_argument("--mt-adapter", default="artifacts/qwen3_4b_en_kik_mt/qwen3_4b_lora_r64_v1/checkpoint-best")
     parser.add_argument("--batch-size", type=int, default=8)
-    parser.add_argument("--tts-checkpoint", default="artifacts/qwen3_tts_kikuyu_sft/qwen3_1p7b_kik_80h_v1/checkpoint-step-1000")
+    # Private Pro content checkpoint (CTC-cleaned Pro v4 + v3 soup — not for public HF release)
+    parser.add_argument(
+        "--tts-checkpoint",
+        default="artifacts/qwen3_tts_kikuyu_sft/qwen3_1p7b_kik_pro_v4_soup_v3_v4",
+    )
     parser.add_argument("--female-ref", default="data/qwen3_tts_kikuyu_80h/speaker_refs/waxal_Female_1_clean.wav")
     parser.add_argument("--male-ref", default="data/qwen3_tts_kikuyu_80h/speaker_refs/waxal_Male_1_clean.wav")
     parser.add_argument("--output-dir", default="artifacts/tts_eval/local_v2_comparison")

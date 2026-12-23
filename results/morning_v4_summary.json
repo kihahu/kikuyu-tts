@@ -1,0 +1,269 @@
+{
+  "official_12p_ex_p10": {
+    "v1_step1000_clean": {
+      "ex_p10_wer": 30.52,
+      "ex_p10_cer": 7.88,
+      "mean_dur": 3.65,
+      "mean_cps": 14.5
+    },
+    "v4_step600": {
+      "ex_p10_wer": 29.29,
+      "ex_p10_cer": 5.41,
+      "mean_dur": 3.7,
+      "mean_cps": 14.3
+    },
+    "v4_soup_v3_v4": {
+      "ex_p10_wer": 38.36,
+      "ex_p10_cer": 6.97,
+      "mean_dur": 3.75,
+      "mean_cps": 13.9
+    }
+  },
+  "story_lion_and_mouse": {
+    "v1_single": {
+      "mean_wer": 34.85,
+      "mean_cer": 5.96,
+      "max_scene_cer": 12.1,
+      "scenes_under_5pct_cer": 6
+    },
+    "v3_single": {
+      "mean_wer": 34.7,
+      "mean_cer": 6.41,
+      "max_scene_cer": 11.0,
+      "scenes_under_5pct_cer": 6
+    },
+    "v4_step600_rerank4": {
+      "mean_wer": 27.15,
+      "mean_cer": 4.0,
+      "max_scene_cer": 7.1,
+      "scenes_under_5pct_cer": 8
+    },
+    "v4_soup_rerank4": {
+      "mean_wer": 21.03,
+      "mean_cer": 3.55,
+      "max_scene_cer": 5.5,
+      "scenes_under_5pct_cer": 11
+    }
+  },
+  "conversational_12p": {
+    "v1_xvec": {
+      "wer": 28.82,
+      "cer": 6.98,
+      "mean_span_st": 10.98,
+      "mean_std_st": 4.2,
+      "mean_pause_pct": 14.9,
+      "mean_cps": 13.74,
+      "max_dur_s": 6.16
+    },
+    "v2_step400_xvec": {
+      "wer": 28.52,
+      "cer": 6.75,
+      "mean_span_st": 10.0,
+      "mean_std_st": 3.85,
+      "mean_pause_pct": 14.8,
+      "mean_cps": 14.65,
+      "max_dur_s": 5.58
+    },
+    "v2_step400_icl": {
+      "wer": 32.03,
+      "cer": 6.53,
+      "mean_span_st": 11.81,
+      "mean_std_st": 4.52,
+      "mean_pause_pct": 15.8,
+      "mean_cps": 14.5,
+      "max_dur_s": 5.58
+    },
+    "v3_step200_xvec": {
+      "wer": 33.92,
+      "cer": 6.93,
+      "mean_span_st": 11.42,
+      "mean_std_st": 4.16,
+      "mean_pause_pct": 14.6,
+      "mean_cps": 14.03,
+      "max_dur_s": 5.28
+    },
+    "v3_step200_icl": {
+      "wer": 37.47,
+      "cer": 8.34,
+      "mean_span_st": 9.42,
+      "mean_std_st": 3.78,
+      "mean_pause_pct": 16.2,
+      "mean_cps": 14.98,
+      "max_dur_s": 5.98
+    },
+    "v3_step400_xvec": {
+      "wer": 31.57,
+      "cer": 6.43,
+      "mean_span_st": 8.17,
+      "mean_std_st": 3.36,
+      "mean_pause_pct": 17.4,
+      "mean_cps": 13.67,
+      "max_dur_s": 5.36
+    },
+    "v3_step400_icl": {
+      "wer": 37.73,
+      "cer": 7.84,
+      "mean_span_st": 9.76,
+      "mean_std_st": 3.79,
+      "mean_pause_pct": 17.0,
+      "mean_cps": 14.27,
+      "max_dur_s": 5.14
+    },
+    "soup_v2_v3_xvec": {
+      "wer": 29.97,
+      "cer": 5.57,
+      "mean_span_st": 10.81,
+      "mean_std_st": 4.03,
+      "mean_pause_pct": 15.0,
+      "mean_cps": 14.29,
+      "max_dur_s": 5.5
+    },
+    "soup_v2_v3_icl": {
+      "wer": 41.53,
+      "cer": 8.79,
+      "mean_span_st": 10.0,
+      "mean_std_st": 3.9,
+      "mean_pause_pct": 15.9,
+      "mean_cps": 14.75,
+      "max_dur_s": 5.02
+    },
+    "soup_tri_xvec": {
+      "wer": 32.07,
+      "cer": 6.42,
+      "mean_span_st": 10.22,
+      "mean_std_st": 3.74,
+      "mean_pause_pct": 15.9,
+      "mean_cps": 13.9,
+      "max_dur_s": 5.56
+    },
+    "soup_tri_icl": {
+      "wer": 46.9,
+      "cer": 18.0,
+      "mean_span_st": 11.11,
+      "mean_std_st": 4.24,
+      "mean_pause_pct": 17.6,
+      "mean_cps": 13.7,
+      "max_dur_s": 6.92
+    },
+    "v4_step200_xvec": {
+      "wer": 34.25,
+      "cer": 7.19,
+      "mean_span_st": 10.03,
+      "mean_std_st": 3.8,
+      "mean_pause_pct": 15.7,
+      "mean_cps": 13.33,
+      "max_dur_s": 6.64,
+      "q_vs_s_contrast_st": 0.85
+    },
+    "v4_step200_icl": {
+      "wer": 33.46,
+      "cer": 7.38,
+      "mean_span_st": 9.66,
+      "mean_std_st": 3.75,
+      "mean_pause_pct": 14.8,
+      "mean_cps": 14.28,
+      "max_dur_s": 5.54,
+      "q_vs_s_contrast_st": 0.93
+    },
+    "v4_step400_xvec": {
+      "wer": 32.1,
+      "cer": 6.71,
+      "mean_span_st": 10.06,
+      "mean_std_st": 3.81,
+      "mean_pause_pct": 16.2,
+      "mean_cps": 13.57,
+      "max_dur_s": 5.84,
+      "q_vs_s_contrast_st": 1.36
+    },
+    "v4_step400_icl": {
+      "wer": 42.9,
+      "cer": 10.02,
+      "mean_span_st": 9.75,
+      "mean_std_st": 3.84,
+      "mean_pause_pct": 15.1,
+      "mean_cps": 15.39,
+      "max_dur_s": 5.5,
+      "q_vs_s_contrast_st": 1.91
+    },
+    "v4_step600_xvec": {
+      "wer": 32.73,
+      "cer": 5.21,
+      "mean_span_st": 10.02,
+      "mean_std_st": 3.79,
+      "mean_pause_pct": 15.3,
+      "mean_cps": 13.37,
+      "max_dur_s": 5.84,
+      "q_vs_s_contrast_st": 1.41
+    },
+    "v4_step600_icl": {
+      "wer": 32.48,
+      "cer": 6.22,
+      "mean_span_st": 10.36,
+      "mean_std_st": 4.08,
+      "mean_pause_pct": 14.9,
+      "mean_cps": 14.58,
+      "max_dur_s": 6.58,
+      "q_vs_s_contrast_st": 3.06
+    },
+    "v4_step800_xvec": {
+      "wer": 30.26,
+      "cer": 5.18,
+      "mean_span_st": 9.52,
+      "mean_std_st": 3.72,
+      "mean_pause_pct": 15.1,
+      "mean_cps": 13.59,
+      "max_dur_s": 5.84,
+      "q_vs_s_contrast_st": -0.16
+    },
+    "v4_step800_icl": {
+      "wer": 32.47,
+      "cer": 6.27,
+      "mean_span_st": 8.81,
+      "mean_std_st": 3.6,
+      "mean_pause_pct": 13.8,
+      "mean_cps": 14.87,
+      "max_dur_s": 5.66,
+      "q_vs_s_contrast_st": 2.28
+    },
+    "v4_soup_400_600_xvec": {
+      "wer": 28.77,
+      "cer": 6.63,
+      "mean_span_st": 9.82,
+      "mean_std_st": 3.78,
+      "mean_pause_pct": 15.7,
+      "mean_cps": 13.5,
+      "max_dur_s": 6.86,
+      "q_vs_s_contrast_st": 1.93
+    },
+    "v4_soup_400_600_icl": {
+      "wer": 33.61,
+      "cer": 6.89,
+      "mean_span_st": 10.28,
+      "mean_std_st": 3.77,
+      "mean_pause_pct": 14.8,
+      "mean_cps": 14.84,
+      "max_dur_s": 5.08,
+      "q_vs_s_contrast_st": 1.64
+    },
+    "v4_soup_v3_v4_xvec": {
+      "wer": 26.83,
+      "cer": 5.63,
+      "mean_span_st": 9.08,
+      "mean_std_st": 3.6,
+      "mean_pause_pct": 16.2,
+      "mean_cps": 13.81,
+      "max_dur_s": 5.5,
+      "q_vs_s_contrast_st": -0.61
+    },
+    "v4_soup_v3_v4_icl": {
+      "wer": 33.81,
+      "cer": 6.46,
+      "mean_span_st": 10.36,
+      "mean_std_st": 4.09,
+      "mean_pause_pct": 16.8,
+      "mean_cps": 13.35,
+      "max_dur_s": 6.3,
+      "q_vs_s_contrast_st": 0.61
+    }
+  }
+}

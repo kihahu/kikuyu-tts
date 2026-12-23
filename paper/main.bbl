@@ -1,0 +1,147 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adelani et~al.(2024)Adelani, Liu, Shen, Vassilyev, Alabi, Mao, Gao,
+  and Lee]{adelani2024sib200}
+David~Ifeoluwa Adelani, Hannah Liu, Xiaoyu Shen, Nikita Vassilyev, Jesujoba~O.
+  Alabi, Yanke Mao, Haonan Gao, and En-Shiun~Annie Lee.
+\newblock {SIB-200}: A simple, inclusive, and big evaluation dataset for topic
+  classification in 200+ languages and dialects.
+\newblock In \emph{Proceedings of the 18th Conference of the European Chapter
+  of the Association for Computational Linguistics (EACL)}, pages 226--245,
+  2024.
+
+\bibitem[{African Next Voices Consortium}(2025)]{anv2025}
+{African Next Voices Consortium}.
+\newblock African next voices: Kenyan speech corpus ({ANV-KE}).
+\newblock \url{https://huggingface.co/datasets/MCAA1-MSU/anv_data_ke}, 2025.
+
+\bibitem[Clements(1984)]{clements1984kikuyu}
+George~N. Clements.
+\newblock Principles of tone assignment in {Kikuyu}.
+\newblock In George~N. Clements and John Goldsmith, editors,
+  \emph{Autosegmental Studies in Bantu Tone}, pages 281--339. Foris
+  Publications, 1984.
+
+\bibitem[Davy and Nurse(1982)]{davy1982dahls}
+J.~I.~M. Davy and Derek Nurse.
+\newblock Synchronic versions of {Dahl's} law: The multiple applications of a
+  phonological dissimilation rule.
+\newblock \emph{Journal of African Languages and Linguistics}, 4\penalty0
+  (2):\penalty0 157--195, 1982.
+
+\bibitem[Desplanques et~al.(2020)Desplanques, Thienpondt, and
+  Demuynck]{desplanques2020ecapa}
+Brecht Desplanques, Jenthe Thienpondt, and Kris Demuynck.
+\newblock {ECAPA-TDNN}: Emphasized channel attention, propagation and
+  aggregation in {TDNN} based speaker verification.
+\newblock In \emph{Proceedings of Interspeech}, pages 3830--3834, 2020.
+
+\bibitem[{Google Research Africa}(2026)]{waxal2026}
+{Google Research Africa}.
+\newblock {WAXAL}: Open-source multilingual speech and {NLP} corpora for
+  african languages.
+\newblock \url{https://huggingface.co/datasets/google/WaxalNLP}, 2026.
+
+\bibitem[Graves et~al.(2006)Graves, Fern{\'a}ndez, Gomez, and
+  Schmidhuber]{graves2006ctc}
+Alex Graves, Santiago Fern{\'a}ndez, Faustino Gomez, and J{\"u}rgen
+  Schmidhuber.
+\newblock Connectionist temporal classification: Labelling unsegmented sequence
+  data with recurrent neural networks.
+\newblock In \emph{Proceedings of the 23rd International Conference on Machine
+  Learning (ICML)}, pages 369--376, 2006.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Kim et~al.(2021)Kim, Kong, and Son]{kim2021vits}
+Jaehyeon Kim, Jungil Kong, and Juhee Son.
+\newblock Conditional variational autoencoder with adversarial learning for
+  end-to-end text-to-speech.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning (ICML)}, pages 5530--5540, 2021.
+
+\bibitem[{NLLB Team} et~al.(2022){NLLB Team}, Costa-juss{\`a}, Cross,
+  {\c{C}}elebi, Elbayad, Heafield, Heffernan, Kalbassi, Lam, Licht, Maillard,
+  Sun, Wang, Wenzek, Youngblood, Akula, Barrault, Gonzalez, Hansanti, Hoffman,
+  Jarrett, Sadagopan, Rowe, Spruit, Tran, Andrews, Ayan, Bhosale, Edunov, Fan,
+  Gao, Goswami, Guzm{\'a}n, Koehn, Mourachko, Ropers, Saleem, Schwenk, and
+  Wang]{costa2022nllb}
+{NLLB Team}, Marta~R. Costa-juss{\`a}, James Cross, Onur {\c{C}}elebi, Maha
+  Elbayad, Kenneth Heafield, Kevin Heffernan, Elahe Kalbassi, Janice Lam,
+  Daniel Licht, Jean Maillard, Anna Sun, Skyler Wang, Guillaume Wenzek,
+  Al~Youngblood, Bapi Akula, Loic Barrault, Gabriel~Mejia Gonzalez, Prangthip
+  Hansanti, John Hoffman, Semarley Jarrett, Kaushik~Ram Sadagopan, Dirk Rowe,
+  Shannon Spruit, Chau Tran, Pierre Andrews, Necip~Fazil Ayan, Shruti Bhosale,
+  Sergey Edunov, Angela Fan, Cynthia Gao, Vedanuj Goswami, Francisco
+  Guzm{\'a}n, Philipp Koehn, Alexandre Mourachko, Christophe Ropers, Safiyyah
+  Saleem, Holger Schwenk, and Jeff Wang.
+\newblock No language left behind: Scaling human-centered machine translation.
+\newblock \emph{arXiv preprint arXiv:2207.04672}, 2022.
+
+\bibitem[Ojo et~al.(2025)Ojo, Ogundepo, Oladipo, Ogueji, Lin, Stenetorp, and
+  Adelani]{ojo2025afrobench}
+Jessica Ojo, Odunayo Ogundepo, Akintunde Oladipo, Kelechi Ogueji, Jimmy Lin,
+  Pontus Stenetorp, and David~Ifeoluwa Adelani.
+\newblock {AfroBench}: How good are large language models on {African}
+  languages?
+\newblock \emph{arXiv preprint arXiv:2311.07978}, 2025.
+
+\bibitem[Popovi{\'c}(2017)]{popovic2017chrf}
+Maja Popovi{\'c}.
+\newblock {chrF++}: Words helping character n-grams.
+\newblock In \emph{Proceedings of the Second Conference on Machine Translation
+  (WMT)}, pages 612--618, 2017.
+
+\bibitem[Post(2018)]{post2018sacrebleu}
+Matt Post.
+\newblock A call for clarity in reporting {BLEU} scores.
+\newblock In \emph{Proceedings of the Third Conference on Machine Translation
+  (WMT)}, pages 186--191, 2018.
+
+\bibitem[Pratap et~al.(2024)Pratap, Tjandra, Shi, Tomasello, Babu, Kundu,
+  Elkahky, Ni, Vyas, Fazel-Zarandi, Baevski, Adi, Zhang, Hsu, Conneau, and
+  Auli]{pratap2024mms}
+Vineel Pratap, Andros Tjandra, Bowen Shi, Paden Tomasello, Arun Babu, Sayani
+  Kundu, Ali Elkahky, Zhaoheng Ni, Apoorv Vyas, Maryam Fazel-Zarandi, Alexei
+  Baevski, Yossi Adi, Xiaohui Zhang, Wei-Ning Hsu, Alexis Conneau, and Michael
+  Auli.
+\newblock Scaling speech technology to 1,000+ languages.
+\newblock \emph{Journal of Machine Learning Research}, 25\penalty0
+  (97):\penalty0 1--52, 2024.
+
+\bibitem[{Qwen Team}(2025)]{qwen3technical2025}
+{Qwen Team}.
+\newblock Qwen3 technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[{Qwen Team}(2026)]{qwen3tts2026}
+{Qwen Team}.
+\newblock {Qwen3-TTS}: Open-source multilingual zero-shot voice cloning and
+  streaming speech synthesis.
+\newblock \url{https://github.com/QwenLM/Qwen3-TTS}, 2026.
+\newblock Model checkpoint:
+  \url{https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base}.
+
+\bibitem[Wortsman et~al.(2022)Wortsman, Ilharco, Gadre, Roelofs, Gontijo-Lopes,
+  Morcos, Namkoong, Farhadi, Carmon, Kornblith, and
+  Schmidt]{wortsman2022modelsoups}
+Mitchell Wortsman, Gabriel Ilharco, Samir~Ya Gadre, Rebecca Roelofs, Raphael
+  Gontijo-Lopes, Ari~S. Morcos, Hongseok Namkoong, Ali Farhadi, Yair Carmon,
+  Simon Kornblith, and Ludwig Schmidt.
+\newblock Model soups: Averaging weights of multiple fine-tuned models improves
+  accuracy without increasing inference time.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning (ICML)}, pages 23965--23998, 2022.
+
+\end{thebibliography}

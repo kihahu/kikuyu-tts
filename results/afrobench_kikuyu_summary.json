@@ -1,0 +1,683 @@
+{
+  "benchmark": "AfroBench (Kikuyu / kik_Latn full coverage)",
+  "datasets": {
+    "flores200_devtest": 1012,
+    "sib200_test": 204,
+    "contamination_overlap_v1_train": 0,
+    "contamination_overlap_v2_train": 0
+  },
+  "models": {
+    "nllb_200_600m": {
+      "model": "facebook/nllb-200-distilled-600M",
+      "elapsed_sec": 386.8,
+      "flores_en_kik": {
+        "nllb_direct": {
+          "n_rows": 1012,
+          "chrf": 37.39,
+          "chrf_ci95": [
+            36.54,
+            38.17
+          ],
+          "chrf++": 34.63,
+          "bleu": 10.15,
+          "bleu_ci95": [
+            9.46,
+            10.8
+          ],
+          "diacritic_pct": 99.6,
+          "dahls_law_clean_pct": 99.7
+        }
+      },
+      "flores_kik_en": {
+        "nllb_direct": {
+          "n_rows": 1012,
+          "chrf": 44.38,
+          "chrf_ci95": [
+            43.42,
+            45.39
+          ],
+          "chrf++": 42.63,
+          "bleu": 19.21,
+          "bleu_ci95": [
+            17.98,
+            20.49
+          ]
+        }
+      },
+      "samples_en_kik": [
+        {
+          "en": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.",
+          "ref": "\"Rĩu twĩna mbĩa cia mĩeri ĩna irarĩ na mũrimũ wa cukari na rĩu itirĩ naguo\" Nake akĩongerera.",
+          "hyp": "Oigire ũũ: \"Rĩu tũrĩ na mbeũ iria itarĩ na cukari iria ciarĩ na cukari, iria irĩ na mĩaka ĩna\"."
+        },
+        {
+          "en": "Dr. Ehud Ur, professor of medicine at Dalhousie University in Halifax, Nova Scotia and chair of the clinical and scientific division of the Canadian Diabetes Association cautioned that the research is still in its early days.",
+          "ref": "Dagĩtarĩ Ehud Ur, profesa wa dawa cukuru mũnene wa Dalhousie Halifax, Nova Scotia na mũikarĩri gĩtĩ wa rũhonge rwa ũrigitani na ũthuthuria wa gĩkundi kĩa arũaru a mũrimu wa cukari Canada akĩheana mũkana atĩ ũthuthuria no hĩndĩ ũrambĩrĩirie",
+          "hyp": "Dr. Ehud Ur, profesa wa ũrigitani thĩinĩ wa Yunivasiti ya Dalhousie thĩinĩ wa Halifax, Nova Scotia, na mũtongoria wa gĩkundi kĩa ũrigitani na sayansi kĩa Canadian Diabetes Association, nĩ eerire atĩ ũthuthuria ũcio no ũrĩ o matukũ-inĩ ma mbere."
+        },
+        {
+          "en": "Like some other experts, he is skeptical about whether diabetes can be cured, noting that these findings have no relevance to people who already have Type 1 diabetes.",
+          "ref": "Ota ataalamu acio angĩ, we arĩ na nganja atĩ mũrimũ wa cukari nĩ ũrĩ kĩhonia, na akoona atĩ maumĩrira maya matirĩ na bata harĩ andũ arĩa marĩ na mũrimũ wa cukari mũthemba wa mbere.",
+          "hyp": "O ta athomi angĩ, nĩ arĩ na nganja igũrũ rĩgiĩ kana mũndũ no ahote kũhonia cukari wa njohi, akiuga atĩ maũndũ macio matikoragwo marĩ ma bata harĩ andũ arĩa marĩ na cukari wa mũthemba wa 1."
+        },
+        {
+          "en": "On Monday, Sara Danius, permanent secretary of the Nobel Committee for Literature at the Swedish Academy, publicly announced during a radio program on Sveriges Radio in Sweden the committee, unable to reach Bob Dylan directly about winning the 2016 Nobel Prize in Literature, had abandoned its efforts to reach him.",
+          "ref": "Na mũthenya wa mwambĩrĩrio, Danius, mwandĩki mũkaru wa kamĩtĩ ya Nobel ya Literature chukuru wa Swedish, akĩanĩrĩra kameme-inĩ ka Sveriges kũu Sweden atĩ nĩaremirwo nĩ gũkinyĩra Bob Dylan ĩmwe kwa ĩmwe nĩ ũhoro wa ũcindani wa kĩheo kĩa Nobel kĩa wandĩki wa literature kĩa mwaka wa ngiri igĩrĩ na ikũmi na ithathatũ, na nĩatiganĩte na mĩhang'o oyothe ya kũgeria kumukinyira.",
+          "hyp": "Mũthenya wa Jumatatu, Sara Danius, mũrori wa tene na tene wa Kamĩtĩ ya Nobel ya Ũhoro-ũrĩa-Mwega thĩinĩ wa Swedish Academy, nĩamenyithanirie atĩ kamĩtĩ ĩyo, nĩ ũndũ wa kwaga kũhota kwaranĩria na Bob Dylan ĩmwe kwa ĩmwe igũrũ rĩgiĩ kũheo kĩheo kĩa Nobel kĩa 2016 kĩa Ũhoro-ũrĩa-Mwega, nĩ ĩtiganĩte na mĩbango yayo ya gũkinya kũrĩ we."
+        },
+        {
+          "en": "Danius said, \"Right now we are doing nothing. I have called and sent emails to his closest collaborator and received very friendly replies. For now, that is certainly enough.\"",
+          "ref": "Danius araugire \"Kahinda gaka gũtirĩ ũndũ tũreka. Nĩ jĩtĩte na ngatuma marũa ma rũhuho kũrĩ andũ a hakuhĩ arĩa marutithanagia wĩra nake na nganyita macokio ma ũrata.",
+          "hyp": "Danius oigire, \"Ihinda-inĩ rĩrĩ tũtiĩkaga ũndũ o na ũmwe. Nĩ ndahũrĩte thimũ na ngĩhũrĩra mũrutithania wake wa hakuhĩ marũa ma marũa na nĩ ndacokire na ũrata mũno. Kwa ihinda rĩrĩ, ũguo nĩ kũiganĩire\"."
+        },
+        {
+          "en": "Previously, Ring's CEO, Jamie Siminoff, remarked the company started when his doorbell wasn't audible from his shop in his garage.",
+          "ref": "Kahinda kahetũku, mũnene wa Ring, Jamie Siminoff, akiuga kĩganda kĩambĩrĩirie hĩndĩ ĩrĩa ngengere ya mũrango wake ĩtangĩaiguĩkire kuma nduka-ĩnĩ yake",
+          "hyp": "Mbere ĩyo, mũtongoria mũnene wa Ring, Jamie Siminoff, oigire atĩ kambuni ĩyo yambĩrĩirie rĩrĩa mũrango wake wahingĩirio kuuma wabici-inĩ yake thĩinĩ wa karatathi gake."
+        },
+        {
+          "en": "He built a WiFi door bell, he said.",
+          "ref": "Nĩathondekete mũtambo wa ngengere ya mũrango-inĩ ĩnyitithanĩtio na WiFi, nake akiuga.",
+          "hyp": "Oigire atĩ nĩ aathondekire kĩhingo kĩa mũrango wa Wi-Fi."
+        },
+        {
+          "en": "Siminoff said sales boosted after his 2013 appearance in a Shark Tank episode where the show panel declined funding the startup.",
+          "ref": "Siminoff akiuga wendia nĩ wongererekete kuma rĩrĩa onekanire tabarĩra-inĩ ya shark Tank, kuma rĩrĩa arũgamĩrĩri maregire kũheana kĩgĩna gĩa kwambĩrĩria biacara.",
+          "hyp": "Siminoff oigĩte atĩ indo cia kũgũra nĩ ciongererekete thutha wa kwĩyonera gĩcunjĩ-inĩ kĩa Shark Tank mwaka wa 2013, rĩrĩa gĩkundi kĩa arĩa maarutaga wĩra kĩaregire kũruta mbeca cia kũruta wĩra."
+        },
+        {
+          "en": "In late 2017, Siminoff appeared on shopping television channel QVC.",
+          "ref": "Mwaka wa 2017 ugĩ thira, Siminoff nionekanire televisheni ya ũgũri QVC.",
+          "hyp": "Mũthia-inĩ wa mwaka wa 2017, Siminoff nĩ onanirie TV ya QVC."
+        },
+        {
+          "en": "Ring also settled a lawsuit with competing security company, the ADT Corporation.",
+          "ref": "Ring nĩacokire akĩnina ciira wa watho na acindani ake a kambũni ya ũgitĩri, ADT.",
+          "hyp": "O na ningĩ Ring nĩ aahingirie ciira na kambuni ĩmwe ya ũgitĩri, ADT Corporation."
+        }
+      ]
+    },
+    "qwen3_4b_zeroshot": {
+      "model": "/home/kihahu/src/kikuyu-tts/models/Qwen3-4B-HF",
+      "flores_en_kik": {
+        "native_mt_prompt": {
+          "n_rows": 1012,
+          "chrf": 10.84,
+          "chrf_ci95": [
+            10.48,
+            11.2
+          ],
+          "chrf++": 9.25,
+          "bleu": 0.6,
+          "bleu_ci95": [
+            0.47,
+            0.72
+          ],
+          "diacritic_pct": 5.04,
+          "dahls_law_clean_pct": 100.0
+        },
+        "prompt_1": {
+          "n_rows": 1012,
+          "chrf": 12.17,
+          "chrf_ci95": [
+            11.68,
+            12.56
+          ],
+          "chrf++": 10.26,
+          "bleu": 0.79,
+          "bleu_ci95": [
+            0.59,
+            0.99
+          ],
+          "diacritic_pct": 0.0,
+          "dahls_law_clean_pct": 100.0
+        },
+        "prompt_2": {
+          "n_rows": 1012,
+          "chrf": 10.8,
+          "chrf_ci95": [
+            10.4,
+            11.17
+          ],
+          "chrf++": 9.22,
+          "bleu": 0.63,
+          "bleu_ci95": [
+            0.51,
+            0.75
+          ],
+          "diacritic_pct": 0.0,
+          "dahls_law_clean_pct": 100.0
+        },
+        "prompt_3": {
+          "n_rows": 1012,
+          "chrf": 10.78,
+          "chrf_ci95": [
+            10.39,
+            11.22
+          ],
+          "chrf++": 9.27,
+          "bleu": 0.65,
+          "bleu_ci95": [
+            0.54,
+            0.79
+          ],
+          "diacritic_pct": 0.0,
+          "dahls_law_clean_pct": 100.0
+        }
+      },
+      "flores_kik_en": {
+        "prompt_2": {
+          "n_rows": 1012,
+          "chrf": 23.63,
+          "chrf_ci95": [
+            22.93,
+            24.41
+          ],
+          "chrf++": 21.31,
+          "bleu": 3.58,
+          "bleu_ci95": [
+            3.08,
+            4.04
+          ]
+        }
+      },
+      "sib_kik": {
+        "prompt_1": {
+          "n_rows": 204,
+          "weighted_f1": 10.0,
+          "acc": 25.0,
+          "weighted_f1_norm": 10.0,
+          "acc_norm": 25.0
+        },
+        "prompt_2": {
+          "n_rows": 204,
+          "weighted_f1": 39.96,
+          "acc": 35.78,
+          "weighted_f1_norm": 41.13,
+          "acc_norm": 37.25
+        },
+        "prompt_3": {
+          "n_rows": 204,
+          "weighted_f1": 21.57,
+          "acc": 21.08,
+          "weighted_f1_norm": 21.3,
+          "acc_norm": 25.0
+        },
+        "prompt_4": {
+          "n_rows": 204,
+          "weighted_f1": 29.28,
+          "acc": 37.25,
+          "weighted_f1_norm": 21.66,
+          "acc_norm": 32.35
+        },
+        "prompt_5": {
+          "n_rows": 204,
+          "weighted_f1": 11.95,
+          "acc": 14.71,
+          "weighted_f1_norm": 10.0,
+          "acc_norm": 25.0
+        }
+      },
+      "samples_en_kik_native": [
+        {
+          "en": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.",
+          "ref": "\"Rĩu twĩna mbĩa cia mĩeri ĩna irarĩ na mũrimũ wa cukari na rĩu itirĩ naguo\" Nake akĩongerera.",
+          "hyp": "\"Kwa wewe na kipato kati ya mwanamke mchezo ya mwezi kumi na mwanamke mchezo ya mwezi kumi kwa kipato kati ya mwanamke mchezo ya mwezi kumi kwa kipato kati ya mwanamke mchezo ya mwezi kumi,\" kwa kipato kati ya mwanamke mchezo ya mwezi kumi kwa kipato kati ya mwanamke mchezo ya mwezi kumi."
+        },
+        {
+          "en": "Dr. Ehud Ur, professor of medicine at Dalhousie University in Halifax, Nova Scotia and chair of the clinical and scientific division of the Canadian Diabetes Association cautioned that the research is still in its early days.",
+          "ref": "Dagĩtarĩ Ehud Ur, profesa wa dawa cukuru mũnene wa Dalhousie Halifax, Nova Scotia na mũikarĩri gĩtĩ wa rũhonge rwa ũrigitani na ũthuthuria wa gĩkundi kĩa arũaru a mũrimu wa cukari Canada akĩheana mũkana atĩ ũthuthuria no hĩndĩ ũrambĩrĩirie",
+          "hyp": "Dr. Ehud Ur, mwanamke mwa mchezo ya mungu katika Unigwasi ya Dalhousie katika Halifax, Nova Scotia, na mwanamke wa matoe ya mchezo na matoe ya mungu ya Asubuhi ya Diabetes ya Kanada, kusikiliza kuwa matoe huu inaokwama kwa matoe ya mungu."
+        },
+        {
+          "en": "Like some other experts, he is skeptical about whether diabetes can be cured, noting that these findings have no relevance to people who already have Type 1 diabetes.",
+          "ref": "Ota ataalamu acio angĩ, we arĩ na nganja atĩ mũrimũ wa cukari nĩ ũrĩ kĩhonia, na akoona atĩ maumĩrira maya matirĩ na bata harĩ andũ arĩa marĩ na mũrimũ wa cukari mũthemba wa mbere.",
+          "hyp": "Kwa kati ya mafaniki mwingi, alisikili kwa kuchaguliwa kwa kujibana na kujibana kwa kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na kujibana na"
+        },
+        {
+          "en": "On Monday, Sara Danius, permanent secretary of the Nobel Committee for Literature at the Swedish Academy, publicly announced during a radio program on Sveriges Radio in Sweden the committee, unable to reach Bob Dylan directly about winning the 2016 Nobel Prize in Literature, had abandoned its efforts to reach him.",
+          "ref": "Na mũthenya wa mwambĩrĩrio, Danius, mwandĩki mũkaru wa kamĩtĩ ya Nobel ya Literature chukuru wa Swedish, akĩanĩrĩra kameme-inĩ ka Sveriges kũu Sweden atĩ nĩaremirwo nĩ gũkinyĩra Bob Dylan ĩmwe kwa ĩmwe nĩ ũhoro wa ũcindani wa kĩheo kĩa Nobel kĩa wandĩki wa literature kĩa mwaka wa ngiri igĩrĩ na ikũmi na ithathatũ, na nĩatiganĩte na mĩhang'o oyothe ya kũgeria kumukinyira.",
+          "hyp": "Kwa mwezi ya Mwana, Sara Danius, mponya mwa kipindi cha Kipindi ya Nobel katika Kipindi ya Swahili, kusikiliza kwa matokeo ya radio ya Sveriges Radio katika Swahili, kipindi cha kipindi kwa kipindi ya Swahili, kwa kipindi ya kipindi kwa kipindi ya Swahili, kipindi cha kipindi kwa kipindi ya Swahili, kipindi cha kipindi kwa kipindi ya Swahili, kipindi cha kipindi kwa kipindi ya Swahili, kipindi cha kipindi kwa kipindi ya Swahili, kipindi cha kipindi kwa kipindi ya Swahili, kipindi cha kipindi kwa"
+        },
+        {
+          "en": "Danius said, \"Right now we are doing nothing. I have called and sent emails to his closest collaborator and received very friendly replies. For now, that is certainly enough.\"",
+          "ref": "Danius araugire \"Kahinda gaka gũtirĩ ũndũ tũreka. Nĩ jĩtĩte na ngatuma marũa ma rũhuho kũrĩ andũ a hakuhĩ arĩa marutithanagia wĩra nake na nganyita macokio ma ũrata.",
+          "hyp": "Danius alikuwa amewekwa, \"Kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe kwa wewe k"
+        },
+        {
+          "en": "Previously, Ring's CEO, Jamie Siminoff, remarked the company started when his doorbell wasn't audible from his shop in his garage.",
+          "ref": "Kahinda kahetũku, mũnene wa Ring, Jamie Siminoff, akiuga kĩganda kĩambĩrĩirie hĩndĩ ĩrĩa ngengere ya mũrango wake ĩtangĩaiguĩkire kuma nduka-ĩnĩ yake",
+          "hyp": "Kwa wakati wa kati, mkuu ya Ring, Jamie Siminoff, alikuwa na kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango kwa kipango"
+        },
+        {
+          "en": "He built a WiFi door bell, he said.",
+          "ref": "Nĩathondekete mũtambo wa ngengere ya mũrango-inĩ ĩnyitithanĩtio na WiFi, nake akiuga.",
+          "hyp": "Nyeu kwa matokeo ya WiFi, kwa kati ya kati."
+        },
+        {
+          "en": "Siminoff said sales boosted after his 2013 appearance in a Shark Tank episode where the show panel declined funding the startup.",
+          "ref": "Siminoff akiuga wendia nĩ wongererekete kuma rĩrĩa onekanire tabarĩra-inĩ ya shark Tank, kuma rĩrĩa arũgamĩrĩri maregire kũheana kĩgĩna gĩa kwambĩrĩria biacara.",
+          "hyp": "Siminoff alikuwa na kutosha kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia kwa kwa kuchangia"
+        },
+        {
+          "en": "In late 2017, Siminoff appeared on shopping television channel QVC.",
+          "ref": "Mwaka wa 2017 ugĩ thira, Siminoff nionekanire televisheni ya ũgũri QVC.",
+          "hyp": "Kwa mwele 2017, Siminoff alipata kwa matokeo ya chakula kati ya QVC."
+        },
+        {
+          "en": "Ring also settled a lawsuit with competing security company, the ADT Corporation.",
+          "ref": "Ring nĩacokire akĩnina ciira wa watho na acindani ake a kambũni ya ũgitĩri, ADT.",
+          "hyp": "Kweli kwa matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya matokeo ya mato"
+        }
+      ],
+      "sib_kik_summary": {
+        "best_weighted_f1": 39.96,
+        "avg_weighted_f1": 22.55,
+        "best_acc": 37.25
+      },
+      "elapsed_sec": 1835.3
+    },
+    "qwen3_4b_lora_v1_ep2": {
+      "model": "/home/kihahu/src/kikuyu-tts/artifacts/qwen3_4b_en_kik_mt/qwen3_4b_lora_r64_v1/checkpoint-epoch-2",
+      "flores_en_kik": {
+        "native_mt_prompt": {
+          "n_rows": 1012,
+          "chrf": 38.77,
+          "chrf_ci95": [
+            38.0,
+            39.49
+          ],
+          "chrf++": 36.01,
+          "bleu": 10.82,
+          "bleu_ci95": [
+            10.16,
+            11.55
+          ],
+          "diacritic_pct": 99.9,
+          "dahls_law_clean_pct": 99.9
+        },
+        "prompt_1": {
+          "n_rows": 1012,
+          "chrf": 36.88,
+          "chrf_ci95": [
+            36.23,
+            37.54
+          ],
+          "chrf++": 34.11,
+          "bleu": 9.92,
+          "bleu_ci95": [
+            9.22,
+            10.59
+          ],
+          "diacritic_pct": 100.0,
+          "dahls_law_clean_pct": 99.9
+        },
+        "prompt_2": {
+          "n_rows": 1012,
+          "chrf": 38.28,
+          "chrf_ci95": [
+            37.57,
+            39.03
+          ],
+          "chrf++": 35.49,
+          "bleu": 10.63,
+          "bleu_ci95": [
+            9.92,
+            11.38
+          ],
+          "diacritic_pct": 99.8,
+          "dahls_law_clean_pct": 99.8
+        },
+        "prompt_3": {
+          "n_rows": 1012,
+          "chrf": 38.67,
+          "chrf_ci95": [
+            37.95,
+            39.45
+          ],
+          "chrf++": 35.88,
+          "bleu": 10.7,
+          "bleu_ci95": [
+            10.04,
+            11.5
+          ],
+          "diacritic_pct": 99.9,
+          "dahls_law_clean_pct": 99.9
+        }
+      },
+      "flores_kik_en": {
+        "prompt_2": {
+          "n_rows": 1012,
+          "chrf": 18.73,
+          "chrf_ci95": [
+            18.2,
+            19.3
+          ],
+          "chrf++": 16.35,
+          "bleu": 2.6,
+          "bleu_ci95": [
+            2.17,
+            2.99
+          ]
+        }
+      },
+      "sib_kik": {
+        "prompt_1": {
+          "n_rows": 204,
+          "weighted_f1": 11.23,
+          "acc": 17.16,
+          "weighted_f1_norm": 10.0,
+          "acc_norm": 25.0
+        },
+        "prompt_2": {
+          "n_rows": 204,
+          "weighted_f1": 34.07,
+          "acc": 30.39,
+          "weighted_f1_norm": 37.84,
+          "acc_norm": 34.8
+        },
+        "prompt_3": {
+          "n_rows": 204,
+          "weighted_f1": 34.48,
+          "acc": 30.88,
+          "weighted_f1_norm": 29.16,
+          "acc_norm": 35.29
+        },
+        "prompt_4": {
+          "n_rows": 204,
+          "weighted_f1": 40.68,
+          "acc": 40.2,
+          "weighted_f1_norm": 17.5,
+          "acc_norm": 31.86
+        },
+        "prompt_5": {
+          "n_rows": 204,
+          "weighted_f1": 13.78,
+          "acc": 16.67,
+          "weighted_f1_norm": 15.53,
+          "acc_norm": 30.88
+        }
+      },
+      "samples_en_kik_native": [
+        {
+          "en": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.",
+          "ref": "\"Rĩu twĩna mbĩa cia mĩeri ĩna irarĩ na mũrimũ wa cukari na rĩu itirĩ naguo\" Nake akĩongerera.",
+          "hyp": "Akĩongerera atĩ rĩu nĩ makoragwo na nyamũ cia mĩeri ĩna itarĩ na mũrimũ wa cukari iria ciarĩ na mũrimũ ũcio."
+        },
+        {
+          "en": "Dr. Ehud Ur, professor of medicine at Dalhousie University in Halifax, Nova Scotia and chair of the clinical and scientific division of the Canadian Diabetes Association cautioned that the research is still in its early days.",
+          "ref": "Dagĩtarĩ Ehud Ur, profesa wa dawa cukuru mũnene wa Dalhousie Halifax, Nova Scotia na mũikarĩri gĩtĩ wa rũhonge rwa ũrigitani na ũthuthuria wa gĩkundi kĩa arũaru a mũrimu wa cukari Canada akĩheana mũkana atĩ ũthuthuria no hĩndĩ ũrambĩrĩirie",
+          "hyp": "Dr. Ehud Ur, ũrĩa nĩ mũrutani wa ndagĩtarĩ thĩinĩ wa yunivasĩtĩ ya Dalhousie, Halifax, Nova Scotia na mũikarĩri gĩtĩ wa kĩama kĩa diabetes Canada, nĩ aheanire ũhoro wa kũmenya atĩ ũthuthuria ũcio ũrĩ o mũthenya wa mbere."
+        },
+        {
+          "en": "Like some other experts, he is skeptical about whether diabetes can be cured, noting that these findings have no relevance to people who already have Type 1 diabetes.",
+          "ref": "Ota ataalamu acio angĩ, we arĩ na nganja atĩ mũrimũ wa cukari nĩ ũrĩ kĩhonia, na akoona atĩ maumĩrira maya matirĩ na bata harĩ andũ arĩa marĩ na mũrimũ wa cukari mũthemba wa mbere.",
+          "hyp": "Ota athomi angĩ, nĩ aheanaga mawoni atĩ mũrimũ wa cukari no ũhoteke, na nĩ onanĩtie atĩ maũndũ macio matikoragwo na bata harĩ andũ arĩa makoragwo na mũrimũ wa cukari wa mũthemba wa mbere."
+        },
+        {
+          "en": "On Monday, Sara Danius, permanent secretary of the Nobel Committee for Literature at the Swedish Academy, publicly announced during a radio program on Sveriges Radio in Sweden the committee, unable to reach Bob Dylan directly about winning the 2016 Nobel Prize in Literature, had abandoned its efforts to reach him.",
+          "ref": "Na mũthenya wa mwambĩrĩrio, Danius, mwandĩki mũkaru wa kamĩtĩ ya Nobel ya Literature chukuru wa Swedish, akĩanĩrĩra kameme-inĩ ka Sveriges kũu Sweden atĩ nĩaremirwo nĩ gũkinyĩra Bob Dylan ĩmwe kwa ĩmwe nĩ ũhoro wa ũcindani wa kĩheo kĩa Nobel kĩa wandĩki wa literature kĩa mwaka wa ngiri igĩrĩ na ikũmi na ithathatũ, na nĩatiganĩte na mĩhang'o oyothe ya kũgeria kumukinyira.",
+          "hyp": "Mũthenya wa mbere, Sara Danius, mũrũgamĩrĩri wa gĩkundi kĩa Nobel gĩa mabuku kĩa Swedish Academy, nĩ aaririe mũingĩ rĩrĩa aarĩ rũrenda-inĩ rwa Sveriges Radio thĩinĩ wa Sweden atĩ gĩkundi kĩu, gĩtarĩ kĩahotire kũhĩtũkĩra Bob Dylan na njĩra ya kĩĩrĩu ũhoro wa kũhootana kĩheo kĩa Nobel kĩa mabuku mwaka wa 2016, nĩ kĩaregire kũgeria kũmũkinyĩra."
+        },
+        {
+          "en": "Danius said, \"Right now we are doing nothing. I have called and sent emails to his closest collaborator and received very friendly replies. For now, that is certainly enough.\"",
+          "ref": "Danius araugire \"Kahinda gaka gũtirĩ ũndũ tũreka. Nĩ jĩtĩte na ngatuma marũa ma rũhuho kũrĩ andũ a hakuhĩ arĩa marutithanagia wĩra nake na nganyita macokio ma ũrata.",
+          "hyp": "Danius oigire atĩ rĩu matiraruta wĩra o na ũmwe. \"Nĩndetire mũndũ ũrĩa ũrutithanagia wĩra naake na ndamũtũmĩra marũa na nĩndagĩire na macokio meega. Rĩu nĩ maũndũ maingĩ mũno\"."
+        },
+        {
+          "en": "Previously, Ring's CEO, Jamie Siminoff, remarked the company started when his doorbell wasn't audible from his shop in his garage.",
+          "ref": "Kahinda kahetũku, mũnene wa Ring, Jamie Siminoff, akiuga kĩganda kĩambĩrĩirie hĩndĩ ĩrĩa ngengere ya mũrango wake ĩtangĩaiguĩkire kuma nduka-ĩnĩ yake",
+          "hyp": "Mbere ĩyo, mũtongoria wa kambuni ya Ring, Jamie Siminoff, oigire atĩ kambuni ĩyo yambĩrĩirie rĩrĩa mũgambo wa mũrango wake ndwarĩ na mũgambo kuuma kambuni yake thĩinĩ wa ngari yake."
+        },
+        {
+          "en": "He built a WiFi door bell, he said.",
+          "ref": "Nĩathondekete mũtambo wa ngengere ya mũrango-inĩ ĩnyitithanĩtio na WiFi, nake akiuga.",
+          "hyp": "Akĩambĩrĩria gwaka mũgambo wa kũinũka wa WiFi, akiuga."
+        },
+        {
+          "en": "Siminoff said sales boosted after his 2013 appearance in a Shark Tank episode where the show panel declined funding the startup.",
+          "ref": "Siminoff akiuga wendia nĩ wongererekete kuma rĩrĩa onekanire tabarĩra-inĩ ya shark Tank, kuma rĩrĩa arũgamĩrĩri maregire kũheana kĩgĩna gĩa kwambĩrĩria biacara.",
+          "hyp": "Siminoff oigire atĩ wendia wa indo ũkĩongerereka thutha wa kũnyitanĩra na Shark Tank mwaka wa 2013, kũrĩa gĩkundi kĩa show kĩareganire na mbeca cia kũheana mbeca cia kũruta wĩra wa mbere."
+        },
+        {
+          "en": "In late 2017, Siminoff appeared on shopping television channel QVC.",
+          "ref": "Mwaka wa 2017 ugĩ thira, Siminoff nionekanire televisheni ya ũgũri QVC.",
+          "hyp": "Mwaka-inĩ wa ngiri igĩrĩ na ikũmi na mũgwanja, Siminoff nĩ aakorirũo tekinoronjĩ-inĩ ya TV ya kwendia indo."
+        },
+        {
+          "en": "Ring also settled a lawsuit with competing security company, the ADT Corporation.",
+          "ref": "Ring nĩacokire akĩnina ciira wa watho na acindani ake a kambũni ya ũgitĩri, ADT.",
+          "hyp": "Ring nĩ aigĩte mũbango wa igoti na kambuni ĩrĩa ĩrarũĩrĩra ya ũgitĩri, ADT Corporation."
+        }
+      ],
+      "sib_kik_summary": {
+        "best_weighted_f1": 40.68,
+        "avg_weighted_f1": 26.85,
+        "best_acc": 40.2
+      },
+      "elapsed_sec": 1745.0
+    },
+    "qwen3_4b_lora_v2_best": {
+      "model": "/home/kihahu/src/kikuyu-tts/artifacts/qwen3_4b_en_kik_mt/qwen3_4b_lora_r64_v2/checkpoint-best",
+      "flores_en_kik": {
+        "native_mt_prompt": {
+          "n_rows": 1012,
+          "chrf": 38.27,
+          "chrf_ci95": [
+            37.62,
+            38.94
+          ],
+          "chrf++": 35.38,
+          "bleu": 10.54,
+          "bleu_ci95": [
+            9.91,
+            11.19
+          ],
+          "diacritic_pct": 100.0,
+          "dahls_law_clean_pct": 99.8
+        },
+        "prompt_1": {
+          "n_rows": 1012,
+          "chrf": 37.35,
+          "chrf_ci95": [
+            36.69,
+            38.03
+          ],
+          "chrf++": 34.53,
+          "bleu": 10.14,
+          "bleu_ci95": [
+            9.44,
+            10.75
+          ],
+          "diacritic_pct": 99.9,
+          "dahls_law_clean_pct": 99.9
+        },
+        "prompt_2": {
+          "n_rows": 1012,
+          "chrf": 39.42,
+          "chrf_ci95": [
+            38.75,
+            40.06
+          ],
+          "chrf++": 36.52,
+          "bleu": 11.46,
+          "bleu_ci95": [
+            10.72,
+            12.13
+          ],
+          "diacritic_pct": 100.0,
+          "dahls_law_clean_pct": 99.9
+        },
+        "prompt_3": {
+          "n_rows": 1012,
+          "chrf": 39.3,
+          "chrf_ci95": [
+            38.57,
+            39.93
+          ],
+          "chrf++": 36.39,
+          "bleu": 11.31,
+          "bleu_ci95": [
+            10.51,
+            12.02
+          ],
+          "diacritic_pct": 100.0,
+          "dahls_law_clean_pct": 99.8
+        }
+      },
+      "flores_kik_en": {
+        "prompt_2": {
+          "n_rows": 1012,
+          "chrf": 18.64,
+          "chrf_ci95": [
+            18.11,
+            19.24
+          ],
+          "chrf++": 16.27,
+          "bleu": 2.69,
+          "bleu_ci95": [
+            2.3,
+            3.09
+          ]
+        }
+      },
+      "sib_kik": {
+        "prompt_1": {
+          "n_rows": 204,
+          "weighted_f1": 12.51,
+          "acc": 24.51,
+          "weighted_f1_norm": 10.0,
+          "acc_norm": 25.0
+        },
+        "prompt_2": {
+          "n_rows": 204,
+          "weighted_f1": 31.41,
+          "acc": 27.94,
+          "weighted_f1_norm": 33.87,
+          "acc_norm": 31.86
+        },
+        "prompt_3": {
+          "n_rows": 204,
+          "weighted_f1": 43.9,
+          "acc": 40.2,
+          "weighted_f1_norm": 29.01,
+          "acc_norm": 36.27
+        },
+        "prompt_4": {
+          "n_rows": 204,
+          "weighted_f1": 44.51,
+          "acc": 47.06,
+          "weighted_f1_norm": 19.41,
+          "acc_norm": 32.35
+        },
+        "prompt_5": {
+          "n_rows": 204,
+          "weighted_f1": 25.34,
+          "acc": 28.92,
+          "weighted_f1_norm": 11.44,
+          "acc_norm": 25.49
+        }
+      },
+      "sib_kik_summary": {
+        "best_weighted_f1": 44.51,
+        "avg_weighted_f1": 31.53,
+        "best_acc": 47.06
+      },
+      "samples_en_kik_native": [
+        {
+          "en": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.",
+          "ref": "\"Rĩu twĩna mbĩa cia mĩeri ĩna irarĩ na mũrimũ wa cukari na rĩu itirĩ naguo\" Nake akĩongerera.",
+          "hyp": "Akĩongerera atĩ rĩu marĩ na mbĩa cia mĩeri ĩna itarĩ na mũrimũ wa cukari iria ciarĩ na mũrimũ ũcio."
+        },
+        {
+          "en": "Dr. Ehud Ur, professor of medicine at Dalhousie University in Halifax, Nova Scotia and chair of the clinical and scientific division of the Canadian Diabetes Association cautioned that the research is still in its early days.",
+          "ref": "Dagĩtarĩ Ehud Ur, profesa wa dawa cukuru mũnene wa Dalhousie Halifax, Nova Scotia na mũikarĩri gĩtĩ wa rũhonge rwa ũrigitani na ũthuthuria wa gĩkundi kĩa arũaru a mũrimu wa cukari Canada akĩheana mũkana atĩ ũthuthuria no hĩndĩ ũrambĩrĩirie",
+          "hyp": "Dr Ehud Ur,profesa wa ndagĩtarĩ thĩinĩ wa yunivasĩtĩ ya dalhousie Halifax nova scotia na mũikarĩri gĩtĩ wa rũhonge rwa ũrigitani na sayansi rwa kĩama kĩa mũrimũ wa cukari bũrũri-inĩ wa canada nĩ erĩire andũ atĩ ũthuthuria ũcio ndũrĩ mũthia."
+        },
+        {
+          "en": "Like some other experts, he is skeptical about whether diabetes can be cured, noting that these findings have no relevance to people who already have Type 1 diabetes.",
+          "ref": "Ota ataalamu acio angĩ, we arĩ na nganja atĩ mũrimũ wa cukari nĩ ũrĩ kĩhonia, na akoona atĩ maumĩrira maya matirĩ na bata harĩ andũ arĩa marĩ na mũrimũ wa cukari mũthemba wa mbere.",
+          "hyp": "O ta athomi angĩ amwe, ndetĩkĩtie atĩ mũrimũ wa cukari no ũhote kũhonio, na akĩonania atĩ maũndũ macio matikoragwo na ũguni harĩ andũ arĩa marĩ na mũthemba wa mbere wa mũrimũ wa cukari."
+        },
+        {
+          "en": "On Monday, Sara Danius, permanent secretary of the Nobel Committee for Literature at the Swedish Academy, publicly announced during a radio program on Sveriges Radio in Sweden the committee, unable to reach Bob Dylan directly about winning the 2016 Nobel Prize in Literature, had abandoned its efforts to reach him.",
+          "ref": "Na mũthenya wa mwambĩrĩrio, Danius, mwandĩki mũkaru wa kamĩtĩ ya Nobel ya Literature chukuru wa Swedish, akĩanĩrĩra kameme-inĩ ka Sveriges kũu Sweden atĩ nĩaremirwo nĩ gũkinyĩra Bob Dylan ĩmwe kwa ĩmwe nĩ ũhoro wa ũcindani wa kĩheo kĩa Nobel kĩa wandĩki wa literature kĩa mwaka wa ngiri igĩrĩ na ikũmi na ithathatũ, na nĩatiganĩte na mĩhang'o oyothe ya kũgeria kumukinyira.",
+          "hyp": "Mũthenya wa kiumia, Sara Danius, mwandĩki wa maũndũ wa gĩkundi kĩa Nobel kĩa mabuku kĩrĩa kĩrĩ kĩama-inĩ kĩa Sweden, nĩ aamenyithirie andũ kũgerera redio ya Sveriges Radio bũrũri-inĩ wa Sweden atĩ kĩama kĩu nĩ kĩaregire kũhota gũkinyĩra Bob Dylan na njĩra ya ĩmwe kwa ĩmwe nĩ ũndũ wa kũhootana kĩheo kĩa Nobel kĩa mabuku mwaka wa 2016, nĩ ũndũ ũcio nĩ kĩaregire kũgeria kũmũkinyĩra."
+        },
+        {
+          "en": "Danius said, \"Right now we are doing nothing. I have called and sent emails to his closest collaborator and received very friendly replies. For now, that is certainly enough.\"",
+          "ref": "Danius araugire \"Kahinda gaka gũtirĩ ũndũ tũreka. Nĩ jĩtĩte na ngatuma marũa ma rũhuho kũrĩ andũ a hakuhĩ arĩa marutithanagia wĩra nake na nganyita macokio ma ũrata.",
+          "hyp": "Danius oigire ũũ: \"Rĩu tũtirĩ ũndũ tũreka. Nĩ ndaahũrĩire mũndũ ũrĩa tũrutithanagia wĩra nake ndũmĩrĩri na ngĩmũtũmĩra ndũmĩrĩri na ngĩmũkinyĩra macokio marĩ na ũrata. Rĩu ũguo nĩguo ũiganĩru. \""
+        },
+        {
+          "en": "Previously, Ring's CEO, Jamie Siminoff, remarked the company started when his doorbell wasn't audible from his shop in his garage.",
+          "ref": "Kahinda kahetũku, mũnene wa Ring, Jamie Siminoff, akiuga kĩganda kĩambĩrĩirie hĩndĩ ĩrĩa ngengere ya mũrango wake ĩtangĩaiguĩkire kuma nduka-ĩnĩ yake",
+          "hyp": "Mbere ĩyo, mũtongoria wa kambuni ya ring, jamie siminoff, oigire atĩ kambuni ĩyo yambĩrĩirie rĩrĩa mũgambo wa kũringa mũrango ndwathikĩrĩrio nĩ mũndũ kuuma nyũmba yake."
+        },
+        {
+          "en": "He built a WiFi door bell, he said.",
+          "ref": "Nĩathondekete mũtambo wa ngengere ya mũrango-inĩ ĩnyitithanĩtio na WiFi, nake akiuga.",
+          "hyp": "Oigire atĩ nĩ aakire kĩng'ang'i kĩa WiFi."
+        },
+        {
+          "en": "Siminoff said sales boosted after his 2013 appearance in a Shark Tank episode where the show panel declined funding the startup.",
+          "ref": "Siminoff akiuga wendia nĩ wongererekete kuma rĩrĩa onekanire tabarĩra-inĩ ya shark Tank, kuma rĩrĩa arũgamĩrĩri maregire kũheana kĩgĩna gĩa kwambĩrĩria biacara.",
+          "hyp": "Siminoff oigire atĩ wongerereku wa indo nĩ wongererekire thutha wa kũingĩra programu-inĩ ya Shark Tank mwaka wa 2013, kũrĩa gĩkundi kĩa andũ arĩa maathondekaga programu ĩyo kĩaregire kũheana mbeca cia kũruta wĩra ũcio."
+        },
+        {
+          "en": "In late 2017, Siminoff appeared on shopping television channel QVC.",
+          "ref": "Mwaka wa 2017 ugĩ thira, Siminoff nionekanire televisheni ya ũgũri QVC.",
+          "hyp": "Kũrĩ mũico-inĩ wa mwaka wa 2017, Siminoff nĩ aarĩrĩirie TV-inĩ ya kwendia indo ĩtagwo QVC."
+        },
+        {
+          "en": "Ring also settled a lawsuit with competing security company, the ADT Corporation.",
+          "ref": "Ring nĩacokire akĩnina ciira wa watho na acindani ake a kambũni ya ũgitĩri, ADT.",
+          "hyp": "Ningĩ ring nĩ aigire thitango na kambuni ĩngĩ ya ũgitĩri ĩrĩa yarũaga na yo, kambuni ya adt."
+        }
+      ],
+      "elapsed_sec": 1965.8
+    }
+  },
+  "published_afrobench_baselines": {
+    "flores_en_kik_chrf_best": {
+      "gemini-1.5-pro-002": 29.78,
+      "gemma-2-27b-it": 27.59,
+      "gemma-2-9b-it": 26.32,
+      "gpt-4o-2024-08-06": 23.01,
+      "Llama-3.1-70B-Instruct": 20.48,
+      "aya-101": 20.15,
+      "LLaMAX3-8B-Alpaca": 20.05,
+      "Llama-3.1-8B-Instruct": 17.56,
+      "AfroLlama-V1": 13.83,
+      "Llama-2-7b-chat-hf": 8.44,
+      "gemma-1.1-7b-it": 7.3,
+      "InkubaLM-0.4B": 1.16
+    },
+    "flores_kik_en_chrf_best": {
+      "gpt-4o-2024-08-06": 40.82,
+      "gemini-1.5-pro-002": 38.29,
+      "Llama-3.1-70B-Instruct": 31.97,
+      "aya-101": 30.11,
+      "gemma-2-27b-it": 27.59,
+      "LLaMAX3-8B-Alpaca": 26.3,
+      "gemma-2-9b-it": 26.32,
+      "Llama-3.1-8B-Instruct": 24.65,
+      "AfroLlama-V1": 9.55,
+      "InkubaLM-0.4B": 0.21
+    },
+    "sib_kik_best": {
+      "gpt-4o-2024-08-06": 75.49,
+      "gemini-1.5-pro-002": 74.51,
+      "aya-101": 61.31,
+      "gemma-2-27b-it": 56.25,
+      "gemma-2-9b-it": 54.44,
+      "Llama-3.1-70B-Instruct": 50.24,
+      "LLaMAX3-8B": 44.64,
+      "gemma-1.1-7b-it": 43.22,
+      "Llama-3.1-8B-Instruct": 42.0,
+      "AfroLlama-V1": 41.41,
+      "Llama-2-7b-chat-hf": 27.86,
+      "InkubaLM-0.4B": 8.12
+    }
+  }
+}

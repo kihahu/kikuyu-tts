@@ -1,0 +1,142 @@
+[
+  {
+    "n_rows": 4299,
+    "bleu": 7.06,
+    "bleu_ci95": [
+      6.59,
+      7.56
+    ],
+    "chrf++": 25.45,
+    "chrf++_ci95": [
+      24.89,
+      25.99
+    ],
+    "diacritic_pct": 52.73,
+    "dahls_law_clean_pct": 99.84,
+    "tag": "nllb_200_600m",
+    "model": "facebook/nllb-200-distilled-600M",
+    "elapsed_sec": 550.2,
+    "by_length": {
+      "short_le8w": {
+        "n": 1873,
+        "bleu": 4.48,
+        "chrf++": 19.86
+      },
+      "medium_9_18w": {
+        "n": 2199,
+        "bleu": 6.82,
+        "chrf++": 25.99
+      },
+      "long_ge19w": {
+        "n": 227,
+        "bleu": 13.24,
+        "chrf++": 36.85
+      }
+    }
+  },
+  {
+    "n_rows": 4299,
+    "bleu": 0.5,
+    "bleu_ci95": [
+      0.4,
+      0.6
+    ],
+    "chrf++": 11.33,
+    "chrf++_ci95": [
+      11.15,
+      11.51
+    ],
+    "diacritic_pct": 3.37,
+    "dahls_law_clean_pct": 99.93,
+    "tag": "qwen3_4b_zeroshot",
+    "model": "models/Qwen3-4B-HF",
+    "elapsed_sec": 959.7,
+    "by_length": {
+      "short_le8w": {
+        "n": 1873,
+        "bleu": 0.36,
+        "chrf++": 11.24
+      },
+      "medium_9_18w": {
+        "n": 2199,
+        "bleu": 0.52,
+        "chrf++": 11.64
+      },
+      "long_ge19w": {
+        "n": 227,
+        "bleu": 0.51,
+        "chrf++": 9.92
+      }
+    }
+  },
+  {
+    "n_rows": 4299,
+    "bleu": 20.18,
+    "bleu_ci95": [
+      19.49,
+      20.93
+    ],
+    "chrf++": 47.38,
+    "chrf++_ci95": [
+      46.91,
+      47.89
+    ],
+    "diacritic_pct": 99.98,
+    "dahls_law_clean_pct": 99.84,
+    "tag": "qwen3_4b_lora_v1_ep2",
+    "model": "artifacts/qwen3_4b_en_kik_mt/qwen3_4b_lora_r64_v1/checkpoint-epoch-2",
+    "elapsed_sec": 922.2,
+    "by_length": {
+      "short_le8w": {
+        "n": 1873,
+        "bleu": 25.57,
+        "chrf++": 52.61
+      },
+      "medium_9_18w": {
+        "n": 2199,
+        "bleu": 18.73,
+        "chrf++": 45.53
+      },
+      "long_ge19w": {
+        "n": 227,
+        "bleu": 16.72,
+        "chrf++": 44.13
+      }
+    }
+  },
+  {
+    "n_rows": 4299,
+    "bleu": 21.05,
+    "bleu_ci95": [
+      20.36,
+      21.73
+    ],
+    "chrf++": 48.22,
+    "chrf++_ci95": [
+      47.69,
+      48.71
+    ],
+    "diacritic_pct": 99.95,
+    "dahls_law_clean_pct": 99.93,
+    "tag": "qwen3_4b_lora_v2_best",
+    "model": "artifacts/qwen3_4b_en_kik_mt/qwen3_4b_lora_r64_v2/checkpoint-best",
+    "elapsed_sec": 895.7,
+    "by_length": {
+      "short_le8w": {
+        "n": 1873,
+        "bleu": 26.31,
+        "chrf++": 53.63
+      },
+      "medium_9_18w": {
+        "n": 2199,
+        "bleu": 19.46,
+        "chrf++": 46.05
+      },
+      "long_ge19w": {
+        "n": 227,
+        "bleu": 18.34,
+        "chrf++": 46.14
+      }
+    }
+  }
+]

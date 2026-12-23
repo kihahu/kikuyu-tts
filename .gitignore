@@ -14,3 +14,9 @@ models/
 data/
 artifacts/
 .gstack/
+
+# LaTeX build intermediates and submission archives
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/*.tar.gz

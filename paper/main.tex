@@ -1,0 +1,398 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.78in,columnsep=0.25in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  % Ensure pdflatex (arXiv default) renders Kikuyu Unicode diacritics cleanly
+  \DeclareUnicodeCharacter{0129}{\~{\i}}
+  \DeclareUnicodeCharacter{0169}{\~{u}}
+  \DeclareUnicodeCharacter{0128}{\~{I}}
+  \DeclareUnicodeCharacter{0168}{\~{U}}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\parskip}{0.25em}
+\setlist[itemize]{leftmargin=1.3em, itemsep=0.15em, topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=0.15em, topsep=0.2em}
+
+\title{\Large\bfseries Closing the Speech and Translation Gap for Gĩkũyũ:\\
+CTC-Cleaned Adaptation, Mixed In-Context Prosody Fine-Tuning,\\
+and ASR-Guided Synthesis on Qwen3}
+
+\author{
+  Samuel Kihahu\\
+  \texttt{https://github.com/kihahu/kikuyu-tts}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Despite being spoken by over eight million people in Kenya, Kikuyu (Gĩkũyũ) remains severely underserved by modern neural speech and translation models. Zero-shot frontier speech synthesizers such as \texttt{Qwen3-TTS-12Hz-1.7B-Base} fail catastrophically on Kikuyu ($86.82\%$ round-trip WER, $28.52\%$ CER), while zero-shot \texttt{Qwen3-4B} produces near-zero English-to-Kikuyu translation quality ($0.50$ BLEU, $3.37\%$ diacritic coverage). Existing open baselines---single-speaker non-commercial \texttt{facebook/mms-tts-kik} ($16\text{ kHz}$ VITS) and \texttt{facebook/nllb-200-distilled-600M} ($7.06$ BLEU, $52.73\%$ diacritics)---either lack voice cloning and conversational prosody or corrupt Kikuyu's phonemic vowel diacritics (\textit{ĩ}, \textit{ũ}).
+
+We present a reproducible, single-GPU adaptation pipeline for Kikuyu speech synthesis and English-to-Kikuyu machine translation built on the Qwen3 architecture. First, we identify and resolve four structural alignment bugs in upstream \texttt{Qwen3-TTS} supervised fine-tuning that otherwise stall adaptation ($14.31 \to 3.72$ step-0 loss; $>200\% \to 4.7$--$6.4\%$ CER), yielding a $24\text{ kHz}$ zero-shot voice-cloning Kikuyu model achieving $4.92/5.00$ blind native-speaker MOS (vs.\ $3.08/5.00$ for Meta MMS-TTS). Second, we show that standard \texttt{x\_vector\_only} fine-tuning silently degrades In-Context Learning (ICL) prosody transfer ($17.02\%$ spontaneous unseen-speaker ICL CER) and introduce a bit-exact 50/50 mixed ICL + \texttt{x\_vector\_only} objective that cuts unseen-speaker ICL CER by $54.1\%$ relative ($17.02\% \to 7.82\%$) and achieves $37.19\%$ spontaneous WER. Third, using \texttt{facebook/mms-1b-all} CTC forced alignment, we slice and verify $70.18\text{ hours}$ ($28{,}168$ turns across $480$ speakers) of unscripted spontaneous Kikuyu speech while scrubbing $15.9\%$ noisy scripted recordings; combining this CTC-cleaned checkpoint with trajectory Model Soups and inference-time MMS-1B Best-of-4 ASR reranking reduces full-story pronunciation error on \textit{Mũrũthi na Mbĩa} by $40\%$ relative ($34.85\% \to 21.03\%$ WER; $5.96\% \to 3.55\%$ CER, $11/12$ scenes $\le 5\%$ CER). Finally, high-rank BF16 LoRA adaptation of \texttt{Qwen3-4B} reaches $20.18$ BLEU ($2.86\times$ NLLB) on our public $72\text{k}$-pair checkpoint and $21.05$ BLEU ($2.98\times$ NLLB, $48.22$ chrF++, $99.95\%$ diacritics) on our expanded $164\text{k}$-pair split across $4{,}299$ strictly held-out test pairs. On external zero-overlap \textbf{AfroBench} Kikuyu benchmarks (\texttt{FLORES-200} and \texttt{SIB-200}), our $4\text{B}$ adapters reach $38.67$ ($v_1$) and $39.42$ ($v_2$) chrF on official \texttt{eng\_Latn$\to$kik\_Latn} prompts---surpassing Meta \texttt{NLLB-200-600M} ($37.39$, non-overlapping $95\%$ CIs) and all published AfroBench LLMs including \texttt{Gemini-1.5-Pro} ($29.78$), \texttt{Gemma-2-27B} ($27.59$), and \texttt{GPT-4o} ($23.01$)---while improving zero-shot \texttt{SIB-200} topic classification from $39.96 \to 44.51$ weighted F1. Public Apache-2.0 base weights and all training, cleaning, and evaluation recipes are released openly.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Neural foundation models for text-to-speech (TTS) and machine translation (MT) have transformed high-resource languages, delivering $24\text{ kHz}$ zero-shot voice cloning, expressive prosody, and literary-grade translation. For low-resource African Bantu languages, however, practical parity remains elusive. Kikuyu (\textit{Gĩkũyũ}, ISO 639-3: \texttt{kik}), a Central Kenya Bantu language with over eight million speakers, poses three simultaneous modeling challenges: (i) a seven-vowel phonemic inventory requiring the diacritics \textit{ĩ} and \textit{ũ} to disambiguate lexical and grammatical minimal pairs, (ii) lexical and grammatical tone with phrase-level downdrift and interrogative contours \citep{clements1984kikuyu}, and (iii) morphophonological dissimilation governed by Dahl's Law \citep{davy1982dahls}.
+
+When applied zero-shot to Kikuyu, state-of-the-art open foundation models degrade severely. On a strictly held-out $200$-utterance benchmark spanning $51$ unseen speakers, \texttt{Qwen3-TTS-12Hz-1.7B-Base} \citep{qwen3tts2026} incurs $86.82\%$ round-trip ASR WER and $28.52\%$ CER. Similarly, \texttt{Qwen3-4B} \citep{qwen3technical2025} scores just $0.50$ SacreBLEU and emits Kikuyu diacritics on only $3.37\%$ of test sentences. Meanwhile, the strongest open baselines---Meta's \texttt{facebook/mms-tts-kik} \citep{pratap2024mms}, a $36\text{M}$-parameter $16\text{ kHz}$ single-speaker VITS \citep{kim2021vits} model under \texttt{CC-BY-NC-4.0}, and \texttt{facebook/nllb-200-distilled-600M} \citep{costa2022nllb}---suffer from robotic single-speaker prosody, inability to pronounce digits, non-commercial licensing, and $47\%$ missing diacritics in translation.
+
+In this work, we demonstrate that a single workstation GPU (NVIDIA GB10, $121\text{ GiB}$ unified memory) suffices to adapt both \texttt{Qwen3-TTS-1.7B} and \texttt{Qwen3-4B} into high-fidelity Kikuyu speech and translation systems. Our key contributions are:
+
+\begin{enumerate}
+  \item \textbf{Upstream \texttt{Qwen3-TTS} SFT Alignment Fixes:} We diagnose and fix four compounding indexing and projection bugs in the upstream \texttt{Qwen3-TTS} fine-tuning path, reducing initial step-0 loss from $14.31$ to $3.72$, restoring $100\%$ EOS termination, and lifting blind native-speaker MOS from $3.08/5$ (Meta MMS-TTS) to $4.92/5$ while preserving Apache-2.0 zero-shot voice cloning.
+  \item \textbf{Bit-Exact Mixed ICL + \texttt{x\_vector\_only} Prosody SFT:} We reveal that \texttt{x\_vector\_only} fine-tuning silently corrupts In-Context Learning (ICL) prosody conditioning ($17.02\%$ spontaneous unseen-speaker CER; $31.37\%$ on conversational prompts). Our unified dual-mask 50/50 mixed trainer cuts unseen-speaker ICL CER by $54.1\%$ relative ($7.82\%$) and achieves $37.19\%$ spontaneous WER, outperforming Meta MMS-TTS ($38.57\%$).
+  \item \textbf{CTC Forced-Aligned Unscripted Cleaning at Scale:} Using \texttt{facebook/mms-1b-all} CTC forced alignment \citep{graves2006ctc,pratap2024mms}, we slice long ($20$--$65\text{ s}$) spontaneous African Next Voices recordings \citep{anv2025} into $70.18\text{ hours}$ ($28{,}168$ turns, $480$ speakers) of CTC-verified ($\le 15\%$ CER) spontaneous Kikuyu while removing $15.9\%$ noisy scripted recordings.
+  \item \textbf{Trajectory Model Soups \& Inference-Time ASR Reranking:} Averaging checkpoints along the same low-LR basin \citep{wortsman2022modelsoups} yields our lowest single-pass conversational WER ($26.83\%$), while GPU-resident MMS-1B Best-of-4 reranking drives full-story pronunciation error on \textit{Mũrũthi na Mbĩa} down to $21.03\%$ WER and $3.55\%$ CER ($-40\%$ relative vs.\ single-pass $v_1$).
+  \item \textbf{Diacritic-Faithful EN $\to$ Kikuyu MT \& AfroBench Validation:} High-rank LoRA adaptation \citep{hu2022lora} of \texttt{Qwen3-4B} ($r=64, \alpha=128$) achieves $20.18$ BLEU ($v_1$, public) and $21.05$ BLEU ($v_2$, $164\text{k}$ pairs) on $4{,}299$ held-out pairs---nearly $3\times$ Meta NLLB-600M---paired with deterministic Kikuyu numeral verbalization and Dahl's Law enforcement, and achieves $39.42$ chrF on external zero-overlap AfroBench \texttt{FLORES-200} ($+9.64$ chrF over \texttt{Gemini-1.5-Pro}) alongside positive zero-shot NLU transfer on \texttt{SIB-200} ($+8.98$ avg.\ weighted F1).
+\end{enumerate}
+
+\section{Linguistic Background \& Text Normalization}
+\label{sec:linguistics}
+
+Kikuyu belongs to Guthrie zone E51 (Central Kenya Bantu) and exhibits three linguistic properties that directly impact neural TTS and MT quality:
+
+\paragraph{Seven-Vowel Inventory \& Diacritics.}
+Unlike Swahili's five-vowel system, Kikuyu distinguishes seven phonemic vowels: /i, e, $\varepsilon$, a, $\supset$, o, u/, written orthogonally as \texttt{i, ĩ, e, a, o, ũ, u}. Dropping tildes collapses distinct lexical roots (e.g., \textit{kũrĩa} ``to eat'' vs.\ \textit{kũria} ``to ask''; \textit{mũrĩmi} ``farmer'') and misleads grapheme-based acoustic models. Standard NLLB-600M omits \textit{ĩ}/\textit{ũ} on $47.3\%$ of held-out translations, degrading downstream TTS pronunciation.
+
+\paragraph{Dahl's Law Voicing Dissimilation.}
+In Kikuyu verbal prefixes (\texttt{-kĩ-}, \texttt{-ke-}, \texttt{-kũ-}), a voiceless velar \texttt{k} obligatorily voices to \texttt{g} whenever the following stem begins with or contains a voiceless obstruent (\texttt{k, t, c, th}) \citep{davy1982dahls}. For example, \textit{akĩĩkĩra} surfaces as \textit{agĩĩkĩra}, \textit{ĩkĩtinia} as \textit{ĩgĩtinia}, and \textit{ndũkeekĩra} as \textit{ndũgekĩra}; conversely, \texttt{-gĩ-} reverts to \texttt{-kĩ-} before voiced stems (\textit{rĩkĩũmbũka}). We implement a deterministic rule engine (\texttt{kikuyu\_orthography.py}) applied both during MT corpus cleaning and pre-TTS normalization, enforcing Dahl's Law and confirmed lexical fixes while flagging unspaced compounds ($\ge 15$ characters) that degrade TTS rhythm.
+
+\paragraph{Deterministic Kikuyu Numeral Verbalization.}
+Both Meta MMS-TTS and raw neural TTS fail on Arabic numerals embedded in Kikuyu text (scoring $1/5$ human MOS on year \texttt{2026}). Our rule-based normalizer (\texttt{kikuyu\_numbers.py}) deterministically expands arbitrary integers and years into natural spoken Kikuyu (e.g., \texttt{2026} $\to$ \textit{ngiri igĩrĩ na mĩrongo ĩĩrĩ na ithathatũ}), lifting native-speaker MOS on numeric prompts from $1/5$ to $5/5$.
+
+\paragraph{Prosody \& Conversational Tone.}
+Kikuyu is a tonal language with lexical high/low tones, phrase-level downdrift, and clause-final inflection \citep{clements1984kikuyu}. Crucially, scripted read corpora contain $<0.1\%$ exclamations and short isolated sentences (median $4.64\text{ s}$), causing naive SFT models to produce flat declarative cadences even on questions and dramatic storytelling.
+
+\section{Methodology}
+\label{sec:method}
+
+Figure~\ref{fig:arch} summarizes our end-to-end training and inference architecture.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_pipeline_architecture.pdf}
+  \caption{Overview of our training pipeline (top: CTC forced-aligned spontaneous data cleaning, fixed 50/50 mixed ICL + \texttt{x\_vector\_only} Qwen3-TTS SFT, and same-basin Model Soup) and end-to-end inference pipeline (bottom: high-rank LoRA EN $\to$ Kikuyu MT, Dahl's Law \& numeral normalization, Best-of-4 synthesis, and MMS-1B ASR reranking).}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{Fixing Four Upstream Bugs in \texttt{Qwen3-TTS} SFT}
+\label{sec:sft_fixes}
+
+\texttt{Qwen3-TTS-12Hz-1.7B-Base} \citep{qwen3tts2026} models speech as $12.5\text{ Hz}$ discrete $16$-codebook tokens produced by \texttt{Qwen3-TTS-Tokenizer-12Hz}. An autoregressive \textit{talker} predicts primary codebook-$0$ tokens conditioned on text tokens and a frozen ECAPA-TDNN speaker embedding \citep{desplanques2020ecapa}, while a \textit{code\_predictor} (sub-talker) predicts codebooks $1\dots 15$ per frame.
+
+When fine-tuning the upstream SFT script on a new language outside the model's 10 pretrained languages, four compounding bugs cause total collapse (step-0 loss $14.31$, CER $>200\%$, EOS $66.7\%$):
+\begin{enumerate}
+  \item \textbf{Missing text projection:} Raw \texttt{talker.model.text\_embedding} outputs were summed directly with codec embeddings without applying \texttt{talker.text\_projection($\cdot$)}, mismatching \texttt{generate()}.
+  \item \textbf{Double-shifted talker labels:} Slicing \texttt{codec\_0\_labels[:, 1:]} before passing to Hugging Face's \texttt{ForCausalLMLoss} shifted targets twice.
+  \item \textbf{Off-by-one sub-talker hidden alignment:} Passing \texttt{hidden\_states[codec\_mask[:, :-1]]} misaligned frame $t$ with the wrong talker state; frame $t$ must condition on \texttt{hidden\_states[:, :-1, :][codec\_mask[:, 1:]]}.
+  \item \textbf{Double-shifted sub-talker loss:} \texttt{code\_predictor.forward\_finetune()} internally applied causal shifting to logits that already aligned 1-to-1 with codebooks $1\dots 15$. We replace it with unshifted cross-entropy over \texttt{talker\_codec\_ids[:, 1:]}.
+\end{enumerate}
+
+Let $\mathcal{L}_{\text{talker}}$ and $\mathcal{L}_{\text{sub}}$ denote the corrected primary and sub-talker cross-entropies; we optimize $\mathcal{L} = \mathcal{L}_{\text{talker}} + 0.3\,\mathcal{L}_{\text{sub}}$ in BF16 with native PyTorch SDPA while keeping \texttt{speaker\_encoder} frozen and \texttt{tts\_model\_type="base"} intact so every saved checkpoint retains zero-shot voice cloning. Applying all four fixes drops step-0 loss from $14.31 \to 3.72$ and restores $100\%$ EOS termination.
+
+\subsection{Bit-Exact Mixed ICL + \texttt{x\_vector\_only} Prosody SFT}
+\label{sec:mixed_icl}
+
+Auditing our $v_1$ checkpoint (trained solely with \texttt{x\_vector\_only} conditioning) revealed a sharp divergence: on held-out Kikuyu pairs, talker validation loss was $1.43$ in \texttt{x\_vector\_only} mode versus $2.94$ in In-Context Learning (ICL) mode, causing severe ICL CER degradation ($31.37\%$ on conversational prompts; $17.02\%$ on unseen spontaneous speakers) and runaway EOS stalls ($16.1\text{ s}$).
+
+To teach in-context prosody transfer without sacrificing single-clip \texttt{x\_vector\_only} cloning, we construct a unified sequence layout matching \texttt{generate\_icl\_prompt} (with \texttt{non\_streaming\_mode=True}) in \texttt{modeling\_qwen3\_tts.py} identically. For each training item $(x_{\text{tgt}}, c_{\text{tgt}})$ from speaker $s$, with probability $p_{\text{icl}} = 0.5$ we sample a distinct utterance $(x_{\text{ref}}, c_{\text{ref}})$ from the same speaker ($\le 150$ reference frames, total $\le 480$ frames). The dual-channel input concatenates $[x_{\text{ref}}, x_{\text{tgt}}, \text{eos}]$ on the text channel followed by $[\text{bos}, c_{\text{ref}}, c_{\text{tgt}}, \text{eos}]$ on the codec channel. Crucially, we maintain two distinct frame masks:
+\begin{itemize}
+  \item $M_{\text{sub\_embed}}$: active on \textbf{both} $c_{\text{ref}}$ and $c_{\text{tgt}}$, summing all $16$ codebook embeddings into talker inputs exactly as in inference.
+  \item $M_{\text{loss}}$: active \textbf{strictly} on $c_{\text{tgt}}$ (and $\text{eos}$ for codebook-$0$), preventing memorization of reference frames while supervising target generation conditioned on live reference prosody.
+\end{itemize}
+We verify numerically on \texttt{checkpoint-step-1000} that our training input embeddings match \texttt{model.generate\_icl\_prompt} within $1.17 \times 10^{-2}$ ($\le 1$ BF16 ULP across $186$ positions).
+
+\subsection{CTC Forced-Aligned Spontaneous Data Cleaning}
+\label{sec:ctc_clean}
+
+Our $v_1$ corpus ($72.8\text{ h}$, $48{,}780$ clips across $322$ speakers from \texttt{karanjaxyz/kikuyu-tts-filtered} and \texttt{google/WaxalNLP} \citep{waxal2026}) consisted $100\%$ of scripted read prompts. Meanwhile, African Next Voices \citep{anv2025} includes hundreds of hours of unscripted spontaneous Kikuyu speech (\texttt{Everyday Scenarios}, \texttt{Role Play Conversations}, \texttt{Extempore Stories}, \texttt{Agriculture}, \texttt{Finance}), most lasting $20$--$65\text{ s}$---too long for direct TTS training---and crowdsourced recordings contain stumbles, hesitations, and read errors.
+
+Using the UTF-8 diacritic-preserving unscripted shards of \texttt{badrex/anv\_data\_ke\_kikuyu\_merged} (7 train shards, 1 val shard), we build a two-stage CTC cleaning pipeline (\texttt{prepare\_v4\_ctc\_clean\_corpus.py}):
+\begin{enumerate}
+  \item \textbf{Unscripted forced-aligned slicing:} After converting annotated \texttt{[Pause]} tags into natural clause commas and applying Dahl's Law + strict English/Swahili code-switch rejection, we run \texttt{facebook/mms-1b-all} (\texttt{target\_lang="kik"}) once per recording on GPU to obtain $50\text{ Hz}$ log-probabilities and greedy frame IDs. Recordings $\le 18.5\text{ s}$ are verified directly; recordings $>18.5\text{ s}$ are split on sentence/comma clause boundaries ($55$--$195$ chars) and aligned via \texttt{torchaudio.functional.forced\_align}. Audio is cut at inter-clause blank midpoints with $10\text{ ms}$ edge fades. Each slice is independently greedy-decoded and kept \emph{only if} $\text{CER} \le 15\%$ ($\le 16\%$ for short clips), $\text{SNR} \ge 14.0\text{ dB}$, duration $\in [2.5, 18.5]\text{ s}$, and pace $\in [6.8, 22.0]\text{ ch/s}$. This unlocks \textbf{$70.18\text{ hours}$ ($28{,}168$ turns, $8.00\%$ mean CTC CER)} across $480$ speakers plus $6.42\text{ h}$ validation, while rejecting $8{,}253$ stumbled or misaligned slices.
+  \item \textbf{Scripted anchor scrubbing:} Running the same $\le 15\%$ CTC CER gate over our local expressive, interrogative, and Waxal anchors discards \textbf{$3{,}978$ dirty recordings ($15.9\%$)}, retaining $21{,}098$ high-clarity clips ($34.33\text{ h}$, $6.95\%$ mean CTC CER).
+\end{enumerate}
+
+We assemble a $25{,}600$-row ($53.75\text{ h}$, $681$ speakers) $v_4$ mix comprising $71.0\%$ CTC-verified spontaneous audio ($15{,}360$ rows), $18.0\%$ verified questions/exclamations ($4{,}608$ rows), $18.5\%$ expressive scripted turns ($4{,}740$ rows), and $892$ clean Waxal studio anchors.
+
+\subsection{Trajectory Model Soups \& Best-of-N ASR Reranking}
+\label{sec:soup_rerank}
+
+\paragraph{Same-Basin Model Soups.}
+Because our progressive refinement checkpoints ($v_2 \to v_3$ and $v_2 \to v_4$) descend along low-LR trajectories from the same base initialization, they remain linearly mode-connected \citep{wortsman2022modelsoups}. Weight-averaging \texttt{v3\_step400} ($w=0.35$, spontaneous pause cadence) with \texttt{v4\_step600} ($w=0.65$, CTC-cleaned pronunciation) in FP32 before casting back to BF16 yields \texttt{v4\_soup\_v3\_v4} in $6\text{ seconds}$ with zero extra training.
+
+\paragraph{Inference-Time MMS-1B Best-of-4 Reranking.}
+Even strong neural TTS models exhibit stochastic single-word slips on long agglutinative Kikuyu verbs (e.g., \textit{Nĩndĩragũcokeria}). During long-form synthesis (\texttt{synthesize\_storybook\_solo.py}), we sample up to $N=4$ candidate waveforms per chunk ($\le 155\text{ chars}$) and score each with GPU-resident \texttt{facebook/mms-1b-all} (\texttt{kik}):
+\begin{equation}
+  \mathcal{S}(y) = \mathrm{CER}(t, \hat{t}_y) + 0.25\,\mathrm{WER}(t, \hat{t}_y) + \lambda_{\text{pace}}(y),
+\end{equation}
+where $\lambda_{\text{pace}}(y)$ penalizes speaking rates outside $[11.0, 17.5]\text{ ch/s}$ or runaway durations $\ge 17.5\text{ s}$. Sampling early-stops immediately whenever a take achieves $\mathrm{CER} \le 4.0\%$ with zero pace penalty, keeping overhead low while suppressing tail mispronunciations.
+
+\subsection{High-Rank LoRA EN \texorpdfstring{$\to$}{to} Kikuyu Machine Translation}
+\label{sec:mt}
+
+We adapt \texttt{Qwen/Qwen3-4B} \citep{qwen3technical2025} using BF16 LoRA ($r=64, \alpha=128$, dropout $0.05$) across all seven attention and MLP projections ($132\text{M}$ trainable parameters, $3.18\%$ of base), with \texttt{enable\_thinking=False} and assistant-only cross-entropy loss for fast single-pass decoding. Our public $v_1$ adapter trains on $72{,}385$ strictly deduplicated pairs ($42{,}418$ ANV + $29{,}967$ KnoxDevelopers literary pairs; $2$ epochs, effective batch size $64$, cosine LR $2\times 10^{-4}$). Our expanded $v_2$ split scales to $163{,}871$ leak-free pairs by adding \texttt{mt560} (\texttt{CC-BY-4.0}), \texttt{DigiGreen} (\texttt{Apache-2.0}), \texttt{NjeriKahoro}, and curated native storybook/Dahl's Law corrections while locking the exact same $3{,}337$-row validation and $4{,}299$-row test sets.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Hardware \& Progressive Checkpoints.}
+All training, CTC alignment, and inference ran on a single NVIDIA GB10 ($121\text{ GiB}$ unified LPDDR5x memory, CUDA 13.0, BF16 SDPA). We evaluate four progressive TTS stages:
+\begin{itemize}
+  \item \textbf{$v_1$ (\texttt{step-1000}, public HF):} Base SFT on $72.8\text{ h}$ scripted ANV + Waxal (\texttt{x\_vector\_only}, LR $2\times 10^{-5}$).
+  \item \textbf{$v_2$ (\texttt{step-400}):} 50/50 mixed ICL + \texttt{x\_vector\_only} refinement from $v_1$ on $27{,}765$ expressive/question-enriched rows (LR $1\times 10^{-5}$).
+  \item \textbf{$v_3$ (\texttt{step-400}):} Short $400$-step refinement from $v_2$ adding $17.94\text{ h}$ ($3{,}338$ turns, $297$ speakers) of unscripted ANV Kikuyu ($78.8\%$ unscripted audio share, LR $8\times 10^{-6}$).
+  \item \textbf{$v_4$ (\texttt{step-600/800}) \& \texttt{v4\_soup\_v3\_v4}:} $800$-step refinement from $v_2$ on our $53.75\text{ h}$ $100\%$ CTC-verified corpus ($681$ speakers, LR $1\times 10^{-5}$), plus linear weight merge ($0.35\,v_3 + 0.65\,v_4$).
+\end{itemize}
+
+\paragraph{Evaluation Benchmarks \& Metrics.}
+To eliminate small-sample bias, we evaluate across four complementary test suites:
+\begin{enumerate}
+  \item \textbf{Expanded Held-Out TTS Suite ($N=200$, $51$ Unseen Speakers):} $100$ held-out scripted utterances (Waxal + ANV val) + $100$ held-out spontaneous utterances ($47$ unseen speakers from \texttt{validation-00000}). We report independent round-trip \texttt{facebook/mms-1b-all} (\texttt{kik}) WER/CER with $1{,}000$-resample $95\%$ bootstrap CIs, EOS rate, and ECAPA-TDNN cosine speaker similarity \citep{desplanques2020ecapa}.
+  \item \textbf{Clean Studio Prompt Suites:} Both our official $12$-prompt benchmark (\texttt{ex-p10}, isolating pronunciation from numeral expansion) and a $12$-prompt conversational intonation suite (questions, exclamations, multi-clause turns) using clean studio \texttt{waxal\_Male\_1} audio, reporting F0 pitch span (\texttt{librosa.pyin}, P10--P90 semitones), pause ratio, and blind native-speaker intonation votes.
+  \item \textbf{Full-Story Reranking Ablation:} All $12$ scenes ($2.3\text{ min}$) of the Kikuyu fable \textit{Mũrũthi na Mbĩa} (The Lion and the Mouse), comparing single-pass vs.\ MMS-1B Best-of-4 synthesis.
+  \item \textbf{Full Held-Out EN $\to$ Kikuyu MT Suite ($N=4{,}299$):} Complete deduplicated \texttt{data/en\_kik\_mt/test.jsonl} scored with SacreBLEU \citep{post2018sacrebleu}, chrF++ \citep{popovic2017chrf} (\texttt{word\_order=2}), 95\% bootstrap CIs, diacritic coverage, and Dahl's Law compliance across short ($\le 8\text{w}$), medium ($9$--$18\text{w}$), and long ($\ge 19\text{w}$) buckets.
+\end{enumerate}
+
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{Expanded 200-Utterance Unseen-Speaker TTS Benchmark}
+\label{sec:tts200}
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \caption{Expanded held-out Kikuyu TTS benchmark ($N=200$: $100$ scripted + $100$ spontaneous utterances across $51$ unseen speakers) evaluated in standard / \texttt{x\_vector\_only} mode with independent \texttt{facebook/mms-1b-all} (\texttt{kik}) round-trip ASR ($95\%$ bootstrap CIs) and unseen-speaker ECAPA-TDNN cosine similarity.}
+  \label{tab:tts200}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Model (\texttt{x\_vector\_only} / Standard)} & \textbf{Overall WER $\downarrow$} & \textbf{Overall CER $\downarrow$} & \textbf{Scripted W / C $\downarrow$} & \textbf{Spont.\ W / C $\downarrow$} & \textbf{EOS $\uparrow$} & \textbf{SpkCos $\uparrow$} \\
+    \midrule
+    \texttt{Qwen3-TTS-1.7B-Base} (zero-shot) & 86.82 {\scriptsize [84.3, 89.2]} & 28.52 {\scriptsize [27.5, 29.5]} & 87.04 / 28.77 & 86.60 / 28.27 & 100.0\% & 0.980 \\
+    \texttt{facebook/mms-tts-kik} (Meta VITS) & 40.62 {\scriptsize [38.2, 43.0]} & 8.23 {\scriptsize [7.5, 8.9]} & 42.67 / 9.34 & \textbf{38.57 / 7.11} & 100.0\% & 0.930 \\
+    \midrule
+    $v_1$ (\texttt{step-1000}, public HF) & 41.05 {\scriptsize [38.2, 44.0]} & 8.60 {\scriptsize [7.7, 9.6]} & 41.96 / 9.04 & 40.14 / 8.16 & 100.0\% & \textbf{0.980} \\
+    $v_2$ (\texttt{step-400}, mixed ICL + expr.) & 39.00 {\scriptsize [36.3, 41.8]} & \textbf{7.66} {\scriptsize [7.0, 8.4]} & 37.88 / 7.95 & 40.12 / 7.36 & \textbf{100.0\%} & 0.970 \\
+    $v_3$ (\texttt{step-400}, $+17.9\text{h}$ unscr.) & 40.95 {\scriptsize [38.2, 43.7]} & 10.50 {\scriptsize [8.9, 12.3]} & 38.14 / 8.30 & 43.76 / 12.70 & 99.0\% & 0.970 \\
+    \textbf{$v_4$ (\texttt{step-600}, CTC 70.2h)} & \textbf{38.74} {\scriptsize [36.0, 41.7]} & 9.64 {\scriptsize [8.2, 11.4]} & \textbf{34.80 / 7.29} & 42.68 / 11.99 & 99.0\% & \textbf{0.980} \\
+    \texttt{v4\_soup\_v3\_v4} (0.35 $v_3$ + 0.65 $v_4$) & 41.24 {\scriptsize [38.5, 44.1]} & 10.79 {\scriptsize [9.1, 13.0]} & 38.13 / 7.82 & 44.35 / 13.76 & 99.5\% & 0.970 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table*}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption{In-Context Learning (\texttt{ICL}) recovery on exact-match unseen spontaneous speakers ($N=100$). Mixed 50/50 ICL SFT ($v_2$) halves ICL CER and beats single-speaker Meta MMS-TTS on spontaneous WER.}
+  \label{tab:icl}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Model (ICL, Exact Ref)} & \textbf{WER $\downarrow$} & \textbf{CER $\downarrow$} & \textbf{EOS $\uparrow$} \\
+    \midrule
+    $v_1$ ICL (\texttt{xvec}-only SFT) & 46.53 {\scriptsize [42.4, 50.3]} & 17.02 {\scriptsize [13.6, 20.4]} & 99.0\% \\
+    \textbf{$v_2$ ICL (50/50 Mixed)} & \textbf{37.19} {\scriptsize [33.8, 40.4]} & \textbf{7.82} {\scriptsize [6.8, 8.9]} & \textbf{100.0\%} \\
+    $v_4$ ICL (CTC Unscr.) & 43.54 {\scriptsize [39.8, 47.2]} & 13.08 {\scriptsize [10.2, 16.2]} & 99.0\% \\
+    \midrule
+    Meta VITS (1-spk ref) & 38.57 {\scriptsize [35.4, 41.9]} & 7.11 {\scriptsize [6.3, 7.9]} & 100.0\% \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+Table~\ref{tab:tts200}, Table~\ref{tab:icl}, and Figure~\ref{fig:tts200} report our $200$-utterance held-out unseen-speaker benchmark. Three findings stand out:
+\begin{itemize}
+  \item \textbf{Massive zero-shot to adapted gain:} Adaptation reduces WER by $48.1$ percentage points ($86.82\% \to 38.74\%$) and CER by $73.1\%$ relative ($28.52\% \to 7.66\%$), while preserving $0.97$--$0.98$ unseen-speaker ECAPA cosine similarity (versus $0.930$ for single-speaker Meta VITS).
+  \item \textbf{CTC cleaning delivers the strongest scripted generalization:} On the $100$ held-out scripted utterances, $v_4$ (\texttt{step-600}) achieves \textbf{$34.80\%$ WER / $7.29\%$ CER}---beating Meta MMS-TTS ($42.67\% / 9.34\%$) by $-7.87$ WER points and $v_1$ ($41.96\% / 9.04\%$) by $-7.16$ WER points.
+  \item \textbf{Mixed ICL SFT fixes ICL drift and reveals an important failure mode:} On the $100$ spontaneous unseen speakers where each reference WAV has an exact matching transcript, $v_2$ ICL cuts CER from $17.02\% \to 7.82\%$ ($-54.1\%$ relative) and achieves the \textbf{lowest spontaneous WER of all 10 evaluated models ($37.19\%$)}, beating Meta MMS-TTS ($38.57\%$) with $100\%$ EOS. Conversely, when tested on cropped $5\text{ s}$ legacy reference clips whose paired text did not match the cropped audio, \emph{all} ICL checkpoints collapsed to $73$--$86\%$ CER---confirming that \texttt{x\_vector\_only} is essential whenever exact reference transcripts are unavailable.
+  \item \textbf{Field vs.\ studio acoustic transfer:} On spontaneous unseen speakers prompted with field-recorded references, $v_3/v_4$ faithfully reproduce longer field pauses ($26$--$27\%$ pause ratio vs.\ $20\%$), slightly elevating raw ASR CER compared to clean studio prompting (Section~\ref{sec:studio_story}).
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_tts_evolution.pdf}
+  \caption{Held-out $N=200$ unseen-speaker Kikuyu TTS benchmark ($95\%$ bootstrap CIs). (A) Scripted and combined CER drop sharply from zero-shot ($28.5\%$) to adapted $v_2$ ($7.7\%$ combined) and CTC-cleaned $v_4$ ($7.3\%$ scripted). (B) Mixed 50/50 ICL SFT cuts exact-match unseen-speaker ICL CER by $54.1\%$ relative ($17.0\% \to 7.8\%$, WER $37.2\%$).}
+  \label{fig:tts200}
+\end{figure*}
+
+\subsection{Clean Studio Prosody, Blind Listening \& Reranking}
+\label{sec:studio_story}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption{Clean studio \texttt{waxal\_Male\_1} benchmarks: Official $12$-prompt suite (\texttt{ex-p10}) and Conversational $12$-prompt suite (single-pass, no reranking).}
+  \label{tab:studio}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Model (Studio Ref)} & \textbf{Off.\ 12p W/C} & \textbf{Conv 12p W/C} & \textbf{Span} & \textbf{Pause} \\
+    \midrule
+    $v_1$ (\texttt{xvec}, public) & 30.5 / 7.88 & 28.8 / 6.98 & 10.98 & 14.9\% \\
+    $v_1$ (\texttt{icl}, drifted) & --- & 51.7 / 31.37 & 9.16 & 19.0\% \\
+    $v_2$ \texttt{s400} (\texttt{xvec}) & --- & 28.5 / 6.75 & 10.00 & 14.8\% \\
+    $v_2$ \texttt{s400} (\texttt{icl}) & --- & 32.0 / 6.53 & \textbf{11.81} & 15.8\% \\
+    $v_3$ \texttt{s400} (\texttt{xvec}) & --- & 31.6 / 6.43 & 8.17 & \textbf{17.4\%} \\
+    \textbf{$v_4$ \texttt{s600} (\texttt{xvec})} & \textbf{29.3 / 5.41} & 32.7 / \textbf{5.21} & 10.02 & 15.3\% \\
+    $v_4$ \texttt{s600} (\texttt{icl}) & --- & 32.5 / \textbf{6.22} & 10.36 & 14.9\% \\
+    $v_4$ \texttt{s800} (\texttt{xvec}) & --- & 30.3 / \textbf{5.18} & 9.52 & 15.1\% \\
+    \textbf{\texttt{v4\_soup} (\texttt{xvec})} & 38.4 / 6.97 & \textbf{26.8 / 5.63} & 9.08 & 16.2\% \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+When paired with clean studio reference audio (\texttt{waxal\_Male\_1\_clean.wav}, Table~\ref{tab:studio}), CTC-cleaned $v_4$ and the trajectory soup set new records across every metric:
+\begin{itemize}
+  \item On the official $12$-prompt suite (\texttt{ex-p10}), $v_4$ (\texttt{step-600}) improves over published $v_1$ by $-31.3\%$ relative CER ($7.88\% \to 5.41\%$) and $-1.23$ WER points ($30.52\% \to 29.29\%$).
+  \item On conversational prompts, \texttt{v4\_soup\_v3\_v4} achieves our all-time lowest single-pass WER ($26.83\%$, $5.63\%$ CER, $16.2\%$ pause cadence), while $v_4$ (\texttt{step-600}) achieves our lowest single-pass ICL CER ($6.22\%$, $-80.2\%$ relative vs.\ $v_1$ ICL) and $+3.06\text{ st}$ question-vs-statement pitch contrast.
+  \item In native-speaker blind A/B listening across the $12$ conversational prompts, scripted-only over-training ($v_2$ \texttt{step-800}) lost $2$--$10$ to $v_1$, whereas stopping at the $400$-step sweet spot tied $v_1$ ($6$--$6$), and adding spontaneous unscripted speech ($v_3$) pushed new models ahead $8$--$4$ ($67\%$ preference), with \texttt{v3\_step400\_xvec} rated most natural on conversational rhythm.
+\end{itemize}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption{Full-story ablation on \textit{Mũrũthi na Mbĩa} ($12$ scenes, $2.3\text{ min}$): CTC-cleaned $v_4$ + \texttt{v4\_soup} + MMS-1B Best-of-4 ASR reranking cuts both WER and CER by $\approx 40\%$ relative.}
+  \label{tab:rerank}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Pipeline} & \textbf{WER $\downarrow$} & \textbf{CER $\downarrow$} & \textbf{Worst} & \textbf{$\le 5\%$ CER} \\
+    \midrule
+    $v_1$ (single-pass) & 34.85\% & 5.96\% & 12.10\% & 6 / 12 \\
+    $v_3$ (single-pass) & 34.70\% & 6.41\% & 11.02\% & 6 / 12 \\
+    $v_4$ \texttt{s600} + Best-of-4 & 27.15\% & 4.00\% & 7.10\% & 8 / 12 \\
+    \textbf{\texttt{v4\_soup} + Best-of-4} & \textbf{21.03\%} & \textbf{3.55\%} & \textbf{5.45\%} & \textbf{11 / 12} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_rerank_ablation.pdf}
+  \caption{Full-story pronunciation ablation on \textit{Mũrũthi na Mbĩa} ($12$ scenes). (A) Combining CTC-cleaned \texttt{v4\_soup} with MMS-1B Best-of-4 reranking cuts mean WER from $34.85\% \to 21.03\%$ and CER from $5.96\% \to 3.55\%$. (B) Per-scene CER spikes ($11$--$12\%$ in single-pass synthesis) are suppressed below $5.5\%$ across all $12$ scenes ($11/12 \le 5\%$).}
+  \label{fig:rerank}
+\end{figure*}
+
+Table~\ref{tab:rerank} and Figure~\ref{fig:rerank} quantify the dramatic impact of stacking MMS-1B Best-of-4 reranking on top of CTC-cleaned weights during long-form storytelling. Single-pass $v_1$ and $v_3$ both suffer occasional $11$--$12\%$ CER spikes on difficult scenes (only $6/12$ scenes $\le 5\%$ CER). Adding \texttt{v4\_soup\_v3\_v4} + Best-of-4 suppresses the worst scene from $12.10\% \to 5.45\%$, drives $11/12$ scenes below $5\%$ CER, and cuts overall story error by $-39.7\%$ relative WER ($21.03\%$) and $-40.4\%$ relative CER ($3.55\%$).
+
+\subsection{Full 4,299-Pair EN \texorpdfstring{$\to$}{to} Kikuyu MT Benchmark}
+\label{sec:mt_results}
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \caption{Full held-out EN $\to$ Kikuyu MT benchmark ($N=4{,}299$ deduplicated pairs, $95\%$ bootstrap CIs). High-rank LoRA on \texttt{Qwen3-4B} reaches nearly $3\times$ Meta NLLB-600M BLEU with $99.95$--$99.98\%$ diacritic fidelity.}
+  \label{tab:mt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \textbf{Model} & \textbf{BLEU $\uparrow$ (95\% CI)} & \textbf{chrF++ $\uparrow$ (95\% CI)} & \textbf{Diacritics $\uparrow$} & \textbf{Dahl's Clean $\uparrow$} & \textbf{Short / Med / Long BLEU} \\
+    \midrule
+    \texttt{Qwen/Qwen3-4B} (zero-shot) & 0.50 {\scriptsize [0.40, 0.60]} & 11.33 {\scriptsize [11.15, 11.51]} & 3.37\% & 99.93\% & 0.36 / 0.52 / 0.51 \\
+    \texttt{facebook/nllb-200-distilled-600M} & 7.06 {\scriptsize [6.59, 7.56]} & 25.45 {\scriptsize [24.89, 25.99]} & 52.73\% & 99.84\% & 4.48 / 6.82 / 13.24 \\
+    \midrule
+    \texttt{qwen3-4b-en-kik-mt} $v_1$ ($72\text{k}$, public) & 20.18 {\scriptsize [19.49, 20.93]} & 47.38 {\scriptsize [46.91, 47.89]} & \textbf{99.98\%} & 99.84\% & 25.57 / 18.73 / 16.72 \\
+    \textbf{\texttt{qwen3-4b-en-kik-mt} $v_2$ ($164\text{k}$)} & \textbf{21.05} {\scriptsize [20.36, 21.73]} & \textbf{48.22} {\scriptsize [47.69, 48.71]} & 99.95\% & \textbf{99.93\%} & \textbf{26.31 / 19.46 / 18.34} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_mt_length_buckets.pdf}
+  \caption{Full $N=4{,}299$ held-out EN $\to$ Kikuyu MT benchmark. (A) LoRA-adapted \texttt{Qwen3-4B} outperforms Meta NLLB-600M across every sentence-length bucket, with $v_2$ adding $+1.62$ BLEU on long ($\ge 19\text{w}$) sentences. (B) chrF++ nearly doubles ($25.45 \to 48.22$) while diacritic coverage rises from $52.7\%$ (NLLB) to $99.95$--$99.98\%$.}
+  \label{fig:mt}
+\end{figure*}
+
+Table~\ref{tab:mt} and Figure~\ref{fig:mt} show results across the complete $4{,}299$-pair held-out test set. Our public $v_1$ adapter attains $20.18$ BLEU ($2.86\times$ NLLB-600M) and $47.38$ chrF++ ($+21.93$ points), while scaling to $163{,}871$ strictly deduplicated pairs in $v_2$ further lifts BLEU to \textbf{$21.05$} ($2.98\times$ NLLB, $42\times$ zero-shot \texttt{Qwen3-4B}) and chrF++ to \textbf{$48.22$}, with the largest relative gain on long ($\ge 19$-word) sentences ($16.72 \to 18.34$ BLEU) and $99.93\%$ Dahl's Law compliance.
+
+\subsection{External Generalization on AfroBench (\texttt{FLORES-200} \& \texttt{SIB-200})}
+\label{sec:afrobench}
+
+To verify out-of-domain generalization beyond our held-out test split and compare directly against frontier LLMs, we evaluate on \textbf{100\% of the Kikuyu tasks in AfroBench} \citep{ojo2025afrobench}: (i) \texttt{FLORES-200} \texttt{devtest} \citep{costa2022nllb} ($N=1{,}012$ unseen Wikipedia, Wikinews, and Wikivoyage sentences) across all three official AfroBench \texttt{eng\_Latn$\to$kik\_Latn} prompts (\texttt{prompt\_1}--\texttt{3}), our native MT system prompt, and reverse \texttt{kik\_Latn$\to$eng\_Latn} (\texttt{prompt\_2}), and (ii) \texttt{SIB-200} \texttt{test} \citep{adelani2024sib200} ($N=204$, $7$-class Kikuyu topic classification) across all five official AfroBench prompts using exact EleutherAI \texttt{lm-evaluation-harness} multiple-choice log-likelihood scoring. Exact string decontamination confirms \textbf{$0$ overlapping sentences ($0.0\%$)} between both AfroBench test sets and our $v_1$ ($72{,}385$-pair) and $v_2$ ($163{,}871$-pair) training corpora.
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \caption{External zero-overlap \textbf{AfroBench} Kikuyu (\texttt{kik\_Latn}) benchmark: \texttt{FLORES-200} \texttt{devtest} ($N=1{,}012$; best official AfroBench prompt \texttt{chrF}, \texttt{BLEU}, and diacritic coverage) and \texttt{SIB-200} \texttt{test} ($N=204$; best and 5-prompt mean weighted F1). Published LLM baselines are taken directly from the official AfroBench 0-shot leaderboard \citep{ojo2025afrobench}.}
+  \label{tab:afrobench}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Model} & \textbf{Params} & \textbf{FLORES en$\to$kik chrF $\uparrow$} & \textbf{FLORES BLEU $\uparrow$} & \textbf{Diac.\ $\uparrow$} & \textbf{SIB-200 Best wF1 $\uparrow$} & \textbf{SIB Avg / Acc} \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Published AfroBench 0-Shot Kikuyu Leaderboard Baselines \citep{ojo2025afrobench}}} \\
+    \texttt{Gemini-1.5-Pro-002} & Frontier & 29.78 & --- & --- & 74.51 & --- \\
+    \texttt{Gemma-2-27B-IT} & 27B & 27.59 & --- & --- & 56.25 & --- \\
+    \texttt{GPT-4o (2024-08-06)} & Frontier & 23.01 & --- & --- & \textbf{75.49} & --- \\
+    \texttt{Llama-3.1-70B-Instruct} & 70B & 20.48 & --- & --- & 50.24 & --- \\
+    \texttt{Aya-101} & 13B & 20.15 & --- & --- & 61.31 & --- \\
+    \texttt{LLaMAX3-8B} & 8B & 20.05 & --- & --- & 44.64 & --- \\
+    \texttt{Llama-3.1-8B-Instruct} & 8B & 17.56 & --- & --- & 42.00 & --- \\
+    \texttt{AfroLlama-V1} & 8B & 13.83 & --- & --- & 41.41 & --- \\
+    \texttt{InkubaLM-0.4B} & 0.4B & 1.16 & --- & --- & 8.12 & --- \\
+    \midrule
+    \multicolumn{7}{l}{\textit{Locally Evaluated Models (Exact AfroBench Prompts, 0\% Training Overlap)}} \\
+    \texttt{facebook/nllb-200-distilled-600M} & 0.6B & 37.39 {\scriptsize [36.54, 38.17]} & 10.15 & 99.6\% & --- & --- \\
+    \texttt{Qwen/Qwen3-4B} (zero-shot) & 4B & 12.17 {\scriptsize [11.68, 12.56]} & 0.79 & 0.0\% & 39.96 & 22.55 / 37.25\% \\
+    \texttt{qwen3-4b-en-kik-mt} $v_1$ (public, \texttt{p3}) & 4B & 38.67 {\scriptsize [37.95, 39.45]} & 10.70 & 99.9\% & 40.68 & 26.85 / 40.20\% \\
+    \textbf{\texttt{qwen3-4b-en-kik-mt} $v_2$ (local, \texttt{p2})} & \textbf{4B} & \textbf{39.42} {\scriptsize [38.75, 40.06]} & \textbf{11.46} & \textbf{100.0\%} & \textbf{44.51} & \textbf{31.53 / 47.06\%} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table*}
+
+Table~\ref{tab:afrobench} reveals three clear findings:
+\begin{itemize}
+  \item \textbf{State-of-the-art \texttt{FLORES-200} EN$\to$Kikuyu quality:} Even on unmodified official AfroBench prompts (without our native MT system prompt), our $4\text{B}$ adapters reach \textbf{$38.67$ chrF / $10.70$ BLEU} ($v_1$, \texttt{prompt\_3}; $38.77$ native) and \textbf{$39.42$ chrF {\scriptsize [38.75, 40.06]} / $11.46$ BLEU / $100.0\%$ diacritics} ($v_2$, \texttt{prompt\_2}; $39.30$ on \texttt{prompt\_3}). Notably, $v_2$'s $95\%$ bootstrap CI ($[38.75, 40.06]$) is completely non-overlapping with dedicated neural MT \texttt{NLLB-200-600M} ($37.39$, $[36.54, 38.17]$, $10.15$ BLEU), confirming a statistically significant improvement, while outperforming every published LLM on the AfroBench Kikuyu leaderboard---\textbf{$+9.64$ chrF over \texttt{Gemini-1.5-Pro}}, $+11.83$ over \texttt{Gemma-2-27B}, $+16.41$ over \texttt{GPT-4o}, and $+18.94$ over \texttt{Llama-3.1-70B}---and confirming strong out-of-domain generalization to encyclopedic Wikipedia and news prose.
+  \item \textbf{Positive zero-shot NLU transfer \& parameter efficiency on \texttt{SIB-200}:} Despite training exclusively on EN$\to$Kikuyu translation with zero classification supervision, LoRA adaptation lifts \texttt{Qwen3-4B} across all five AfroBench \texttt{SIB-200} prompts: 5-prompt mean weighted F1 rises from $22.55$ (base) $\to 26.85$ ($v_1$) $\to$ \textbf{$31.53$} ($v_2$, $+8.98$ points), while best-prompt weighted F1 climbs from $39.96 \to 44.51$ and accuracy from $37.25\% \to \mathbf{47.06\%}$ ($+9.81$ points). At just $4\text{B}$ parameters, $v_2$ surpasses $2\times$ larger \texttt{AfroLlama-V1} ($41.41$) and \texttt{Llama-3.1-8B-Instruct} ($42.00$), matches \texttt{LLaMAX3-8B} ($44.64$), and sits within $5.7$ points of $17.5\times$ larger \texttt{Llama-3.1-70B} ($50.24$). Notably, while frontier models (\texttt{GPT-4o} $75.49$, \texttt{Gemini-1.5-Pro} $74.51$) lead passive multiple-choice recognition by leveraging broad entity and world knowledge, they fall $9.6$--$16.4$ chrF behind our offline $4\text{B}$ model on active Kikuyu generation (\texttt{FLORES}), where Kikuyu morphology, noun-class concord, and \textit{ĩ}/\textit{ũ} diacritics cannot be guessed from cognates.
+  \item \textbf{Unidirectional trade-off on reverse \texttt{FLORES} KIK$\to$EN:} On reverse \texttt{kik\_Latn$\to$eng\_Latn} (\texttt{prompt\_2}), base \texttt{Qwen3-4B} scores $23.63$ chrF (vs.\ $44.38$ for NLLB-600M), whereas unidirectional EN$\to$KIK LoRA adapters dip slightly to $18.73$ ($v_1$) and $18.64$ ($v_2$) due to strong target-language bias---highlighting bidirectional MT training as a straightforward next step.
+\end{itemize}
+
+\section{Release Boundary, Ethics, and Limitations}
+\label{sec:ethics}
+
+\paragraph{Open-Science Release Boundary.}
+To balance community openness with sustainable content production, we release Apache-2.0 base checkpoints publicly on Hugging Face---\texttt{kihahu/qwen3-tts-1.7b-kikuyu} ($v_1$, $4.92/5$ MOS) and \texttt{kihahu/qwen3-4b-en-kik-mt} ($v_1$, $20.18$ BLEU)---alongside all training, CTC forced-alignment, orthography, numeral normalization, and evaluation code at \url{https://github.com/kihahu/kikuyu-tts}. Internal production checkpoints ($v_3$, $v_4$, \texttt{v4\_soup\_v3\_v4}, and MT $v_2$) are retained privately while remaining fully reproducible from public datasets via our released scripts.
+
+\paragraph{Responsible Voice Cloning \& Data Attribution.}
+Zero-shot voice cloning carries impersonation risks; our released code and model cards prohibit cloning any individual without explicit consent. Training corpora follow their upstream licenses (\texttt{CC-BY-4.0} for African Next Voices and \texttt{mt560}; \texttt{Apache-2.0} for \texttt{DigiGreen}); studio demo references from \texttt{google/WaxalNLP} (\texttt{CC-BY-SA-4.0}) are never baked into model weights.
+
+\paragraph{Limitations.}
+First, our TTS models expect properly diacritized Kikuyu (\textit{ĩ}, \textit{ũ}); stripped-ASCII input degrades vowel accuracy. Second, round-trip MMS-1B ASR provides a conservative upper bound on pronunciation error (for instance, \texttt{facebook/mms-1b-all} occasionally mis-transcribes valid dialectal variants), so human MOS listening remains necessary for final prosody selection. Third, while $v_3/v_4$ substantially improve single-speaker conversational rhythm and question contours, multi-turn emotional dialogue with explicit style tags and authentic Kikuyu--English code-switching remains exciting future work.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We demonstrated that careful engineering---fixing four upstream SFT alignment bugs, unifying mixed ICL and \texttt{x\_vector\_only} conditioning, CTC forced-aligned cleaning of $70.2\text{ hours}$ of unscripted speech, same-basin trajectory Model Soups, and inference-time MMS-1B Best-of-4 reranking---transforms open Qwen3 speech and language backbones into high-fidelity Kikuyu systems on a single GPU. Across $200$ unseen-speaker TTS utterances, $12$ full storybook scenes ($3.55\%$ CER), $4{,}299$ held-out MT pairs ($21.05$ BLEU, $99.95\%$ diacritics), and external zero-overlap AfroBench \texttt{FLORES-200} ($39.42$ chrF) and \texttt{SIB-200} ($44.51$ weighted F1), our pipeline establishes strong, reproducible benchmarks for Gĩkũyũ and offers a practical blueprint for other low-resource tonal African languages.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

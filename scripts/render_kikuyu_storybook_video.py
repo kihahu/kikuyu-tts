@@ -123,6 +123,10 @@ def make_subtitle_overlay(
         "BOY": ("KĨHĨĨ · BOY", (255, 188, 102, 255)),
         "VILLAGERS": ("ANDŨ A ITŨŨRA · VILLAGERS", (134, 239, 172, 255)),
         "FOX": ("MBWE · FOX", (255, 158, 94, 255)),
+        "MACBETH": ("MACBETH", (255, 196, 86, 255)),
+        "LADY MACBETH": ("LADY MACBETH", (222, 165, 255, 255)),
+        "WITCHES": ("AROOGI · WITCHES", (147, 197, 253, 255)),
+        "MACDUFF": ("MACDUFF", (134, 239, 172, 255)),
     }
     label, col = spk_map.get(speaker, (speaker, (180, 210, 255, 255)))
 
@@ -183,6 +187,47 @@ def make_title_card(base_img: Image.Image, title: str, subtitle: str, kicker: st
     return card.convert("RGB")
 
 
+def make_watermark_overlay(w: int, h: int, text: str, icon_path: Path | None = None) -> Image.Image:
+    """Create a sleek translucent broadcast corner watermark (top-right, clear of subtitles & YT UI)."""
+    ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    if not text.strip():
+        return ov
+    draw = ImageDraw.Draw(ov)
+    font = ImageFont.truetype(FONT_BOLD, 17)
+    tb = draw.textbbox((0, 0), text, font=font)
+    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+
+    icon_sz = 28 if (icon_path and icon_path.is_file()) else 0
+    gap = 9 if icon_sz else 0
+    pad_x, pad_y = 14, 8
+    pill_w = pad_x * 2 + icon_sz + gap + tw
+    pill_h = max(icon_sz, th) + pad_y * 2
+    x1 = w - 22
+    x0 = x1 - pill_w
+    y0 = 20
+    y1 = y0 + pill_h
+
+    draw.rounded_rectangle(
+        [x0, y0, x1, y1],
+        radius=pill_h // 2,
+        fill=(10, 14, 22, 125),
+        outline=(244, 183, 64, 105),
+        width=1,
+    )
+
+    if icon_sz and icon_path is not None:
+        ic = Image.open(icon_path).convert("RGBA").resize((icon_sz, icon_sz), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (icon_sz, icon_sz), 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, icon_sz - 1, icon_sz - 1], fill=235)
+        ov.paste(ic, (x0 + pad_x, y0 + (pill_h - icon_sz) // 2), mask)
+
+    tx = x0 + pad_x + icon_sz + gap
+    ty = y0 + (pill_h - th) // 2 - tb[1]
+    draw.text((tx + 1, ty + 1), text, font=font, fill=(0, 0, 0, 140))
+    draw.text((tx, ty), text, font=font, fill=(248, 250, 255, 205))
+    return ov
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--storybook-json", required=True)
@@ -202,6 +247,9 @@ def main() -> None:
         "--outro-subtitle",
         default="Gũthiĩ kahora na ũkirĩrĩria nĩkuo kũhootanaga  ·  Slow and steady wins the race",
     )
+    parser.add_argument("--outro-kicker", default="@MUGUMOSTORIES  ·  MŨGUMO STORIES")
+    parser.add_argument("--watermark", default="@mugumostories", help="Corner watermark text (empty string to disable)")
+    parser.add_argument("--watermark-icon", default="", help="Optional circular avatar icon beside watermark text")
     args = parser.parse_args()
 
     base_dir = Path(args.base_dir).resolve()
@@ -272,7 +320,17 @@ def main() -> None:
     font_kik = ImageFont.truetype(FONT_BOLD, 24)
     font_en = ImageFont.truetype(FONT_REG, 18)
 
-    # Pre-render subtitle overlays (1 or 2 pages per scene)
+    # Build top-right corner watermark overlay (auto-detects Mũgumo avatar if present)
+    wm_icon: Path | None = None
+    if args.watermark_icon:
+        wm_icon = Path(args.watermark_icon)
+    else:
+        auto_icon = base_dir / "youtube_kit" / "mugumo_stories_avatar_800x800.png"
+        if auto_icon.is_file():
+            wm_icon = auto_icon
+    wm_overlay = make_watermark_overlay(args.width, args.height, args.watermark, wm_icon)
+
+    # Pre-render subtitle overlays (1 or 2 pages per scene) with watermark baked in
     sub_overlays: list[list[Image.Image]] = []
     for it in items:
         k_halves = split_two_halves(it["kik"])
@@ -283,7 +341,10 @@ def main() -> None:
         if len(e_halves) < n_pages:
             e_halves = e_halves * n_pages
         pages = [
-            make_subtitle_overlay(args.width, args.height, it["speaker"], k_halves[p], e_halves[p], font_spk, font_kik, font_en)
+            Image.alpha_composite(
+                make_subtitle_overlay(args.width, args.height, it["speaker"], k_halves[p], e_halves[p], font_spk, font_kik, font_en),
+                wm_overlay,
+            )
             for p in range(n_pages)
         ]
         sub_overlays.append(pages)
@@ -298,8 +359,11 @@ def main() -> None:
         fit_cover(scene_imgs[-1], args.width, args.height),
         args.outro_title,
         args.outro_subtitle,
-        "KIKUYU VOICE AI · QWEN3-TTS-1.7B",
+        args.outro_kicker,
     )
+    if args.watermark.strip():
+        title_img = Image.alpha_composite(title_img.convert("RGBA"), wm_overlay).convert("RGB")
+        outro_img = Image.alpha_composite(outro_img.convert("RGBA"), wm_overlay).convert("RGB")
 
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
     out_mp4 = Path(args.output_mp4).resolve()
@@ -366,6 +430,8 @@ def main() -> None:
                 frac = (f - (n_frames - xfade_frames)) / float(xfade_frames)
                 nxt = ken_burns_frame(next_hi, 0.0, idx + 1, args.width, args.height) if next_hi is not None else outro_img
                 base = Image.blend(base, nxt, frac)
+                if args.watermark.strip():
+                    base = Image.alpha_composite(base.convert("RGBA"), wm_overlay).convert("RGB")
                 write_frame(base)
             else:
                 page_idx = min(len(pages) - 1, int(t * len(pages)))

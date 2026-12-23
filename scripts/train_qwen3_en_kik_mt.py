@@ -15,7 +15,7 @@ from typing import Any
 
 import sacrebleu
 import torch
-from peft import LoraConfig, get_peft_model
+from peft import LoraConfig, PeftModel, get_peft_model
 from torch.optim import AdamW
 from torch.utils.data import DataLoader, Dataset
 from torch.utils.tensorboard import SummaryWriter
@@ -209,6 +209,7 @@ def evaluate_bleu_chrf(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fine-tune Qwen3-4B LoRA for English -> Kikuyu translation.")
     parser.add_argument("--init-model-path", default="models/Qwen3-4B-HF")
+    parser.add_argument("--resume-adapter", default="", help="Optional existing LoRA adapter checkpoint to warm-start from")
     parser.add_argument("--train-jsonl", default="data/en_kik_mt/train.jsonl")
     parser.add_argument("--val-jsonl", default="data/en_kik_mt/val.jsonl")
     parser.add_argument("--output-dir", default="artifacts/qwen3_4b_en_kik_mt")
@@ -249,15 +250,19 @@ def main() -> None:
     )
     base_model.config.use_cache = False
 
-    lora_cfg = LoraConfig(
-        r=args.lora_r,
-        lora_alpha=args.lora_alpha,
-        lora_dropout=0.05,
-        bias="none",
-        task_type="CAUSAL_LM",
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
-    )
-    model = get_peft_model(base_model, lora_cfg)
+    if args.resume_adapter:
+        print(f"Warm-starting trainable LoRA adapter from {args.resume_adapter}...", flush=True)
+        model = PeftModel.from_pretrained(base_model, args.resume_adapter, is_trainable=True)
+    else:
+        lora_cfg = LoraConfig(
+            r=args.lora_r,
+            lora_alpha=args.lora_alpha,
+            lora_dropout=0.05,
+            bias="none",
+            task_type="CAUSAL_LM",
+            target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        )
+        model = get_peft_model(base_model, lora_cfg)
     model.print_trainable_parameters()
 
     train_rows = [json.loads(l) for l in Path(args.train_jsonl).read_text(encoding="utf-8").splitlines() if l.strip()]
