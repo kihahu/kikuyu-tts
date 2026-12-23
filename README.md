@@ -1,13 +1,15 @@
 # Kikuyu Voice & Translation AI (`kikuyu-tts`)
 
+[![Preprint on Zenodo](https://img.shields.io/badge/Zenodo-Preprint-024DAD?style=for-the-badge)](https://zenodo.org/records/25572146)
 [![TTS Model on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-qwen3--tts--1.7b--kikuyu-FFD21E?style=for-the-badge)](https://huggingface.co/kihahu/qwen3-tts-1.7b-kikuyu)
 [![MT Model on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-qwen3--4b--en--kik--mt-FFD21E?style=for-the-badge)](https://huggingface.co/kihahu/qwen3-4b-en-kik-mt)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=for-the-badge)](NOTICE)
 
-**Open-source 24 kHz zero-shot voice-cloning Kikuyu (Gĩkũyũ) Text-to-Speech (`4.92 / 5.00` Human MOS) + English → Kikuyu Machine Translation (`4.13×` Meta NLLB BLEU, `100%` diacritics) + End-to-End Animated Kikuyu Storybook Pipeline.**
+**Open-source 24 kHz zero-shot voice-cloning Kikuyu (Gĩkũyũ) Text-to-Speech + English → Kikuyu Machine Translation (`2.86×`–`2.98×` Meta NLLB BLEU on 4,299 pairs; `38.67`–`39.42` chrF on AfroBench `FLORES-200`) + End-to-End Animated Kikuyu Storybook Pipeline.**
 
 - **Author:** Samuel Kihahu ([@kihahu](https://github.com/kihahu))
-- **Pretrained Models (Apache-2.0):**
+- **Preprint & Logged Results:** [Zenodo Preprint](https://zenodo.org/records/25572146) · [Compiled PDF](paper/main.pdf) · [Logged Benchmark JSONs](results/)
+- **Public Pretrained Models (Apache-2.0):**
   - **Speech Synthesis (TTS):** [`kihahu/qwen3-tts-1.7b-kikuyu`](https://huggingface.co/kihahu/qwen3-tts-1.7b-kikuyu) — fine-tuned from `Qwen/Qwen3-TTS-12Hz-1.7B-Base` on 72.8h (48,780 clips, 322 speakers) of Kikuyu speech.
   - **Translation (EN → Kikuyu MT):** [`kihahu/qwen3-4b-en-kik-mt`](https://huggingface.co/kihahu/qwen3-4b-en-kik-mt) — BF16 LoRA (`r=64, alpha=128`) on `Qwen/Qwen3-4B` trained on 72,385 leak-free parallel pairs.
 - **Full Hugging Face Model Cards:** [TTS Model Card](docs/model_card_qwen3_tts_1p7b_kikuyu.md) · [MT Model Card](docs/model_card_qwen3_4b_en_kik_mt.md)
@@ -42,35 +44,36 @@
 ## Verified Benchmarks
 
 ### 1. Kikuyu Text-to-Speech vs. Meta `facebook/mms-tts-kik`
-Evaluated on a 12-prompt Kikuyu suite (`data/eval/kikuyu_prompts.txt`) using independent round-trip Kikuyu ASR (`facebook/mms-1b-all`, `target_lang="kik"`) and blind native-speaker MOS listening tests (1–5 scale).
+Evaluated on a 12-prompt Kikuyu suite (`data/eval/kikuyu_prompts.txt`) using independent round-trip Kikuyu ASR (`facebook/mms-1b-all`, `target_lang="kik"`) and an initial blind single-evaluator native-speaker listening check (`n=1` native Kikuyu speaker, 12 prompts, 1–5 scale, without a hidden human anchor), plus our expanded `N=200` unseen-speaker benchmark (`results/arxiv_tts_200_summary.json`) and independent non-MMS ASR storybook verification (`W2V-BERT 2.0` & `Whisper-Small`, `results/independent_asr_story_ablation.json`).
 
-| Model | Architecture | Sample Rate | License | Human MOS ↑ | `ex-p10` WER ↓ | `ex-p10` CER ↓ | EOS % ↑ | Mean Dur | Pace (Ch/s) |
+| Model | Architecture | Sample Rate | License | Native Check (`n=1`, 12p) ↑ | `ex-p10` WER ↓ | `ex-p10` CER ↓ | EOS % ↑ | Mean Dur | Pace (Ch/s) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`facebook/mms-tts-kik`** *(Meta baseline)* | VITS (36M) | 16 kHz | `CC-BY-NC-4.0` | `3.08 / 5` | `37.47%` | `6.35%` | `100%` | `4.23s` | `12.1` |
 | **Ours (`checkpoint-step-1000`, raw studio ref)** | **Qwen3-TTS 1.7B** | **24 kHz** | **`Apache-2.0`** | `4.00 / 5` | `30.32%` | **`4.72%`** | **`100%`** | `6.18s` | `8.2` |
 | **Ours (`checkpoint-step-1000`, clean ref + numnorm + click-strip)** | **Qwen3-TTS 1.7B** | **24 kHz** | **`Apache-2.0`** | **`4.92 / 5`** | **`28.38%`** | `6.36%` | **`100%`** | **`3.85s`** | **`13.7`** |
 
-- **+1.84 Human MOS** (`3.08 → 4.92 / 5.00` — eleven `5`s and one `4` across 12 prompts).
+- **+1.84 in blind single-listener native check** (`3.08 → 4.92 / 5.00` — eleven `5`s and one `4` across 12 prompts; `n=1`, no hidden human anchor).
 - **-24.3% relative Word Error Rate** vs. Meta `facebook/mms-tts-kik` (`37.47% → 28.38%`).
-- **Why `ex-p10`?** Prompt `p10` contains `"2026"`. Our deterministic `scripts/kikuyu_numbers.py` speaks full Kikuyu numerals (`5/5` human MOS vs. `1/5` on Meta MMS), while raw ASR compares spoken words against ASCII digits `"2026"`. `ex-p10` isolates pure pronunciation accuracy across the other 11 prompts.
+- **Why `ex-p10`?** Prompt `p10` contains `"2026"`. Our deterministic `scripts/kikuyu_numbers.py` speaks full Kikuyu numerals (`5/5` vs. `1/5` on Meta MMS), while raw ASR compares spoken words against ASCII digits `"2026"`. `ex-p10` isolates pure pronunciation accuracy across the other 11 prompts.
 
-### 2. English → Kikuyu Machine Translation vs. Meta `facebook/nllb-200-distilled-600M`
-Evaluated on 300 strictly held-out test pairs (zero train/val overlap) using `sacrebleu` BLEU and chrF++ (`word_order=2`).
+### 2. English → Kikuyu Machine Translation & AfroBench Kikuyu Validation
+Evaluated on the full `4,299`-pair held-out test set (`results/arxiv_mt_full_4299_summary.json`, zero train/val overlap) and external zero-overlap **AfroBench** (`FLORES-200 devtest` `N=1,012` & `SIB-200 test` `N=204`, `results/afrobench_kikuyu_summary.json`):
 
-| Model | License | BLEU ↑ | chrF++ ↑ | Diacritic Coverage (`ĩ`/`ũ`) ↑ |
-| :--- | :--- | :---: | :---: | :---: |
-| `Qwen/Qwen3-4B` *(zero-shot base)* | `Apache-2.0` | `0.64` | `13.97` | `4.0%` |
-| `facebook/nllb-200-distilled-600M` *(Meta baseline)* | `CC-BY-NC-4.0` | `3.01` | `19.70` | `53.3%` |
-| **Ours: [`kihahu/qwen3-4b-en-kik-mt`](https://huggingface.co/kihahu/qwen3-4b-en-kik-mt) (`checkpoint-epoch-2`)** | **`Apache-2.0`** | **`12.43`** | **`38.74`** | **`100.0%`** |
+| Model | License | 4,299-Pair BLEU ↑ | 4,299-Pair chrF++ ↑ | 4,299 Diacritics ↑ | AfroBench FLORES chrF ↑ | AfroBench SIB-200 Best wF1 ↑ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `Qwen/Qwen3-4B` *(zero-shot base)* | `Apache-2.0` | `0.50` | `11.33` | `3.37%` | `12.17` `[11.68, 12.56]` | `39.96` |
+| `facebook/nllb-200-distilled-600M` *(Meta)* | `CC-BY-NC-4.0` | `7.06` | `25.45` | `52.73%` | `37.39` `[36.54, 38.17]` | — |
+| **Public [`kihahu/qwen3-4b-en-kik-mt`](https://huggingface.co/kihahu/qwen3-4b-en-kik-mt) (`v1`, 72k)** | **`Apache-2.0`** | **`20.18`** | **`47.38`** | **`99.98%`** | **`38.67`** `[37.95, 39.45]` | **`40.68`** |
+| *Local `v2` recipe (`164k` pairs, see paper)* | *Private weights / open recipe* | *`21.05`* | *`48.22`* | *`99.95%`* | *`39.42` `[38.75, 40.06]`* | *`44.51`* |
 
-- **4.13× Meta NLLB BLEU** (`12.43` vs. `3.01`) and **nearly 2× chrF++** (`38.74` vs. `19.70`), with **100% Kikuyu diacritics (`ĩ`, `ũ`)** and `enable_thinking=False` single-pass decoding.
+- **2.86×–2.98× Meta NLLB BLEU** on `4,299` held-out pairs and **beats Meta NLLB-600M and all published AfroBench Kikuyu LLMs** (`Gemini-1.5-Pro` `29.78`, `Gemma-2-27B` `27.59`, `GPT-4o` `23.01`) on external zero-overlap `FLORES-200` (`v2` 95% CI non-overlapping with NLLB).
 
 ---
 
 ## Key Engineering Breakthroughs
 
-### 4 Upstream `Qwen3-TTS` SFT Fixes (`scripts/train_qwen3_tts_kikuyu.py`)
-Fine-tuning `Qwen3-TTS-12Hz-1.7B-Base` on a new low-resource language required fixing four alignment bugs in the upstream SFT path (tracked in `QwenLM/Qwen3-TTS` issues `#371`, `#406` and PRs `#188`, `#278`, `#399`):
+### 4 Consolidated Upstream `Qwen3-TTS` SFT Fixes (`scripts/train_qwen3_tts_kikuyu.py`)
+To make upstream `Qwen3-TTS-12Hz-1.7B-Base` fine-tuning viable outside its pretrained languages, we consolidated and applied fixes for four alignment bugs previously tracked in community issues (`#371`, `#406`) and PRs (`#188`, `#278`, `#399`, still unmerged in upstream `main`), empirically quantifying their impact:
 1. Applied `model.talker.text_projection(...)` to text embeddings before combining with codec embeddings.
 2. Removed double-shifting on Causal LM labels (`ForCausalLMLoss` already shifts internally).
 3. Fixed the off-by-one `past_hidden` alignment (`hidden_states[:, :-1, :][codec_mask[:, 1:]]`) passed into the sub-talker.

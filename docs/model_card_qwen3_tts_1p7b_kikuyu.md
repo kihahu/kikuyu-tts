@@ -29,7 +29,7 @@ model-index:
           name: Kikuyu 12-Prompt Evaluation Suite (ex-p10 / All)
         metrics:
           - type: mos
-            name: Human MOS (1-5)
+            name: Single-Listener Blind Native Check (n=1, 12 prompts, 1-5)
             value: 4.92
           - type: wer
             name: Round-Trip ASR WER (MMS-1B, ex-p10)
@@ -47,9 +47,10 @@ model-index:
 **24 kHz zero-shot voice-cloning Text-to-Speech for Kikuyu (Gĩkũyũ)**, fine-tuned from [`Qwen/Qwen3-TTS-12Hz-1.7B-Base`](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) on **72.8 hours (48,780 utterances across 322 speakers)** of Kikuyu speech.
 
 - **Author:** Samuel Kihahu ([@kihahu](https://github.com/kihahu))
-- **Code & Recipes:** [github.com/kihahu/kikuyu-tts](https://github.com/kihahu/kikuyu-tts)
+- **Preprint (Zenodo):** [zenodo.org/records/25572146](https://zenodo.org/records/25572146)
+- **Code & Logged Benchmarks:** [github.com/kihahu/kikuyu-tts](https://github.com/kihahu/kikuyu-tts)
 - **Model License:** `Apache-2.0` (trained on `CC-BY-4.0` Kikuyu speech; commercially usable with attribution — see [Licensing & Attribution](#licensing--attribution))
-- **Companion Translator:** `kihahu/qwen3-4b-en-kik-mt` (English → Kikuyu LoRA MT, 4.1x Meta NLLB BLEU)
+- **Companion Translator:** [`kihahu/qwen3-4b-en-kik-mt`](https://huggingface.co/kihahu/qwen3-4b-en-kik-mt) (English → Kikuyu LoRA MT, `20.18` BLEU / `2.86×` Meta NLLB on 4,299 pairs, `38.67` chrF on AfroBench FLORES-200)
 
 ---
 
@@ -78,18 +79,26 @@ model-index:
 
 ## Highlights & Benchmark vs. Meta `facebook/mms-tts-kik`
 
-Evaluated on a 12-prompt Kikuyu evaluation suite (conversational, literary/biblical, questions, numerals, and proper nouns) using independent round-trip Kikuyu ASR (`facebook/mms-1b-all`, `target_lang="kik"`) and blind native-speaker MOS listening tests (1–5 scale).
+Evaluated on a 12-prompt Kikuyu evaluation suite (conversational, literary/biblical, questions, numerals, and proper nouns) using independent round-trip Kikuyu ASR (`facebook/mms-1b-all`, `target_lang="kik"`) and an initial blind single-evaluator native-speaker listening check (`n=1` native Kikuyu speaker, 12 prompts, 1–5 scale, without a hidden human anchor; a larger multi-rater ITU-T P.800 study remains future work), plus an expanded `N=200` unseen-speaker benchmark (`51` speakers).
 
-| Model | Architecture | Sample Rate | License | Human MOS ↑ | `ex-p10` WER ↓ | `ex-p10` CER ↓ | EOS % ↑ | Mean Dur | Pace (Ch/s) |
+| Model | Architecture | Sample Rate | License | Native Check (`n=1`, 12p) ↑ | `ex-p10` WER ↓ | `ex-p10` CER ↓ | EOS % ↑ | Mean Dur | Pace (Ch/s) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`facebook/mms-tts-kik`** *(Meta official baseline)* | VITS (36M) | 16 kHz | `CC-BY-NC-4.0` | `3.08 / 5` | `37.47%` | `6.35%` | `100%` | `4.23s` | `12.1` |
 | **Ours (`checkpoint-step-1000`, raw studio ref)** | **Qwen3-TTS 1.7B** | **24 kHz** | **`Apache-2.0`** | `4.00 / 5` | `30.32%` | **`4.72%`** | **`100%`** | `6.18s` | `8.2` |
 | **Ours (`checkpoint-step-1000`, clean ref + numnorm + click-strip)** | **Qwen3-TTS 1.7B** | **24 kHz** | **`Apache-2.0`** | **`4.92 / 5`** | **`28.38%`** | `6.36%` | **`100%`** | **`3.85s`** | **`13.7`** |
 
-> **Why `ex-p10`?** Prompt `p10` contains the year `2026`. Our deterministic Kikuyu number normalizer (`scripts/kikuyu_numbers.py`) converts `2026` into natural spoken Kikuyu (*"ngiri igĩrĩ na mĩrongo ĩĩrĩ na ithathatũ"*), lifting human MOS on `p10` from **`1/5` on Meta MMS → `5/5`** on our model, while raw ASR compares spoken words against literal ASCII digits `"2026"`. `ex-p10` reports pure pronunciation accuracy across the other 11 prompts.
+#### Expanded Held-Out Unseen-Speaker Benchmark (`N = 200`, 51 Unseen Speakers, `x_vector_only`)
+
+| Model | Overall WER ↓ (95% CI) | Overall CER ↓ (95% CI) | EOS % ↑ | Speaker Cosine ↑ |
+| :--- | :---: | :---: | :---: | :---: |
+| `Qwen/Qwen3-TTS-12Hz-1.7B-Base` *(zero-shot)* | `86.82%` `[84.3, 89.2]` | `28.52%` `[27.5, 29.5]` | `100.0%` | `0.980` |
+| `facebook/mms-tts-kik` *(Meta 1-spk VITS)* | `40.62%` `[38.2, 43.0]` | `8.23%` `[7.5, 8.9]` | `100.0%` | `0.930` |
+| **Ours (`v1`, `checkpoint-step-1000`, `x_vector_only`)** | **`41.05%`** `[38.2, 44.0]` | **`8.60%`** `[7.7, 9.6]` | **`100.0%`** | **`0.980`** |
+
+> **Why `ex-p10`?** Prompt `p10` contains the year `2026`. Our deterministic Kikuyu number normalizer (`scripts/kikuyu_numbers.py`) converts `2026` into natural spoken Kikuyu (*"ngiri igĩrĩ na mĩrongo ĩĩrĩ na ithathatũ"*), lifting the native rating on `p10` from **`1/5` on Meta MMS → `5/5`** on our model, while raw ASR compares spoken words against literal ASCII digits `"2026"`. `ex-p10` reports pure pronunciation accuracy across the other 11 prompts.
 
 ### Key Gains Over `facebook/mms-tts-kik`
-- **+1.84 Human MOS** (`3.08 → 4.92 / 5.00` — eleven `5`s and one `4` across 12 test sentences).
+- **+1.84 in blind single-listener native check** (`3.08 → 4.92 / 5.00` — eleven `5`s and one `4` across 12 test sentences; `n=1`, no hidden human anchor).
 - **-24.3% relative Word Error Rate** (`37.47% → 28.38%` round-trip MMS-1B ASR WER).
 - **Zero-shot voice cloning** from any 3–10 second reference clip (male or female, studio or narration) at **24 kHz**.
 - **Commercial-friendly `Apache-2.0` weights** (replacing 16 kHz non-commercial `CC-BY-NC-4.0` VITS).
@@ -104,8 +113,8 @@ Evaluated on a 12-prompt Kikuyu evaluation suite (conversational, literary/bibli
 - **Training setup:** NVIDIA CUDA GPU, BF16 SDPA, AdamW, 2 epochs (`3,050` steps). Selected **`checkpoint-step-1000`** with `x_vector_only_mode=True`, confirmed via native-speaker A/B listening tests (vs. `step-1500`, `step-2500`, and short-clip ICL) as the optimal balance of native Kikuyu prosody and clean studio voice fidelity.
 - **Inference requirements:** NVIDIA CUDA GPU with ~6–8 GB VRAM (BF16).
 
-### 4 Upstream `Qwen3-TTS` SFT Fixes Applied
-During fine-tuning, we identified and fixed four critical bugs in the upstream `QwenLM/Qwen3-TTS` SFT training path (tracked in `QwenLM/Qwen3-TTS` issues `#371`, `#406` and PRs `#188`, `#278`, `#399`):
+### 4 Consolidated Upstream `Qwen3-TTS` SFT Fixes Applied
+To make upstream `QwenLM/Qwen3-TTS` supervised fine-tuning viable outside its pretrained languages, we consolidated and applied fixes for four alignment bugs previously tracked in community issues (`#371`, `#406`) and PRs (`#188`, `#278`, `#399`, still unmerged in upstream `main`), and empirically quantified their impact:
 1. **Missing `talker.text_projection(...)`** on text embeddings before summing with codec embeddings.
 2. **Double-shifted Causal LM labels** (`codec_0_labels[:, 1:]` passed into `ForCausalLMLoss`, which already shifts internally).
 3. **Off-by-one `past_hidden` alignment** passed into the sub-talker (`codec_mask[:, :-1]` instead of `hidden_states[:, :-1, :][codec_mask[:, 1:]]`).
