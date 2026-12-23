@@ -1,0 +1,942 @@
+{
+  "badrex/w2v-bert-2.0-kikuyu-asr": {
+    "v1_single": {
+      "mean_wer": 31.98,
+      "mean_cer": 4.3,
+      "worst_cer": 6.29,
+      "mean_wer_nodiac": 27.46,
+      "mean_cer_nodiac": 3.18,
+      "scenes": [
+        {
+          "scene": 1,
+          "wer": 31.82,
+          "cer": 4.69,
+          "hyp": "mũthenya ũmwe mũhiũ werũinĩ mwariĩ mũrũthi mũnene ũrĩ hinya nĩwakomete toro mũnene kĩrũruinĩ kĩ hehu kĩa mũtĩ mũnene wa mũgaa",
+          "ref": "Mũthenya ũmwe mũhiũ werũ-inĩ mwariĩ, mũrũthi mũnene ũrĩ hinya nĩ wakomete toro mũnene kĩĩruru-inĩ kĩhehu kĩa mũtĩ mũnene wa mũgaa.",
+          "wer_nodiac": 31.82,
+          "cer_nodiac": 3.91
+        },
+        {
+          "scene": 2,
+          "wer": 50.0,
+          "cer": 5.65,
+          "hyp": "mbia ĩmwe nini igĩũka igĩteng'era naihenya nyekiinĩ ndaihu na ĩte kũrora ĩkĩgera igũrũ rĩa iniĩrũ rĩa mũrũthi ũcio wakomete",
+          "ref": "Mbĩa ĩmwe nini ĩgĩũka ĩgĩteng'era na ihenya nyeki-inĩ ndaihu, na ĩtekũrora, ĩkĩgera igũrũ rĩa iniũrũ rĩa mũrũthi ũcio wakomete!",
+          "wer_nodiac": 35.0,
+          "cer_nodiac": 3.23
+        },
+        {
+          "scene": 3,
+          "wer": 31.82,
+          "cer": 5.84,
+          "hyp": "mũrũthi ũgĩokĩra na mũraramo mũnene mũno nĩ ũndũ wa marakara ũgikũrũkia nguoko kwaguo kũnene na ũkinyira mbia ĩyo nini ĩkĩinaina nĩguoya",
+          "ref": "Mũrũthi ũgiũkĩra na mũraramo mũnene mũno! Nĩ ũndũ wa marakara, ũgĩikũrũkia guoko kwaguo kũnene na ũkĩnyita mbĩa ĩyo nini ĩkĩinaina nĩ guoya.",
+          "wer_nodiac": 27.27,
+          "cer_nodiac": 3.65
+        },
+        {
+          "scene": 4,
+          "wer": 18.18,
+          "cer": 2.36,
+          "hyp": "ũngĩgĩa na ũmĩrĩru atĩa wa kũũkĩria mũthamaki wa mũtitũ nĩ kĩĩ kĩngĩgiria ngũrie o rĩu nĩũndũ wa gũthũkia toro wakwa mũhoreri",
+          "ref": "Ũngĩgĩa na ũũmĩrĩru atĩa wa kũũkĩria Mũthamaki wa Mũtitũ! Nĩ kĩĩ kĩngĩgiria ngũrĩe o rĩu nĩ ũndũ wa gũthũkia toro wakwa mũhoreri?",
+          "wer_nodiac": 13.64,
+          "cer_nodiac": 1.57
+        },
+        {
+          "scene": 5,
+          "wer": 40.0,
+          "cer": 4.52,
+          "hyp": "ndagũthaitha ndũkanjũrage we mũthamaki mũnene nĩndĩrakũhoya thaa ũngendekia ũmũthĩ nĩndakwĩrĩra ate mũthenya ũmwe nĩngakũrĩha ũtugi waku na ngagũteithia",
+          "ref": "Ndagũthaitha ndũkanjũrage, wee Mũthamaki mũnene! Nĩndĩrakũhoya tha. Ũngĩndekia ũmũthĩ, nĩ ndakwĩrĩra atĩ mũthenya ũmwe nĩ ngaakũrĩha ũtugi waku na ngagũteithia!",
+          "wer_nodiac": 40.0,
+          "cer_nodiac": 4.52
+        },
+        {
+          "scene": 6,
+          "wer": 29.63,
+          "cer": 3.73,
+          "hyp": "kai ũrĩ wa gũthekania kĩũmbe kĩnini tawe kĩngĩhota atĩa gũteithia mũrũthi mũnene tanii ona kũrĩ ũguo ũmĩrĩru waku nĩ wangenia teng'era ũthiĩ rĩu nĩndakũrekia",
+          "ref": "Kaĩ ũrĩ wa gũthekania! Kĩũmbe kĩnini tawe kĩngĩhota atĩa gũteithia mũrũthi mũnene ta niĩ? O na kũrĩ ũguo, ũũmĩrĩru waku nĩ wangenia. Teng'era ũthiĩ rĩu, nĩ ndakũrekia!",
+          "wer_nodiac": 25.93,
+          "cer_nodiac": 2.48
+        },
+        {
+          "scene": 7,
+          "wer": 20.83,
+          "cer": 2.55,
+          "hyp": "mĩthenya mĩnini thutha ũcio rĩrĩa mũrũthi wahĩtaga hakuhĩ na rũteere rwa mũtitũ ũkĩingĩre mũtegoinĩ mũhithĩ wa ahiti wathondeketwo na mĩkwa mĩnene na mĩrũmu",
+          "ref": "Mĩthenya mĩnini thutha ũcio, rĩrĩa mũrũthi wahĩtaga hakuhĩ na rũteere rwa mũtitũ, ũkĩingĩra mũtego-inĩ mũhithe wa ahĩti wathondeketwo na mĩkwa mĩnene na mĩrũmu!",
+          "wer_nodiac": 16.67,
+          "cer_nodiac": 1.91
+        },
+        {
+          "scene": 8,
+          "wer": 36.0,
+          "cer": 5.1,
+          "hyp": "o ũrĩa mũrũthi wangeragia kwĩruta no nguo mĩkwa ya muohaga makĩria ũkĩrarama na mũgambo mũnene wa kĩeha ũkĩgamba irĩmainĩ na kũraya mũno mbĩa irĩa nini ekĩũigua",
+          "ref": "O ũrĩa mũrũthi wageragia kwĩruta, noguo mĩkwa yamũohaga makĩria. Ũkĩrarama na mũgambo mũnene wa kĩeha ũkĩgamba irĩma-inĩ, na kũraya mũno, mbĩa ĩrĩa nini ĩkĩũigua.",
+          "wer_nodiac": 32.0,
+          "cer_nodiac": 3.82
+        },
+        {
+          "scene": 9,
+          "wer": 38.46,
+          "cer": 6.29,
+          "hyp": "ikĩmenya mũgambo wa mũrata wayo mbĩa ĩyo nini igĩteng'era naihenya mũtitũinĩ nginya igĩkũra mũrũthi ũcio mũnene wohetwo mũtegoinĩ wa ht ũtarĩ na ũteithio",
+          "ref": "Ĩkĩmenya mũgambo wa mũrata wayo, mbĩa ĩyo nini ĩgĩteng'era na ihenya mũtitũ-inĩ nginya ĩgĩkora mũrũthi ũcio mũnene wohetwo mũtego-inĩ wa ahĩti ũtarĩ na ũteithio.",
+          "wer_nodiac": 30.77,
+          "cer_nodiac": 4.4
+        },
+        {
+          "scene": 10,
+          "wer": 31.58,
+          "cer": 3.01,
+          "hyp": "ndũgetigĩre mũrata wakwa nĩwanjiguĩrĩire thaa rĩrĩa ndabataraga mũno ikara ũkirĩte nĩ ndĩratinia mĩkwa ĩno mĩrũmu o rĩu nĩguo ngũrĩkie",
+          "ref": "Ndũgetigĩre, mũrata wakwa! Nĩ wanjiguĩrĩire tha rĩrĩa ndabataraga mũno. Ikara ũkirĩte, nĩndĩratinia mĩkwa ĩno mĩrũmu o rĩu nĩguo ngũrekie!",
+          "wer_nodiac": 31.58,
+          "cer_nodiac": 3.01
+        },
+        {
+          "scene": 11,
+          "wer": 29.63,
+          "cer": 5.45,
+          "hyp": "na magego mayũ manini marĩ hinya mbĩa ĩgĩtinia mĩkwayo mĩnene ĩtekunoga rũrigi kwa rũrigi nginya mũthiainĩ mũtego ũgĩtũĩka na mũthuthi mũnene ũkiuma ũrĩ na wĩyathi",
+          "ref": "Na magego mayo manini marĩ hinya, mbĩa ĩgĩtinia mĩkwa ĩyo mĩnene ĩtekũnoga, rũrigi kwa rũrigi, nginya mũthia-inĩ mũtego ũgĩtũĩka na mũrũthi mũnene ũkĩuma ũrĩ na wĩyathi!",
+          "wer_nodiac": 22.22,
+          "cer_nodiac": 3.64
+        },
+        {
+          "scene": 12,
+          "wer": 25.81,
+          "cer": 2.46,
+          "hyp": "nĩndĩragũcokeria ngatho kuuma ngoroinĩ yakwa mũrata wakwa mũnini nĩwahonokia muoyo wakwa ũmũthĩ nĩndĩrutĩte atĩ o na mũrata mũnini mũno no atuĩke mũteithia mũnene na gũtirĩ ũtugĩ mũnini ũtangĩteithia",
+          "ref": "Nĩndĩragũcokeria ngaatho kuuma ngoro-inĩ yakwa, mũrata wakwa mũnini. Nĩ wahonokia muoyo wakwa! Ũmũthĩ nĩ ndĩrutĩte atĩ o na mũrata mũnini mũno no atuĩke mũteithia mũnene, na gũtirĩ ũtugi mũnini ũtangĩteithia.",
+          "wer_nodiac": 22.58,
+          "cer_nodiac": 1.97
+        }
+      ]
+    },
+    "v3_single": {
+      "mean_wer": 30.46,
+      "mean_cer": 4.9,
+      "worst_cer": 8.66,
+      "mean_wer_nodiac": 26.78,
+      "mean_cer_nodiac": 3.98,
+      "scenes": [
+        {
+          "scene": 1,
+          "wer": 36.36,
+          "cer": 5.47,
+          "hyp": "mũthenya ũmwe mũhiũ werũinĩ mwariĩ mũruthi mũnene ũrĩ hinya nĩwakomete toro mũnene kĩruriinĩ kĩheho kĩa mũtĩ mũnene wa mũgaa",
+          "ref": "Mũthenya ũmwe mũhiũ werũ-inĩ mwariĩ, mũrũthi mũnene ũrĩ hinya nĩ wakomete toro mũnene kĩĩruru-inĩ kĩhehu kĩa mũtĩ mũnene wa mũgaa.",
+          "wer_nodiac": 31.82,
+          "cer_nodiac": 4.69
+        },
+        {
+          "scene": 2,
+          "wer": 45.0,
+          "cer": 4.84,
+          "hyp": "mbia imwe nini ĩgĩũka igĩteng'era naihenya nyekiinĩ ndaihu na ĩte kũrora ĩkĩgera igũrũ rĩa iniũrũ rĩa mũrũthi ũcio wakomete",
+          "ref": "Mbĩa ĩmwe nini ĩgĩũka ĩgĩteng'era na ihenya nyeki-inĩ ndaihu, na ĩtekũrora, ĩkĩgera igũrũ rĩa iniũrũ rĩa mũrũthi ũcio wakomete!",
+          "wer_nodiac": 30.0,
+          "cer_nodiac": 2.42
+        },
+        {
+          "scene": 3,
+          "wer": 18.18,
+          "cer": 3.65,
+          "hyp": "mũruthi ũgĩũkĩra na mũraramo mũnene mũno nĩ ũndũ wa marakara ũgĩikũrũkia guoko kwaguo kũnene na ũkĩnyita mbĩeyo nini ĩkĩinaina nĩ guoya",
+          "ref": "Mũrũthi ũgiũkĩra na mũraramo mũnene mũno! Nĩ ũndũ wa marakara, ũgĩikũrũkia guoko kwaguo kũnene na ũkĩnyita mbĩa ĩyo nini ĩkĩinaina nĩ guoya.",
+          "wer_nodiac": 9.09,
+          "cer_nodiac": 2.19
+        },
+        {
+          "scene": 4,
+          "wer": 36.36,
+          "cer": 8.66,
+          "hyp": "ũngĩgĩa na ũmĩrĩru atĩa wa kũkĩria mũthamaki wa mũtitũ nĩkĩ kĩngigirie ngũrĩe orĩu nĩ ũndũ wa gũthũkia toro wakwa mũhoreri kũĩ",
+          "ref": "Ũngĩgĩa na ũũmĩrĩru atĩa wa kũũkĩria Mũthamaki wa Mũtitũ! Nĩ kĩĩ kĩngĩgiria ngũrĩe o rĩu nĩ ũndũ wa gũthũkia toro wakwa mũhoreri?",
+          "wer_nodiac": 36.36,
+          "cer_nodiac": 7.87
+        },
+        {
+          "scene": 5,
+          "wer": 30.0,
+          "cer": 3.87,
+          "hyp": "ndagũthaitha ndũkanjũrage wĩe mũthamaki mũnene nĩndĩrakũhoya thaa ũngĩndekia ũmũthĩ nĩndakwĩrĩra atĩ mũthenya ũmwe nĩgakũrĩha ũtugi waku na ngagũteithia",
+          "ref": "Ndagũthaitha ndũkanjũrage, wee Mũthamaki mũnene! Nĩndĩrakũhoya tha. Ũngĩndekia ũmũthĩ, nĩ ndakwĩrĩra atĩ mũthenya ũmwe nĩ ngaakũrĩha ũtugi waku na ngagũteithia!",
+          "wer_nodiac": 30.0,
+          "cer_nodiac": 3.87
+        },
+        {
+          "scene": 6,
+          "wer": 25.93,
+          "cer": 3.11,
+          "hyp": "kaĩ ũrĩ wa gũthĩkania kĩũmbe kĩnini tawe kĩngĩhota atĩa gũteithia mũrũthi mũnene ta nĩ ona kũrĩ ũguo ũmĩrĩru waku nĩwangenia teng'era ũthiĩ rĩu nĩ ndakũrekia",
+          "ref": "Kaĩ ũrĩ wa gũthekania! Kĩũmbe kĩnini tawe kĩngĩhota atĩa gũteithia mũrũthi mũnene ta niĩ? O na kũrĩ ũguo, ũũmĩrĩru waku nĩ wangenia. Teng'era ũthiĩ rĩu, nĩ ndakũrekia!",
+          "wer_nodiac": 25.93,
+          "cer_nodiac": 3.11
+        },
+        {
+          "scene": 7,
+          "wer": 20.83,
+          "cer": 2.55,
+          "hyp": "mĩthenya mĩnini thutha ũcio rĩrĩa mũrũthi wahetaga hakuhĩ na rũteere rwa mũtitũ ũkĩingĩra mũtegoinĩ mũhithe wa hĩti wathondeketwo na mĩkwa mĩnene na mĩrũmũ",
+          "ref": "Mĩthenya mĩnini thutha ũcio, rĩrĩa mũrũthi wahĩtaga hakuhĩ na rũteere rwa mũtitũ, ũkĩingĩra mũtego-inĩ mũhithe wa ahĩti wathondeketwo na mĩkwa mĩnene na mĩrũmu!",
+          "wer_nodiac": 16.67,
+          "cer_nodiac": 1.91
+        },
+        {
+          "scene": 8,
+          "wer": 40.0,
+          "cer": 8.28,
+          "hyp": "ũ ũrĩa mũrũthi wangeragia kwĩruta naguo mĩkwa ya mohaga makĩria ũkĩrarama na mũgambo mũnene wa keha ũkĩgamba ĩrĩmainĩ na kũraya mũno mberĩ ya nini ĩkĩũigua",
+          "ref": "O ũrĩa mũrũthi wageragia kwĩruta, noguo mĩkwa yamũohaga makĩria. Ũkĩrarama na mũgambo mũnene wa kĩeha ũkĩgamba irĩma-inĩ, na kũraya mũno, mbĩa ĩrĩa nini ĩkĩũigua.",
+          "wer_nodiac": 40.0,
+          "cer_nodiac": 7.64
+        },
+        {
+          "scene": 9,
+          "wer": 30.77,
+          "cer": 3.77,
+          "hyp": "ĩkĩmenya mũgambo wa mũrata wayo mbea ĩyo nini ĩgĩteng'era na ihenya mũtitũinĩ nginya igĩkora mũruthi ũcio mũnene wohetwo mũtegoinĩ wa hĩti ũtarĩ na ũteithio",
+          "ref": "Ĩkĩmenya mũgambo wa mũrata wayo, mbĩa ĩyo nini ĩgĩteng'era na ihenya mũtitũ-inĩ nginya ĩgĩkora mũrũthi ũcio mũnene wohetwo mũtego-inĩ wa ahĩti ũtarĩ na ũteithio.",
+          "wer_nodiac": 23.08,
+          "cer_nodiac": 2.52
+        },
+        {
+          "scene": 10,
+          "wer": 10.53,
+          "cer": 3.01,
+          "hyp": "ndũgetigĩre mũrata wakwa nĩwanjigũĩre ire tha rĩrĩa ndabataraga mũno ikara ũkirĩte nĩndĩratinia mĩkwa ĩno mĩrũmu o rĩu nĩguo ngũrekie",
+          "ref": "Ndũgetigĩre, mũrata wakwa! Nĩ wanjiguĩrĩire tha rĩrĩa ndabataraga mũno. Ikara ũkirĩte, nĩndĩratinia mĩkwa ĩno mĩrũmu o rĩu nĩguo ngũrekie!",
+          "wer_nodiac": 10.53,
+          "cer_nodiac": 2.26
+        },
+        {
+          "scene": 11,
+          "wer": 29.63,
+          "cer": 6.67,
+          "hyp": "na magego mayo manini marĩ hinya mbĩa igĩtiinia mĩkweyo mĩnene ĩtekũnoga rũrigi kwa rũrigi nginya mũthiainĩ mũte gũgĩtuĩka na mũrũthi mũnene ũkiuma ũrĩ na wĩyathi",
+          "ref": "Na magego mayo manini marĩ hinya, mbĩa ĩgĩtinia mĩkwa ĩyo mĩnene ĩtekũnoga, rũrigi kwa rũrigi, nginya mũthia-inĩ mũtego ũgĩtũĩka na mũrũthi mũnene ũkĩuma ũrĩ na wĩyathi!",
+          "wer_nodiac": 25.93,
+          "cer_nodiac": 4.85
+        },
+        {
+          "scene": 12,
+          "wer": 41.94,
+          "cer": 4.93,
+          "hyp": "nĩ rdiragũcokeria ngatho kuuma ngoroinĩ yakwa mũrata wakwa mũnini nĩwahonokia muoyo wakwa ũmũthĩ nĩndĩrutĩte atĩ ona mũrata mũnini mũno no atuĩke mũteithia mũnene na gũtirĩ ũtugiĩ mũnini ũtangeteithia",
+          "ref": "Nĩndĩragũcokeria ngaatho kuuma ngoro-inĩ yakwa, mũrata wakwa mũnini. Nĩ wahonokia muoyo wakwa! Ũmũthĩ nĩ ndĩrutĩte atĩ o na mũrata mũnini mũno no atuĩke mũteithia mũnene, na gũtirĩ ũtugi mũnini ũtangĩteithia.",
+          "wer_nodiac": 41.94,
+          "cer_nodiac": 4.43
+        }
+      ]
+    },
+    "v4_s600_bo4": {
+      "mean_wer": 29.57,
+      "mean_cer": 4.58,
+      "worst_cer": 7.26,
+      "mean_wer_nodiac": 26.02,
+      "mean_cer_nodiac": 3.54,
+      "scenes": [
+        {
+          "scene": 1,
+          "wer": 22.73,
+          "cer": 3.12,
+          "hyp": "mũthenya ũmwe mũhiũ werũinĩ mwariĩ mũruthi mũnene ũrĩ hinya nĩ wakomete toro mũnene kĩruruinĩ kĩhehu kĩa mũtĩ mũnene wa mũgaa",
+          "ref": "Mũthenya ũmwe mũhiũ werũ-inĩ mwariĩ, mũrũthi mũnene ũrĩ hinya nĩ wakomete toro mũnene kĩĩruru-inĩ kĩhehu kĩa mũtĩ mũnene wa mũgaa.",
+          "wer_nodiac": 18.18,
+          "cer_nodiac": 2.34
+        },
+        {
+          "scene": 2,
+          "wer": 40.0,
+          "cer": 7.26,
+          "hyp": "mbia mwe ninigĩukae gĩteng'era na ihenya nyekiinĩ ndaihu na ĩtekũrora ĩkĩgera igũrũ rĩa iniũrũ rĩa mũrũthu ũcio wakomete",
+          "ref": "Mbĩa ĩmwe nini ĩgĩũka ĩgĩteng'era na ihenya nyeki-inĩ ndaihu, na ĩtekũrora, ĩkĩgera igũrũ rĩa iniũrũ rĩa mũrũthi ũcio wakomete!",
+          "wer_nodiac": 35.0,
+          "cer_nodiac": 5.65
+        },
+        {
+          "scene": 3,
+          "wer": 27.27,
+          "cer": 5.11,
+          "hyp": "mũrũthiĩ ũgĩrũkĩra na mũraramo mũnene mũno nĩ ũndũ wa marakara ũgĩkũrũkĩa guoko kwaguo kũnene na ũkĩnyita mbia ĩyo nini ĩkĩinaina nĩguoya",
+          "ref": "Mũrũthi ũgiũkĩra na mũraramo mũnene mũno! Nĩ ũndũ wa marakara, ũgĩikũrũkia guoko kwaguo kũnene na ũkĩnyita mbĩa ĩyo nini ĩkĩinaina nĩ guoya.",
+          "wer_nodiac": 22.73,
+          "cer_nodiac": 2.92
+        },
+        {
+          "scene": 4,
+          "wer": 31.82,
+          "cer": 5.51,
+          "hyp": "ũngĩgĩa na ũmĩrĩru atĩa wakũkiria mũthamaki wa mũtitũ nĩ kĩ kĩngĩgiria ngũrie o rĩu nĩũndũ wa gũthũkia toro wakwa mũhoreri",
+          "ref": "Ũngĩgĩa na ũũmĩrĩru atĩa wa kũũkĩria Mũthamaki wa Mũtitũ! Nĩ kĩĩ kĩngĩgiria ngũrĩe o rĩu nĩ ũndũ wa gũthũkia toro wakwa mũhoreri?",
+          "wer_nodiac": 27.27,
+          "cer_nodiac": 3.94
+        },
+        {
+          "scene": 5,
+          "wer": 35.0,
+          "cer": 6.45,
+          "hyp": "ndagũthaitha ndũkanjũrage wĩa mũthmaki mũnene nĩndĩrakũhoya thaa ungindekia ũmũthĩ nĩ ndakũirĩra atĩ mũthenya ũmwe nĩngakũrĩha ũtugi waku na ngagũteithia",
+          "ref": "Ndagũthaitha ndũkanjũrage, wee Mũthamaki mũnene! Nĩndĩrakũhoya tha. Ũngĩndekia ũmũthĩ, nĩ ndakwĩrĩra atĩ mũthenya ũmwe nĩ ngaakũrĩha ũtugi waku na ngagũteithia!",
+          "wer_nodiac": 30.0,
+          "cer_nodiac": 4.52
+        },
+        {
+          "scene": 6,
+          "wer": 25.93,
+          "cer": 3.11,
+          "hyp": "kaĩĩ ũrĩ wa gũthe kania kĩũmbe kĩnini tawe ĩkĩngĩhota atĩa gũteithia mũrũthi mũnene ta niĩ o na kũrĩ ũguo ũmĩrĩru waku nĩ wa ngenia teng'era ũthiĩ rĩu nĩ ndakũrekia",
+          "ref": "Kaĩ ũrĩ wa gũthekania! Kĩũmbe kĩnini tawe kĩngĩhota atĩa gũteithia mũrũthi mũnene ta niĩ? O na kũrĩ ũguo, ũũmĩrĩru waku nĩ wangenia. Teng'era ũthiĩ rĩu, nĩ ndakũrekia!",
+          "wer_nodiac": 25.93,
+          "cer_nodiac": 3.11
+        },
+        {
+          "scene": 7,
+          "wer": 12.5,
+          "cer": 1.27,
+          "hyp": "mĩthenya mĩnini thutha ũcio rĩrĩa mũrũthi wahĩtaga hakuhĩ na rũteere rwa mũtitũ ũkĩingĩra mũtegoinĩ mũhithe wa ahĩti wathondeketwo na mĩkwa mĩnene na mĩrũmũ",
+          "ref": "Mĩthenya mĩnini thutha ũcio, rĩrĩa mũrũthi wahĩtaga hakuhĩ na rũteere rwa mũtitũ, ũkĩingĩra mũtego-inĩ mũhithe wa ahĩti wathondeketwo na mĩkwa mĩnene na mĩrũmu!",
+          "wer_nodiac": 8.33,
+          "cer_nodiac": 0.64
+        },
+        {
+          "scene": 8,
+          "wer": 40.0,
+          "cer": 7.01,
+          "hyp": "ũũ ũrĩa mũrũthi wagĩragia kwĩruta noguo mĩkwa ya mohaga makĩria ũkĩrarama na mũgambo mũnene wa kĩehao kĩgamba iremainĩ na kũraya mũno mbia ĩrĩa anini ĩkĩũigua",
+          "ref": "O ũrĩa mũrũthi wageragia kwĩruta, noguo mĩkwa yamũohaga makĩria. Ũkĩrarama na mũgambo mũnene wa kĩeha ũkĩgamba irĩma-inĩ, na kũraya mũno, mbĩa ĩrĩa nini ĩkĩũigua.",
+          "wer_nodiac": 36.0,
+          "cer_nodiac": 6.37
+        },
+        {
+          "scene": 9,
+          "wer": 19.23,
+          "cer": 2.52,
+          "hyp": "ĩkĩmenya mũgambo wa mũrata wayo mbia ĩyo nini ĩgĩteng'era na ihenya mũtitũinĩ nginya ĩgĩkora mũrũthi ũcio mũnene wohetwo mũtengoinĩ wa ahĩti ũtarĩ na ũteithio",
+          "ref": "Ĩkĩmenya mũgambo wa mũrata wayo, mbĩa ĩyo nini ĩgĩteng'era na ihenya mũtitũ-inĩ nginya ĩgĩkora mũrũthi ũcio mũnene wohetwo mũtego-inĩ wa ahĩti ũtarĩ na ũteithio.",
+          "wer_nodiac": 15.38,
+          "cer_nodiac": 1.89
+        },
+        {
+          "scene": 10,
+          "wer": 31.58,
+          "cer": 3.01,
+          "hyp": "ndũgetigĩre mũrata wakwa nĩwanjiguĩrĩire tharĩria ndabataraga mũno ikaraũkirĩte nĩndĩratinia mĩkwa ĩno mĩrũmu o rĩu nĩguo ngũrekie",
+          "ref": "Ndũgetigĩre, mũrata wakwa! Nĩ wanjiguĩrĩire tha rĩrĩa ndabataraga mũno. Ikara ũkirĩte, nĩndĩratinia mĩkwa ĩno mĩrũmu o rĩu nĩguo ngũrekie!",
+          "wer_nodiac": 31.58,
+          "cer_nodiac": 2.26
+        },
+        {
+          "scene": 11,
+          "wer": 33.33,
+          "cer": 6.67,
+          "hyp": "na magego mayo manini marĩ hinya mbĩ ngĩtinia mĩkwa ĩyo mĩnenete ĩkũnoga rũrigi kwa rũrigi nginya mũthiainĩ mũtegwo ũgĩtuĩka na mũrũthi mũnene okiuma ũrĩ na wĩyathi",
+          "ref": "Na magego mayo manini marĩ hinya, mbĩa ĩgĩtinia mĩkwa ĩyo mĩnene ĩtekũnoga, rũrigi kwa rũrigi, nginya mũthia-inĩ mũtego ũgĩtũĩka na mũrũthi mũnene ũkĩuma ũrĩ na wĩyathi!",
+          "wer_nodiac": 29.63,
+          "cer_nodiac": 5.45
+        },
+        {
+          "scene": 12,
+          "wer": 35.48,
+          "cer": 3.94,
+          "hyp": "nĩndĩragũcokeria ngatho kuma ngoroinĩ yakwa mũrata wakwa mũnini nĩwahũnokia muoyo wakwa ũmũthĩ nĩndĩrutĩte atĩ ona mũrata mũnini mũno no atuĩke mũteithia mũnene na gũtirĩ ũtugĩ mũnini ũtangĩteithia",
+          "ref": "Nĩndĩragũcokeria ngaatho kuuma ngoro-inĩ yakwa, mũrata wakwa mũnini. Nĩ wahonokia muoyo wakwa! Ũmũthĩ nĩ ndĩrutĩte atĩ o na mũrata mũnini mũno no atuĩke mũteithia mũnene, na gũtirĩ ũtugi mũnini ũtangĩteithia.",
+          "wer_nodiac": 32.26,
+          "cer_nodiac": 3.45
+        }
+      ]
+    },
+    "v4_soup_bo4": {
+      "mean_wer": 25.05,
+      "mean_cer": 3.62,
+      "worst_cer": 6.3,
+      "mean_wer_nodiac": 22.61,
+      "mean_cer_nodiac": 2.98,
+      "scenes": [
+        {
+          "scene": 1,
+          "wer": 27.27,
+          "cer": 3.12,
+          "hyp": "mũthenya ũmwe mũhiũ werũinĩ mwariĩ mũrũthi mũnene ũrĩ hinya nĩwakomete toro mũnene kĩruruinĩ kĩhehu kĩa mũtĩ mũnene wa mũgaa",
+          "ref": "Mũthenya ũmwe mũhiũ werũ-inĩ mwariĩ, mũrũthi mũnene ũrĩ hinya nĩ wakomete toro mũnene kĩĩruru-inĩ kĩhehu kĩa mũtĩ mũnene wa mũgaa.",
+          "wer_nodiac": 27.27,
+          "cer_nodiac": 3.12
+        },
+        {
+          "scene": 2,
+          "wer": 20.0,
+          "cer": 3.23,
+          "hyp": "mbia ĩmwe nini ĩgĩũka ĩgĩteng'era na ihenya nyekiinĩ ndaihu na ĩtekũrora ĩkĩgera igũrũ rĩa iniũrũ rĩa mũrũthi ũcio wakũmĩte",
+          "ref": "Mbĩa ĩmwe nini ĩgĩũka ĩgĩteng'era na ihenya nyeki-inĩ ndaihu, na ĩtekũrora, ĩkĩgera igũrũ rĩa iniũrũ rĩa mũrũthi ũcio wakomete!",
+          "wer_nodiac": 15.0,
+          "cer_nodiac": 2.42
+        },
+        {
+          "scene": 3,
+          "wer": 13.64,
+          "cer": 3.65,
+          "hyp": "mũrũthi ũgĩra na mũraramu mũnene mũno nĩ ũndũ wa marakara ũgĩikũrũkia guoko kwaguo kũnene na ũkĩnyita mbia ĩyo nini ĩkĩinaina nĩ guoya",
+          "ref": "Mũrũthi ũgiũkĩra na mũraramo mũnene mũno! Nĩ ũndũ wa marakara, ũgĩikũrũkia guoko kwaguo kũnene na ũkĩnyita mbĩa ĩyo nini ĩkĩinaina nĩ guoya.",
+          "wer_nodiac": 9.09,
+          "cer_nodiac": 2.92
+        },
+        {
+          "scene": 4,
+          "wer": 40.91,
+          "cer": 6.3,
+          "hyp": "ũngĩgia na ũmĩrĩru atĩa wa kũkĩria mũthamaki wa mũtitũ nĩ kĩ kĩngĩgiria ngũri o rĩu nĩũndũ wa gũthũkia toro wa kwa mũhoreri",
+          "ref": "Ũngĩgĩa na ũũmĩrĩru atĩa wa kũũkĩria Mũthamaki wa Mũtitũ! Nĩ kĩĩ kĩngĩgiria ngũrĩe o rĩu nĩ ũndũ wa gũthũkia toro wakwa mũhoreri?",
+          "wer_nodiac": 36.36,
+          "cer_nodiac": 4.72
+        },
+        {
+          "scene": 5,
+          "wer": 30.0,
+          "cer": 3.87,
+          "hyp": "ndagũthaitha ndũkanjũrage we mũthamaki mũnene nĩndĩrakũhoya thaa ũngĩndekia ũmũthĩ nĩndakwĩrĩra atĩ mũthenya ũmwe nĩgakũrĩha ũtugi waku na ngagũteithia",
+          "ref": "Ndagũthaitha ndũkanjũrage, wee Mũthamaki mũnene! Nĩndĩrakũhoya tha. Ũngĩndekia ũmũthĩ, nĩ ndakwĩrĩra atĩ mũthenya ũmwe nĩ ngaakũrĩha ũtugi waku na ngagũteithia!",
+          "wer_nodiac": 30.0,
+          "cer_nodiac": 3.87
+        },
+        {
+          "scene": 6,
+          "wer": 25.93,
+          "cer": 3.73,
+          "hyp": "kaĩ ũrĩ wa gũthekania kĩũmbe kĩnini taw ekĩngĩhota atĩa gũteithia mũrũthiĩ mũnene taniĩ o na kũrĩ ũguo ũmĩrĩru waku nĩ wangenia teng'era othiĩ rĩu nĩ ndakũrekia",
+          "ref": "Kaĩ ũrĩ wa gũthekania! Kĩũmbe kĩnini tawe kĩngĩhota atĩa gũteithia mũrũthi mũnene ta niĩ? O na kũrĩ ũguo, ũũmĩrĩru waku nĩ wangenia. Teng'era ũthiĩ rĩu, nĩ ndakũrekia!",
+          "wer_nodiac": 25.93,
+          "cer_nodiac": 3.73
+        },
+        {
+          "scene": 7,
+          "wer": 25.0,
+          "cer": 5.1,
+          "hyp": "mĩthenya mĩniiinĩ thutha ũcio rĩrĩa mũrũthi wahĩtaga hakuhĩ na rũtere rwa mũtitũ ũkĩingĩra mũtegoinĩ mũhithe wa hati wathondeketwo na mĩkwa mĩnene na mĩrũmũ",
+          "ref": "Mĩthenya mĩnini thutha ũcio, rĩrĩa mũrũthi wahĩtaga hakuhĩ na rũteere rwa mũtitũ, ũkĩingĩra mũtego-inĩ mũhithe wa ahĩti wathondeketwo na mĩkwa mĩnene na mĩrũmu!",
+          "wer_nodiac": 20.83,
+          "cer_nodiac": 3.82
+        },
+        {
+          "scene": 8,
+          "wer": 24.0,
+          "cer": 3.18,
+          "hyp": "o ũrĩa mũrũthi wangeragia kwĩruta noguo mĩkwa ya muohaga makĩria ũkĩrarama na mũgambo mũnene wa kĩeha ũkĩegamba irĩmainĩ na kũraya mũno mbĩa ĩrĩa nini ĩkĩũigua",
+          "ref": "O ũrĩa mũrũthi wageragia kwĩruta, noguo mĩkwa yamũohaga makĩria. Ũkĩrarama na mũgambo mũnene wa kĩeha ũkĩgamba irĩma-inĩ, na kũraya mũno, mbĩa ĩrĩa nini ĩkĩũigua.",
+          "wer_nodiac": 24.0,
+          "cer_nodiac": 2.55
+        },
+        {
+          "scene": 9,
+          "wer": 15.38,
+          "cer": 1.26,
+          "hyp": "ĩkĩmenya mũgambo wa mũrata wayo mbĩa ĩyo nini ĩgĩteng'era na ihenya mũtitũinĩ nginya ĩgĩkora mũrũthi ũcio mũnene wohetwo mũtegoinĩ wa ahĩti ũtarĩ na ũteithio",
+          "ref": "Ĩkĩmenya mũgambo wa mũrata wayo, mbĩa ĩyo nini ĩgĩteng'era na ihenya mũtitũ-inĩ nginya ĩgĩkora mũrũthi ũcio mũnene wohetwo mũtego-inĩ wa ahĩti ũtarĩ na ũteithio.",
+          "wer_nodiac": 15.38,
+          "cer_nodiac": 1.26
+        },
+        {
+          "scene": 10,
+          "wer": 26.32,
+          "cer": 3.76,
+          "hyp": "nduge tigĩre mũrata wakwa nĩwanjiguĩrĩ ire tha rĩrĩa ndabataraga mũno ikara ũkirĩte nĩndĩratinia mĩkwa ĩno mĩrũm o rĩu nĩguo ngũrekie",
+          "ref": "Ndũgetigĩre, mũrata wakwa! Nĩ wanjiguĩrĩire tha rĩrĩa ndabataraga mũno. Ikara ũkirĩte, nĩndĩratinia mĩkwa ĩno mĩrũmu o rĩu nĩguo ngũrekie!",
+          "wer_nodiac": 26.32,
+          "cer_nodiac": 3.01
+        },
+        {
+          "scene": 11,
+          "wer": 29.63,
+          "cer": 4.24,
+          "hyp": "na magego mayo manini marĩ hinya mbia igĩtinia mĩkwoĩyo mĩnene ĩtekũnoga rũrigi kwa rũrigi nginya mũthiainĩ mũtego ũgĩtwĩka na mũrũthi mũnene ũkiuma ũrĩ na wĩyathi",
+          "ref": "Na magego mayo manini marĩ hinya, mbĩa ĩgĩtinia mĩkwa ĩyo mĩnene ĩtekũnoga, rũrigi kwa rũrigi, nginya mũthia-inĩ mũtego ũgĩtũĩka na mũrũthi mũnene ũkĩuma ũrĩ na wĩyathi!",
+          "wer_nodiac": 18.52,
+          "cer_nodiac": 2.42
+        },
+        {
+          "scene": 12,
+          "wer": 22.58,
+          "cer": 1.97,
+          "hyp": "nĩndĩragũcokeria ngatho kuuma ngoroinĩ yakwa mũrata wakwa mũnini nĩwahonokia muoyo wakwa ũmũthĩ nĩ ndĩrutĩte atĩ ona mũrata mũnini mũno no atuĩke mũteithia mũnene na gũtirĩ ũtugi mũnini ũtangĩteithia",
+          "ref": "Nĩndĩragũcokeria ngaatho kuuma ngoro-inĩ yakwa, mũrata wakwa mũnini. Nĩ wahonokia muoyo wakwa! Ũmũthĩ nĩ ndĩrutĩte atĩ o na mũrata mũnini mũno no atuĩke mũteithia mũnene, na gũtirĩ ũtugi mũnini ũtangĩteithia.",
+          "wer_nodiac": 22.58,
+          "cer_nodiac": 1.97
+        }
+      ]
+    }
+  },
+  "Kiragu/whisper-small-kikuyu-v5": {
+    "v1_single": {
+      "mean_wer": 55.06,
+      "mean_cer": 13.08,
+      "worst_cer": 21.77,
+      "mean_wer_nodiac": 45.99,
+      "mean_cer_nodiac": 8.18,
+      "scenes": [
+        {
+          "scene": 1,
+          "wer": 40.91,
+          "cer": 8.59,
+          "hyp": "mũthenya ũmwe mũhiu werũ inĩ mwarie mũrũthi mũnene ũrĩ hinya nĩ wakometĩtoro mũnene kĩrũrũinĩ kĩehehu kĩamũti mũnene wa mũgaa",
+          "ref": "Mũthenya ũmwe mũhiũ werũ-inĩ mwariĩ, mũrũthi mũnene ũrĩ hinya nĩ wakomete toro mũnene kĩĩruru-inĩ kĩhehu kĩa mũtĩ mũnene wa mũgaa.",
+          "wer_nodiac": 36.36,
+          "cer_nodiac": 5.47
+        },
+        {
+          "scene": 2,
+          "wer": 75.0,
+          "cer": 21.77,
+          "hyp": "bi mweni ini igiuka igĩtengerana ihenya nyeki inĩ ndaihu na itekurora ikigera igũruria ini ũruria mũruthi ucio wa komete",
+          "ref": "Mbĩa ĩmwe nini ĩgĩũka ĩgĩteng'era na ihenya nyeki-inĩ ndaihu, na ĩtekũrora, ĩkĩgera igũrũ rĩa iniũrũ rĩa mũrũthi ũcio wakomete!",
+          "wer_nodiac": 55.0,
+          "cer_nodiac": 9.68
+        },
+        {
+          "scene": 3,
+          "wer": 50.0,
+          "cer": 13.14,
+          "hyp": "mũruthi ũgio kĩrana mũraramomo nene mũno nĩ ũndũ wa marakara ũgikurukia guokokwa guo kũnene na ũkinyiithambia ĩyo nini ĩkinaina nĩ guoya",
+          "ref": "Mũrũthi ũgiũkĩra na mũraramo mũnene mũno! Nĩ ũndũ wa marakara, ũgĩikũrũkia guoko kwaguo kũnene na ũkĩnyita mbĩa ĩyo nini ĩkĩinaina nĩ guoya.",
+          "wer_nodiac": 45.45,
+          "cer_nodiac": 9.49
+        },
+        {
+          "scene": 4,
+          "wer": 31.82,
+          "cer": 7.87,
+          "hyp": "ũngĩgĩa na ũmĩrĩru atia wakwukĩria mũthamaki wa mũtitũ nĩ kĩekĩingĩgĩria ngũrie o rĩu nĩ ũndũ wa gũthũkia toro wakwa mũhoreri",
+          "ref": "Ũngĩgĩa na ũũmĩrĩru atĩa wa kũũkĩria Mũthamaki wa Mũtitũ! Nĩ kĩĩ kĩngĩgiria ngũrĩe o rĩu nĩ ũndũ wa gũthũkia toro wakwa mũhoreri?",
+          "wer_nodiac": 22.73,
+          "cer_nodiac": 4.72
+        },
+        {
+          "scene": 5,
+          "wer": 65.0,
+          "cer": 11.61,
+          "hyp": "ndagũthaithandũ ka njurage wĩ mũthamaki mũnene nĩndĩra kũhoya thaa ungĩnde kia ũmũthĩ nĩ ndakwĩrĩra atĩ mũthenya ũmwe nĩ ngakuria hau tugi waku na ngaguteithia",
+          "ref": "Ndagũthaitha ndũkanjũrage, wee Mũthamaki mũnene! Nĩndĩrakũhoya tha. Ũngĩndekia ũmũthĩ, nĩ ndakwĩrĩra atĩ mũthenya ũmwe nĩ ngaakũrĩha ũtugi waku na ngagũteithia!",
+          "wer_nodiac": 60.0,
+          "cer_nodiac": 8.39
+        },
+        {
+          "scene": 6,
+          "wer": 66.67,
+          "cer": 14.91,
+          "hyp": "kayiuri wa gũthekania kĩũmbe kinini ta abĩkĩ ngĩhota atia gũteithia mũrũthi mũnene tani ona kũri ũguo ũmĩrĩru waku nĩ wa ngenia teng'eraũthiirĩu nĩ ithakurekia",
+          "ref": "Kaĩ ũrĩ wa gũthekania! Kĩũmbe kĩnini tawe kĩngĩhota atĩa gũteithia mũrũthi mũnene ta niĩ? O na kũrĩ ũguo, ũũmĩrĩru waku nĩ wangenia. Teng'era ũthiĩ rĩu, nĩ ndakũrekia!",
+          "wer_nodiac": 55.56,
+          "cer_nodiac": 10.56
+        },
+        {
+          "scene": 7,
+          "wer": 62.5,
+          "cer": 12.74,
+          "hyp": "mĩthenya mĩnini nithuutha ũcio riria mũrũthi wa hĩtaga hakuhina rutererwa mũtitũ ũkĩingĩra mũtego inĩ mũhithĩ wa ahiti wathondeke tuo na mĩkwamine nena mĩrũmũ",
+          "ref": "Mĩthenya mĩnini thutha ũcio, rĩrĩa mũrũthi wahĩtaga hakuhĩ na rũteere rwa mũtitũ, ũkĩingĩra mũtego-inĩ mũhithe wa ahĩti wathondeketwo na mĩkwa mĩnene na mĩrũmu!",
+          "wer_nodiac": 50.0,
+          "cer_nodiac": 8.28
+        },
+        {
+          "scene": 8,
+          "wer": 56.0,
+          "cer": 12.1,
+          "hyp": "o ũrĩa mũrũthi wa ngera gĩa kwiruta no nguo mĩkwa ya mũhaga makĩria ũkĩrarama na mũgambo mũnene wa kĩeha ũkĩgamba irĩmaini na kũraya mũno mbia irianini ekiũ igwa",
+          "ref": "O ũrĩa mũrũthi wageragia kwĩruta, noguo mĩkwa yamũohaga makĩria. Ũkĩrarama na mũgambo mũnene wa kĩeha ũkĩgamba irĩma-inĩ, na kũraya mũno, mbĩa ĩrĩa nini ĩkĩũigua.",
+          "wer_nodiac": 48.0,
+          "cer_nodiac": 7.64
+        },
+        {
+          "scene": 9,
+          "wer": 38.46,
+          "cer": 11.95,
+          "hyp": "ikimene mũgambo wa mũrata wa yohu mbia yonini igitengera na ihenya mũtitũ inĩ nginya igĩkũra mũruthi ucio mũnene wohetwo mũtego inĩ wa hiti ũtarĩ na ũteithio",
+          "ref": "Ĩkĩmenya mũgambo wa mũrata wayo, mbĩa ĩyo nini ĩgĩteng'era na ihenya mũtitũ-inĩ nginya ĩgĩkora mũrũthi ũcio mũnene wohetwo mũtego-inĩ wa ahĩti ũtarĩ na ũteithio.",
+          "wer_nodiac": 30.77,
+          "cer_nodiac": 6.29
+        },
+        {
+          "scene": 10,
+          "wer": 73.68,
+          "cer": 18.8,
+          "hyp": "ndũgeti gĩrĩ mũrata wakwa nĩ wa njiguiririritariria andabataraga mũno ĩkaraukirite nĩ ndiratinyamĩkwa ino mĩrumu o rĩu niguo ngũrĩkie",
+          "ref": "Ndũgetigĩre, mũrata wakwa! Nĩ wanjiguĩrĩire tha rĩrĩa ndabataraga mũno. Ikara ũkirĩte, nĩndĩratinia mĩkwa ĩno mĩrũmu o rĩu nĩguo ngũrekie!",
+          "wer_nodiac": 57.89,
+          "cer_nodiac": 10.53
+        },
+        {
+          "scene": 11,
+          "wer": 55.56,
+          "cer": 15.15,
+          "hyp": "na magego mayũ manini ma rĩhinya mbeya ĩgiti nĩ amikwe yũ mĩnene ĩtekunoga rũrigi kwa rũrigi nginya mũthiaini mũtego ũgitũika na mũthuthi mũnene o kiuma ũrĩ na wĩyathi",
+          "ref": "Na magego mayo manini marĩ hinya, mbĩa ĩgĩtinia mĩkwa ĩyo mĩnene ĩtekũnoga, rũrigi kwa rũrigi, nginya mũthia-inĩ mũtego ũgĩtũĩka na mũrũthi mũnene ũkĩuma ũrĩ na wĩyathi!",
+          "wer_nodiac": 48.15,
+          "cer_nodiac": 9.7
+        },
+        {
+          "scene": 12,
+          "wer": 45.16,
+          "cer": 8.37,
+          "hyp": "nĩndĩra gucokeria ngatho kuuma ngoro inĩ yakwa mũrata wa kwa mũnini nĩ wahonokia mwoyo wakwa ũmũthenĩrutĩte atĩ o na mũrata mũnini mũno no wa twĩke mũteithia mũnene na gũtirũtugi mũnini ũtangiteithia",
+          "ref": "Nĩndĩragũcokeria ngaatho kuuma ngoro-inĩ yakwa, mũrata wakwa mũnini. Nĩ wahonokia muoyo wakwa! Ũmũthĩ nĩ ndĩrutĩte atĩ o na mũrata mũnini mũno no atuĩke mũteithia mũnene, na gũtirĩ ũtugi mũnini ũtangĩteithia.",
+          "wer_nodiac": 41.94,
+          "cer_nodiac": 7.39
+        }
+      ]
+    },
+    "v3_single": {
+      "mean_wer": 51.08,
+      "mean_cer": 12.08,
+      "worst_cer": 22.58,
+      "mean_wer_nodiac": 38.99,
+      "mean_cer_nodiac": 7.5,
+      "scenes": [
+        {
+          "scene": 1,
+          "wer": 54.55,
+          "cer": 14.06,
+          "hyp": "mũthenya umwe mũhiu werũ inĩ mwariĩ mũrũthi mũnene ũrĩinya nĩ wa kũmetetoro mũnene kĩĩruri inĩ gĩhĩũkia mũtumunene wa mũga",
+          "ref": "Mũthenya ũmwe mũhiũ werũ-inĩ mwariĩ, mũrũthi mũnene ũrĩ hinya nĩ wakomete toro mũnene kĩĩruru-inĩ kĩhehu kĩa mũtĩ mũnene wa mũgaa.",
+          "wer_nodiac": 45.45,
+          "cer_nodiac": 10.16
+        },
+        {
+          "scene": 2,
+          "wer": 70.0,
+          "cer": 22.58,
+          "hyp": "biai mweni ini igiyoka igĩtengera na ihenya nyeki inĩ ndaihu na itekurora ikigera igũruria inio ruria mũruthi ucio wa komete",
+          "ref": "Mbĩa ĩmwe nini ĩgĩũka ĩgĩteng'era na ihenya nyeki-inĩ ndaihu, na ĩtekũrora, ĩkĩgera igũrũ rĩa iniũrũ rĩa mũrũthi ũcio wakomete!",
+          "wer_nodiac": 55.0,
+          "cer_nodiac": 11.29
+        },
+        {
+          "scene": 3,
+          "wer": 54.55,
+          "cer": 11.68,
+          "hyp": "mũruthi ũgiukira na mũraramu mũnene mũno nĩ ũndũ wa marakara ũgĩikurukia guoko kwaguokonene na ũkinyita mbe ya nini ikĩinaina niguoya",
+          "ref": "Mũrũthi ũgiũkĩra na mũraramo mũnene mũno! Nĩ ũndũ wa marakara, ũgĩikũrũkia guoko kwaguo kũnene na ũkĩnyita mbĩa ĩyo nini ĩkĩinaina nĩ guoya.",
+          "wer_nodiac": 31.82,
+          "cer_nodiac": 5.84
+        },
+        {
+          "scene": 4,
+          "wer": 50.0,
+          "cer": 15.75,
+          "hyp": "ũngigia na ũmĩrĩru atia wakuukiria mũthamaki wa mũtitũ nĩ kĩkigigiria ngũrĩo ũrĩu nĩ ũndũ wa gũthũkia toro wakwa mũhoreri kũĩ",
+          "ref": "Ũngĩgĩa na ũũmĩrĩru atĩa wa kũũkĩria Mũthamaki wa Mũtitũ! Nĩ kĩĩ kĩngĩgiria ngũrĩe o rĩu nĩ ũndũ wa gũthũkia toro wakwa mũhoreri?",
+          "wer_nodiac": 40.91,
+          "cer_nodiac": 9.45
+        },
+        {
+          "scene": 5,
+          "wer": 35.0,
+          "cer": 6.45,
+          "hyp": "ndagũthaitha nduka njurage wĩa mũthamaki mũnene nĩndĩrakũhoya thaa ũngĩndekia ũmũthi nĩ ndakwĩrĩra atĩ mũthenya ũmwe nĩ ĩgakũrĩha ũtugi waku na ngagoteithia",
+          "ref": "Ndagũthaitha ndũkanjũrage, wee Mũthamaki mũnene! Nĩndĩrakũhoya tha. Ũngĩndekia ũmũthĩ, nĩ ndakwĩrĩra atĩ mũthenya ũmwe nĩ ngaakũrĩha ũtugi waku na ngagũteithia!",
+          "wer_nodiac": 30.0,
+          "cer_nodiac": 4.52
+        },
+        {
+          "scene": 6,
+          "wer": 51.85,
+          "cer": 11.18,
+          "hyp": "kayiuri wa gũthikania kĩũmbe kiniini tawe kĩngĩhota atia gũteithia mũrũthi mũnene tani ona kũrĩ ũguo ũũmĩrĩru waku nĩ wa ngenia tenya eraũthiĩrĩu nĩ ndakurekia",
+          "ref": "Kaĩ ũrĩ wa gũthekania! Kĩũmbe kĩnini tawe kĩngĩhota atĩa gũteithia mũrũthi mũnene ta niĩ? O na kũrĩ ũguo, ũũmĩrĩru waku nĩ wangenia. Teng'era ũthiĩ rĩu, nĩ ndakũrekia!",
+          "wer_nodiac": 44.44,
+          "cer_nodiac": 8.07
+        },
+        {
+          "scene": 7,
+          "wer": 54.17,
+          "cer": 10.19,
+          "hyp": "mĩthenya mĩnini thutha ũcio riria mũrũthi wahitaga hakuhi na rũteerirwa mũtitũ ũkĩingira mũtego inumũ hithi wahiti wathondeketwo na mĩkwamĩnene na mĩrumu",
+          "ref": "Mĩthenya mĩnini thutha ũcio, rĩrĩa mũrũthi wahĩtaga hakuhĩ na rũteere rwa mũtitũ, ũkĩingĩra mũtego-inĩ mũhithe wa ahĩti wathondeketwo na mĩkwa mĩnene na mĩrũmu!",
+          "wer_nodiac": 33.33,
+          "cer_nodiac": 5.73
+        },
+        {
+          "scene": 8,
+          "wer": 68.0,
+          "cer": 14.01,
+          "hyp": "o ũũrĩa mũrũthi wa ngĩragia kwiruta na guo mĩkwa ya mwohaga makiria ũkira na ma na mũgambo mũnene wa kĩeha ũkigamba irĩma inĩ na kũraya mũno berĩa anini ikĩũigua",
+          "ref": "O ũrĩa mũrũthi wageragia kwĩruta, noguo mĩkwa yamũohaga makĩria. Ũkĩrarama na mũgambo mũnene wa kĩeha ũkĩgamba irĩma-inĩ, na kũraya mũno, mbĩa ĩrĩa nini ĩkĩũigua.",
+          "wer_nodiac": 52.0,
+          "cer_nodiac": 10.83
+        },
+        {
+          "scene": 9,
+          "wer": 46.15,
+          "cer": 10.69,
+          "hyp": "ikimenya mũgambu wa mũrata wayo mbea yonini igĩtingĩra na ihenya mũtitũinĩ nginya ingĩkora mũruthi ũcio mũnene wohetu mũtego inĩ wa ahiti ũtarĩ na ũteithio",
+          "ref": "Ĩkĩmenya mũgambo wa mũrata wayo, mbĩa ĩyo nini ĩgĩteng'era na ihenya mũtitũ-inĩ nginya ĩgĩkora mũrũthi ũcio mũnene wohetwo mũtego-inĩ wa ahĩti ũtarĩ na ũteithio.",
+          "wer_nodiac": 34.62,
+          "cer_nodiac": 6.92
+        },
+        {
+          "scene": 10,
+          "wer": 63.16,
+          "cer": 14.29,
+          "hyp": "ndũgetigire mũrata wakwa nĩ wanjiguire ire tharĩirie andabataraga mũno ikara ũkirite nĩ riratinya mĩkwaino mĩrũmũ o rĩu niguo ngũreki",
+          "ref": "Ndũgetigĩre, mũrata wakwa! Nĩ wanjiguĩrĩire tha rĩrĩa ndabataraga mũno. Ikara ũkirĩte, nĩndĩratinia mĩkwa ĩno mĩrũmu o rĩu nĩguo ngũrekie!",
+          "wer_nodiac": 42.11,
+          "cer_nodiac": 8.27
+        },
+        {
+          "scene": 11,
+          "wer": 33.33,
+          "cer": 9.09,
+          "hyp": "na magegego mayo manini marĩ hinya mbia igitinya mĩkwe yo mĩnene ĩtekunoga rũrigi kwa rũrigi nginya mũthia inĩ mũtegũgitwĩka na mũrũthi mũnene ũkima ũrĩ na wĩyathi",
+          "ref": "Na magego mayo manini marĩ hinya, mbĩa ĩgĩtinia mĩkwa ĩyo mĩnene ĩtekũnoga, rũrigi kwa rũrigi, nginya mũthia-inĩ mũtego ũgĩtũĩka na mũrũthi mũnene ũkĩuma ũrĩ na wĩyathi!",
+          "wer_nodiac": 25.93,
+          "cer_nodiac": 5.45
+        },
+        {
+          "scene": 12,
+          "wer": 32.26,
+          "cer": 4.93,
+          "hyp": "nĩndira gucokeria ngatho kuuma ngoro inĩ yakwa mũrata wakwa mũnini nĩ wahonokia mwoyo wakwa ũmũthĩ nĩ ndĩrutĩte atĩ ona mũrata mũnini mũno noatwĩke mũteithia mũnene na gũtirĩ ũtugi mũnini utangĩte ithia",
+          "ref": "Nĩndĩragũcokeria ngaatho kuuma ngoro-inĩ yakwa, mũrata wakwa mũnini. Nĩ wahonokia muoyo wakwa! Ũmũthĩ nĩ ndĩrutĩte atĩ o na mũrata mũnini mũno no atuĩke mũteithia mũnene, na gũtirĩ ũtugi mũnini ũtangĩteithia.",
+          "wer_nodiac": 32.26,
+          "cer_nodiac": 3.45
+        }
+      ]
+    },
+    "v4_s600_bo4": {
+      "mean_wer": 50.44,
+      "mean_cer": 11.6,
+      "worst_cer": 25.0,
+      "mean_wer_nodiac": 38.27,
+      "mean_cer_nodiac": 7.35,
+      "scenes": [
+        {
+          "scene": 1,
+          "wer": 54.55,
+          "cer": 8.59,
+          "hyp": "mũthenya ũmwe mũhiũ wĩrũinĩ mwari ĩĩ mũruthi mũnene ũrĩhinya nĩ wakomite tora mũnene kĩiruru inĩ kĩhehu kĩamũtĩ mũnene wa mũga",
+          "ref": "Mũthenya ũmwe mũhiũ werũ-inĩ mwariĩ, mũrũthi mũnene ũrĩ hinya nĩ wakomete toro mũnene kĩĩruru-inĩ kĩhehu kĩa mũtĩ mũnene wa mũgaa.",
+          "wer_nodiac": 45.45,
+          "cer_nodiac": 7.03
+        },
+        {
+          "scene": 2,
+          "wer": 75.0,
+          "cer": 25.0,
+          "hyp": "biamwanini ĩgiuka ya gitenjera na ihenya nyeki inĩ ndaihu na itekurura ikigera iguru ria inyu ruria mũruthi ucio wa komete",
+          "ref": "Mbĩa ĩmwe nini ĩgĩũka ĩgĩteng'era na ihenya nyeki-inĩ ndaihu, na ĩtekũrora, ĩkĩgera igũrũ rĩa iniũrũ rĩa mũrũthi ũcio wakomete!",
+          "wer_nodiac": 50.0,
+          "cer_nodiac": 12.1
+        },
+        {
+          "scene": 3,
+          "wer": 54.55,
+          "cer": 10.95,
+          "hyp": "mũrũthi ũgirũo kĩrana mũraaramu mũnene mũno nĩ ũndũ wa marakara ũgĩikurukia guo kwa guo kũnene na ũkinyita mbia ĩyo nini ikĩinaina nĩguoya",
+          "ref": "Mũrũthi ũgiũkĩra na mũraramo mũnene mũno! Nĩ ũndũ wa marakara, ũgĩikũrũkia guoko kwaguo kũnene na ũkĩnyita mbĩa ĩyo nini ĩkĩinaina nĩ guoya.",
+          "wer_nodiac": 36.36,
+          "cer_nodiac": 7.3
+        },
+        {
+          "scene": 4,
+          "wer": 40.91,
+          "cer": 14.96,
+          "hyp": "ũngĩgĩa na ũmĩrĩirua atia wakũkirie mũthamaki wa mũtitũ nĩ kĩingĩgĩria ngũrĩo nĩ ũndũ wa gũthũkia toro wakwa mũhoreri",
+          "ref": "Ũngĩgĩa na ũũmĩrĩru atĩa wa kũũkĩria Mũthamaki wa Mũtitũ! Nĩ kĩĩ kĩngĩgiria ngũrĩe o rĩu nĩ ũndũ wa gũthũkia toro wakwa mũhoreri?",
+          "wer_nodiac": 36.36,
+          "cer_nodiac": 11.81
+        },
+        {
+          "scene": 5,
+          "wer": 55.0,
+          "cer": 9.03,
+          "hyp": "ndagũthaitha andũ kanjurage wĩa mũthamaki mũnene nĩ ndirakũhoya thaa ũngiinde kia ũmũthĩ nĩ ndakwĩrĩra atĩ mũthenya ũmwe nĩnga kũrĩha ũtugi waku na ngaguteithia",
+          "ref": "Ndagũthaitha ndũkanjũrage, wee Mũthamaki mũnene! Nĩndĩrakũhoya tha. Ũngĩndekia ũmũthĩ, nĩ ndakwĩrĩra atĩ mũthenya ũmwe nĩ ngaakũrĩha ũtugi waku na ngagũteithia!",
+          "wer_nodiac": 50.0,
+          "cer_nodiac": 6.45
+        },
+        {
+          "scene": 6,
+          "wer": 59.26,
+          "cer": 9.32,
+          "hyp": "kaĩ ũri wa gothekania kĩũmbe kĩnini itawe kĩingĩhota atia gũteithia mũrũthi mũnene ta niĩ ona kũri ũguo ũmĩrĩru wa kũnĩ wa ngenia tengera ũthiĩ riu nĩ ndakũrikia",
+          "ref": "Kaĩ ũrĩ wa gũthekania! Kĩũmbe kĩnini tawe kĩngĩhota atĩa gũteithia mũrũthi mũnene ta niĩ? O na kũrĩ ũguo, ũũmĩrĩru waku nĩ wangenia. Teng'era ũthiĩ rĩu, nĩ ndakũrekia!",
+          "wer_nodiac": 44.44,
+          "cer_nodiac": 6.21
+        },
+        {
+          "scene": 7,
+          "wer": 33.33,
+          "cer": 5.1,
+          "hyp": "mĩthenya mĩnini thutha ũcio rĩrĩa mũrũthi wahĩtaga hakuhina rũteerera mũtitũ ũkĩingĩra mũtego inĩ mũhithĩ wa ahĩti wa thondeketwa na mĩkwa mĩnene na mĩrũmũ",
+          "ref": "Mĩthenya mĩnini thutha ũcio, rĩrĩa mũrũthi wahĩtaga hakuhĩ na rũteere rwa mũtitũ, ũkĩingĩra mũtego-inĩ mũhithe wa ahĩti wathondeketwo na mĩkwa mĩnene na mĩrũmu!",
+          "wer_nodiac": 29.17,
+          "cer_nodiac": 3.82
+        },
+        {
+          "scene": 8,
+          "wer": 52.0,
+          "cer": 14.65,
+          "hyp": "o ũrĩa mũrũthi wa ngeragia kwĩruta na ũguo mikuoya mũhaga makiria ũkĩrarama na mũgambo mũnene wa kĩehao kĩgamba irĩma inĩ na kũraya mũno biairia anini kĩu igua",
+          "ref": "O ũrĩa mũrũthi wageragia kwĩruta, noguo mĩkwa yamũohaga makĩria. Ũkĩrarama na mũgambo mũnene wa kĩeha ũkĩgamba irĩma-inĩ, na kũraya mũno, mbĩa ĩrĩa nini ĩkĩũigua.",
+          "wer_nodiac": 48.0,
+          "cer_nodiac": 10.83
+        },
+        {
+          "scene": 9,
+          "wer": 61.54,
+          "cer": 16.35,
+          "hyp": "ikimene nyamu ngambu wa mũrata wayo mbiya eonini ĩgitengera na ihenya mũtitu ini nginya ĩgikora mũruthi ũcio mũnene wohetwo mũtegu ini wa ahiti ũtarina ũteithio",
+          "ref": "Ĩkĩmenya mũgambo wa mũrata wayo, mbĩa ĩyo nini ĩgĩteng'era na ihenya mũtitũ-inĩ nginya ĩgĩkora mũrũthi ũcio mũnene wohetwo mũtego-inĩ wa ahĩti ũtarĩ na ũteithio.",
+          "wer_nodiac": 38.46,
+          "cer_nodiac": 8.81
+        },
+        {
+          "scene": 10,
+          "wer": 52.63,
+          "cer": 11.28,
+          "hyp": "ndũgetigire mũrata wakwa nĩ wanjiguirire thariria ndabataraga mũno ikaraukirite nĩ ndiratiniya mĩkwa ino mĩrũmũ o rĩu niguo ngũrekie",
+          "ref": "Ndũgetigĩre, mũrata wakwa! Nĩ wanjiguĩrĩire tha rĩrĩa ndabataraga mũno. Ikara ũkirĩte, nĩndĩratinia mĩkwa ĩno mĩrũmu o rĩu nĩguo ngũrekie!",
+          "wer_nodiac": 31.58,
+          "cer_nodiac": 3.76
+        },
+        {
+          "scene": 11,
+          "wer": 40.74,
+          "cer": 9.09,
+          "hyp": "na magego mayũ manini ma rĩhinya mbia ingitinya mĩkwa yo mĩnenete kũnoga rũrigi kwa rũrigi nginya mũthia inĩ mũtego ũgĩtwĩka na mũruthi mũnene ũkuma ũrĩ na wĩyathi",
+          "ref": "Na magego mayo manini marĩ hinya, mbĩa ĩgĩtinia mĩkwa ĩyo mĩnene ĩtekũnoga, rũrigi kwa rũrigi, nginya mũthia-inĩ mũtego ũgĩtũĩka na mũrũthi mũnene ũkĩuma ũrĩ na wĩyathi!",
+          "wer_nodiac": 33.33,
+          "cer_nodiac": 6.67
+        },
+        {
+          "scene": 12,
+          "wer": 25.81,
+          "cer": 4.93,
+          "hyp": "nĩndiragũcokeria ngatho kuuma ngoro inĩ yakwa mũrata wakwa mũnini nĩ wahonokia mwe wakwa ũmũthĩ nĩ ndirutĩte atĩ ona mũrata mũnini mũno no atwĩke mũteithia mũnene na gũtirĩ ũtugi mũnini ũtangiteithia",
+          "ref": "Nĩndĩragũcokeria ngaatho kuuma ngoro-inĩ yakwa, mũrata wakwa mũnini. Nĩ wahonokia muoyo wakwa! Ũmũthĩ nĩ ndĩrutĩte atĩ o na mũrata mũnini mũno no atuĩke mũteithia mũnene, na gũtirĩ ũtugi mũnini ũtangĩteithia.",
+          "wer_nodiac": 16.13,
+          "cer_nodiac": 3.45
+        }
+      ]
+    },
+    "v4_soup_bo4": {
+      "mean_wer": 48.38,
+      "mean_cer": 10.08,
+      "worst_cer": 18.55,
+      "mean_wer_nodiac": 40.4,
+      "mean_cer_nodiac": 6.79,
+      "scenes": [
+        {
+          "scene": 1,
+          "wer": 54.55,
+          "cer": 7.81,
+          "hyp": "muthenya ũmwe mũhiu werũinĩ mwarie mũrũthi mũnene ũrĩhinya nĩ wa kometetoro mũnene kĩiruruinĩ kĩhehu kĩa mũtĩ mũnene wa mũga",
+          "ref": "Mũthenya ũmwe mũhiũ werũ-inĩ mwariĩ, mũrũthi mũnene ũrĩ hinya nĩ wakomete toro mũnene kĩĩruru-inĩ kĩhehu kĩa mũtĩ mũnene wa mũgaa.",
+          "wer_nodiac": 45.45,
+          "cer_nodiac": 5.47
+        },
+        {
+          "scene": 2,
+          "wer": 65.0,
+          "cer": 18.55,
+          "hyp": "biya imwe niniigio kĩgĩtengera na ihenya nyeki inĩ ndaihu na itekurura ikigera igũrũ ria ini ũrũ ria mũrũthi ũcio wa kumite",
+          "ref": "Mbĩa ĩmwe nini ĩgĩũka ĩgĩteng'era na ihenya nyeki-inĩ ndaihu, na ĩtekũrora, ĩkĩgera igũrũ rĩa iniũrũ rĩa mũrũthi ũcio wakomete!",
+          "wer_nodiac": 45.0,
+          "cer_nodiac": 10.48
+        },
+        {
+          "scene": 3,
+          "wer": 40.91,
+          "cer": 8.03,
+          "hyp": "mũrũthi ũgira na mũraramo mũnene mũno nĩ ũndũ wa marakara ũgĩikũrũkia guoko kwa guo kũnene na ũkinyita mbeya yo nini ikĩina ina nĩguoya",
+          "ref": "Mũrũthi ũgiũkĩra na mũraramo mũnene mũno! Nĩ ũndũ wa marakara, ũgĩikũrũkia guoko kwaguo kũnene na ũkĩnyita mbĩa ĩyo nini ĩkĩinaina nĩ guoya.",
+          "wer_nodiac": 36.36,
+          "cer_nodiac": 6.57
+        },
+        {
+          "scene": 4,
+          "wer": 45.45,
+          "cer": 10.24,
+          "hyp": "ũngĩgia naumĩrĩru atia wakũkĩria mũthamaki wa mũtitũ nĩ kĩĩkĩingĩgĩria ngũrii o rĩu nĩ ũndũ wa gũthũkia tora wakwa mũhoreri",
+          "ref": "Ũngĩgĩa na ũũmĩrĩru atĩa wa kũũkĩria Mũthamaki wa Mũtitũ! Nĩ kĩĩ kĩngĩgiria ngũrĩe o rĩu nĩ ũndũ wa gũthũkia toro wakwa mũhoreri?",
+          "wer_nodiac": 36.36,
+          "cer_nodiac": 6.3
+        },
+        {
+          "scene": 5,
+          "wer": 60.0,
+          "cer": 12.26,
+          "hyp": "ndagũthaithanduka njurage wĩa mũthamaki mũnene nĩrĩra kũhoya thaa ũngĩndeki ya ũmũthĩ nĩ ndakwĩrĩra atĩ mũthenya ũmwe nega kũrĩ hau tugi waku na ngagũteithia",
+          "ref": "Ndagũthaitha ndũkanjũrage, wee Mũthamaki mũnene! Nĩndĩrakũhoya tha. Ũngĩndekia ũmũthĩ, nĩ ndakwĩrĩra atĩ mũthenya ũmwe nĩ ngaakũrĩha ũtugi waku na ngagũteithia!",
+          "wer_nodiac": 60.0,
+          "cer_nodiac": 10.97
+        },
+        {
+          "scene": 6,
+          "wer": 55.56,
+          "cer": 10.56,
+          "hyp": "kai ũri wa gũthekania kĩũmbe kĩnini tawe kĩingĩhota atia gũteithia mũrũthi mũnene taniĩ ona kũri uguo wumiriru wakwuni wa ngenia teng'era ũthiĩ rĩu nĩ ndakurekia",
+          "ref": "Kaĩ ũrĩ wa gũthekania! Kĩũmbe kĩnini tawe kĩngĩhota atĩa gũteithia mũrũthi mũnene ta niĩ? O na kũrĩ ũguo, ũũmĩrĩru waku nĩ wangenia. Teng'era ũthiĩ rĩu, nĩ ndakũrekia!",
+          "wer_nodiac": 33.33,
+          "cer_nodiac": 4.35
+        },
+        {
+          "scene": 7,
+          "wer": 37.5,
+          "cer": 6.37,
+          "hyp": "mĩthenya mĩnini thutha ũcio riria mũrũthi wahĩtaga hakuhĩ na rũteerera mũtitũ ũkĩngĩra mũtego inĩ mũhithĩ wahĩti wa thondeketwo na mĩkwa mĩnene na mĩrũmũ",
+          "ref": "Mĩthenya mĩnini thutha ũcio, rĩrĩa mũrũthi wahĩtaga hakuhĩ na rũteere rwa mũtitũ, ũkĩingĩra mũtego-inĩ mũhithe wa ahĩti wathondeketwo na mĩkwa mĩnene na mĩrũmu!",
+          "wer_nodiac": 29.17,
+          "cer_nodiac": 4.46
+        },
+        {
+          "scene": 8,
+          "wer": 60.0,
+          "cer": 12.1,
+          "hyp": "o ũrĩa mũrũthi wa ngeragia kwĩruta na ũguo mĩkwa ya mwohaga makĩria ũkĩĩra rama na mũgambwo mũnene wa kĩeha ũkĩgamba irĩmaini na kũraya mũno mbiĩa iria nini ikio igua",
+          "ref": "O ũrĩa mũrũthi wageragia kwĩruta, noguo mĩkwa yamũohaga makĩria. Ũkĩrarama na mũgambo mũnene wa kĩeha ũkĩgamba irĩma-inĩ, na kũraya mũno, mbĩa ĩrĩa nini ĩkĩũigua.",
+          "wer_nodiac": 56.0,
+          "cer_nodiac": 8.92
+        },
+        {
+          "scene": 9,
+          "wer": 30.77,
+          "cer": 6.29,
+          "hyp": "ikĩmenya mũgambu wa mũrata wayo mbĩa ĩyo niniĩ gĩtengera na ihenya mũtitũ inĩ nginya ĩgĩkora mũruthi ũcio mũnene wohe twamũtego inĩ wa ahiti ũtarĩ na ũteithio",
+          "ref": "Ĩkĩmenya mũgambo wa mũrata wayo, mbĩa ĩyo nini ĩgĩteng'era na ihenya mũtitũ-inĩ nginya ĩgĩkora mũrũthi ũcio mũnene wohetwo mũtego-inĩ wa ahĩti ũtarĩ na ũteithio.",
+          "wer_nodiac": 19.23,
+          "cer_nodiac": 4.4
+        },
+        {
+          "scene": 10,
+          "wer": 68.42,
+          "cer": 14.29,
+          "hyp": "ndũge tigire mũrata wakwa nĩ wanjiguĩrire ire thariria ndabataraga mũno ikaraũkirite nĩ ndiratinia mĩkweno mĩrũmwo rĩu nĩguo ngũrekiĩ",
+          "ref": "Ndũgetigĩre, mũrata wakwa! Nĩ wanjiguĩrĩire tha rĩrĩa ndabataraga mũno. Ikara ũkirĩte, nĩndĩratinia mĩkwa ĩno mĩrũmu o rĩu nĩguo ngũrekie!",
+          "wer_nodiac": 68.42,
+          "cer_nodiac": 9.77
+        },
+        {
+          "scene": 11,
+          "wer": 33.33,
+          "cer": 11.52,
+          "hyp": "na magĩguma yomanini marĩ hinya mbiya igitinya mĩkweo mĩnene itekunuga rũrigi kwa rũrigi nginya mũthia inĩ mũtego ũgĩtũĩka na mũrũthi mũnene ukiuma ũrĩ na wĩyathi",
+          "ref": "Na magego mayo manini marĩ hinya, mbĩa ĩgĩtinia mĩkwa ĩyo mĩnene ĩtekũnoga, rũrigi kwa rũrigi, nginya mũthia-inĩ mũtego ũgĩtũĩka na mũrũthi mũnene ũkĩuma ũrĩ na wĩyathi!",
+          "wer_nodiac": 29.63,
+          "cer_nodiac": 7.27
+        },
+        {
+          "scene": 12,
+          "wer": 29.03,
+          "cer": 2.96,
+          "hyp": "nĩndĩra gũcokeria ngatho kuuma ngoro inĩ yakwa mũrata wakwa mũnini nĩ wahonokia mwoyo wakwa ũmũthĩ nĩ ndirutĩte atĩ ona mũrata mũnini mũno no atuĩke mũteithia mũnene na gũtirĩ ũtugi mũnini ũtangĩte ithia",
+          "ref": "Nĩndĩragũcokeria ngaatho kuuma ngoro-inĩ yakwa, mũrata wakwa mũnini. Nĩ wahonokia muoyo wakwa! Ũmũthĩ nĩ ndĩrutĩte atĩ o na mũrata mũnini mũno no atuĩke mũteithia mũnene, na gũtirĩ ũtugi mũnini ũtangĩteithia.",
+          "wer_nodiac": 25.81,
+          "cer_nodiac": 2.46
+        }
+      ]
+    }
+  }
+}
