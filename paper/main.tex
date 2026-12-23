@@ -1,11 +1,13 @@
 \documentclass[10pt,twocolumn]{article}
 
 \usepackage[margin=0.78in,columnsep=0.25in]{geometry}
+\usepackage{amsmath}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{lmodern}
+  \usepackage{amssymb}
   % Ensure pdflatex (arXiv default) renders Kikuyu Unicode diacritics cleanly
   \DeclareUnicodeCharacter{0129}{\~{\i}}
   \DeclareUnicodeCharacter{0169}{\~{u}}
@@ -13,11 +15,11 @@
   \DeclareUnicodeCharacter{0168}{\~{U}}
 \else
   \usepackage{fontspec}
+  \usepackage{unicode-math}
   \setmainfont{Liberation Serif}
   \setmonofont[Scale=0.88]{DejaVu Sans Mono}
 \fi
 \usepackage{microtype}
-\usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
